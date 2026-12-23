@@ -4,15 +4,15 @@
 
 [Son rapor](rapor.md) · [4. seri kanıtları](reports/round_four/) · [60 sorunun yanıtları](reports/light_comparison.csv) · [27 yeni sorunun yanıtları](reports/fresh/light_comparison.csv) · [60 kör soru](benchmarks/blind.tsv) · [Araştırma notları](research/methods.md) · [Kurulum](#kurulum) · [Sonraki ajan için devir notları](#sonraki-ajan-için-devir-notları)
 
-> **24 Aralık 2026 · Korunan 3. seri referansı `specialist` · 4. seri tam sonuçları (`sem-fusion`, `medusa-v2`, `sem-pull`, `specialist-fast`)**
-> 3 kümede toplam **147 soruda** (`DEV-60 + FRESH-27 + BLIND-60`): tek `gemma` **76/147 (%51,70)**, tek `qwen` **70/147 (%47,62)**, korunan referans `specialist` **81/147 (%55,10)**, yeni **`sem-fusion`** (semantik gizli-durum yönlendirici + tam UTF-8 çapraz-tokenizer önek füzyonu) **84/147 (%57,14)** aldı ve **3/3 kümede** (`35/60`, `17/27`, `32/60`) hem `specialist`’i hem kendi sıfır-aktarım kontrolünü (`79/147`, **`+5 / -0`**) geçti.
-> Yönlendirmesiz sabit Qwen alıcısı (`dual-qwen-a0`) **77/147 (%52,38)** ile tek Qwen’e `+7` ekledi ve tek Gemma’yı geçti. Saf gizli durum çekmesi (`pull-qwen` / `pull-gemma`) `N=620` ankorla `Q16→G16` hatasını `0,510→0,185`’e indirdi, `FRESH-27`’de her iki tek modelin kaçırdığı ilk ortak soruyu (`[7]`) çözdü, ancak kör `BLIND-60`’ta ek doğru üretmedi (`30/60`). Donör erken çıkış (`specialist-fast`) bit-özdeş `0.00e+00` farkla TTFT’yi %12,5–27,9 düşürdü; semantik yönlendirici kör kümede 15/15 adversarial tuzağı doğru sınıflandırdı (%98,3 vs anahtar kelime %73,3).
+> **24 Aralık 2026 · Önerilen ana sürüm `sem-fusion` · Korunan 3. seri referansı `specialist`**
+> 3 kümede toplam **147 soruda** (`DEV-60 + FRESH-27 + BLIND-60`): **`sem-fusion`** (semantik gizli-durum yönlendirici + tam UTF-8 çapraz-tokenizer önek füzyonu) **84/147 (%57,14)** alarak **3/3 kümede de en yüksek puanı** elde etti (`35/60`, `17/27`, `32/60`) ve hem korunan referans `specialist`’i (**81/147 · %55,10**) hem kendi sıfır-aktarım kontrolünü (`sem-pull-control`, **79/147 · `+5 / -0`**) geçti.
+> Yönlendirmesiz sabit Qwen alıcısı (`dual-qwen-a0`) **77/147 (%52,38)** ile tek Qwen’e (`70/147`) `+7` ekledi ve tek Gemma’yı (`76/147`) geçti. Donör erken çıkış (`specialist-fast`) bit-özdeş `0.00e+00` farkla TTFT’yi %12,5–27,9 düşürdü; semantik yönlendirici kör kümede 15/15 adversarial tuzağı doğru sınıflandırdı (**%98,3** vs anahtar kelime %73,3).
 
 ## Projeyi devralırken
 
-1. [Güncel sonuçları](rapor.md) ve [üçüncü serinin yöntemini](docs/light_trials.md) okuyun. İlk serinin [final_report.md](reports/final_report.md) dosyası tarihsel bir kayıttır.
+1. [Güncel sonuçları](rapor.md) ve [4. seri kanıtlarını](reports/round_four/) okuyun. `specialist` ve `specialist-control` 3. seri referansı olarak korunur; ana önerilen sürüm `sem-fusion`’dur.
 2. `git status -sb` ile yerel değişiklikleri kontrol edin. Hazır çalışma alanında aşağıdaki hızlı başlangıcı kullanın. Temiz bir klonda önce [kurulum](#kurulum) gerekir.
-3. Yeni bir yöntem deneyecekseniz `specialist` ile `specialist-control` profillerini **aynı sorularla** karşılaştırın. Yalnızca Gemma veya Qwen ile karşılaştırma, model seçimi ile köprü etkisini ayıramaz.
+3. Yeni bir yöntem deneyecekseniz `sem-fusion`, `specialist` ve bunların **sıfır-aktarım (`*-control`) ile eşleşmemiş donör (`*-mismatch`)** kontrollerini **aynı sorularla** karşılaştırın.
 4. Sonuçları ayrı bir klasöre yazın. [Tekrar betikleri](#deneyleri-yeniden-çalıştırma) önceki kanıtları korur.
 
 ### Hazır çalışma alanında hızlı başlangıç
@@ -22,26 +22,31 @@ Komutları depo kökünden çalıştırın. Göreli dosya yolları çalışma di
 ```bash
 git status -sb
 git log -1 --oneline
-ls -lh .local/{gemma.gguf,qwen.gguf,ridge.json,reverse-ridge.json}
+ls -lh .local/{gemma.gguf,qwen.gguf,semantic-router.json,bridge-v2-late-gemma.json,bridge-v2-late-qwen.json}
 cargo fmt --check
 cargo test --release
 cargo build --release
+target/release/medusa sem-fusion "Rust dilinde üç elemanlı bir dizi örneği ver."
+# Referans 3. seri profili (değiştirilmeden korundu):
 target/release/medusa specialist "Rust dilinde üç elemanlı bir dizi örneği ver."
 ```
 
-Çalıştırılabilir dosyanın adı `medusa`, ilk argüman profil adıdır. **`medusa medusa` eski yüksek kazançlı ridge deneyini çalıştırır.** Tek soruyu tırnak içinde tek argüman olarak verin. Soru verilmezse çıkarım profilleri test kümesini çalıştırır. Standart çıktı yanıt veya JSONL, standart hata akışı llama.cpp günlükleridir.
+Çalıştırılabilir dosyanın adı `medusa`, ilk argüman profil adıdır. **Ana sürüm `medusa sem-fusion`**, korunan 3. seri referansı `medusa specialist`, eski yüksek kazançlı ridge deneyi `medusa medusa`’dır. Tek soruyu tırnak içinde tek argüman olarak verin. Soru verilmezse çıkarım profilleri test kümesini çalıştırır. Standart çıktı yanıt veya JSONL, standart hata akışı llama.cpp günlükleridir.
 
 ## Sonuçlar nasıl okunmalı?
 
-| Sistem | 60 soru | 27 yeni soru | 60 soruda ort. yanıt | Tepe RSS |
-|---|---:|---:|---:|---:|
-| Gemma | 32 · %53,33 | 14 · %51,85 | 3,295 sn | 3.633 MiB |
-| Qwen | 27 · %45,00 | 14 · %51,85 | **2,286 sn** | **2.658 MiB** |
-| Light | 31 · %51,67 | 14 · %51,85 | 4,546 sn | 4.632 MiB |
-| Adaptive | 31 · %51,67 | 13 · %48,15 | 3,831 sn | 4.117 MiB |
-| **Specialist** | **34 · %56,67** | **16 · %59,26** | 3,953 sn | 4.343 MiB |
+| Sistem | DEV-60 | FRESH-27 | BLIND-60 (kör) | **Toplam (147)** | Not |
+|---|---:|---:|---:|---:|---|
+| Gemma (tek model) | 32 · %53,33 | 14 · %51,85 | 30 · %50,00 | 76 · %51,70 | Tek model referansı |
+| Qwen (tek model) | 27 · %45,00 | 14 · %51,85 | 29 · %48,33 | 70 · %47,62 | En hızlı tek model |
+| `dual-qwen-a0` | 30 · %50,00 | 17 · %62,96 | 30 · %50,00 | 77 · %52,38 | Sabit Qwen (**+7**, yönlendirme yok) |
+| `sem-pull-control` | 34 · %56,67 | 15 · %55,56 | 30 · %50,00 | 79 · %53,74 | Semantik yönlendirici, 0 aktarım |
+| `sem-pull` | 32 · %53,33 | 16 · %59,26 | 30 · %50,00 | 78 · %53,06 | Saf gizli çekme (`FRESH` novel `[7]`) |
+| Specialist (ref) | 34 · %56,67 | 16 · %59,26 | 31 · %51,67 | 81 · %55,10 | Korunan 3. seri referansı |
+| `medusa-v2` | 34 · %56,67 | **17 · %62,96** | 31 · %51,67 | 82 · %55,78 | Gizli çekme + önek füzyonu (`mm` 75) |
+| **`sem-fusion` (ana)** | **35 · %58,33** | **17 · %62,96** | **32 · %53,33** | **84 · %57,14** | **3/3 kümede 1. · `+5 / -0` vs kontrol** |
 
-**En iyi puan ile en kısa süre farklı profillerde.** İlk kümede Specialist, Light’a göre üç doğru kazandı ve ortalama 0,593 saniye daha erken yanıt verdi. Qwen tek başına daha hızlıydı. Adaptive aynı kümede sadece 29 soruda köprüyü açarak Light’ın puanını korudu. Yeni kümede Light’ın bir doğru gerisinde kaldı.
+**`sem-fusion` üç kümenin tamamında hem tek modelleri hem referans `specialist`’i hem kendi sıfır-aktarım kontrolünü geçti.** İlk 3 serinin hız/RSS ve Light/Adaptive karşılaştırma tabloları [rapor.md](rapor.md) içinde korunmaktadır.
 
 ### Kazancın kaynağı
 
@@ -198,12 +203,21 @@ cargo build --release
 
 [Plan örneği](examples/plan.rs) uyumlu çifti tanır. Çıktıda `dense residual layers 10 and 16` beklenir. Yeni bir mimari için otomatik bağlayıcı üretmez. [Hazırlama betiği](examples/prepare.sh) çevrimdışı dönüşüm yapar, Qwen için MTP’yi kapatır ve tamamlanmış dosyayı son adına taşır. Mevcut GGUF dosyasını atlar. Yarım kalmış eski bir dosya varsa boyutunu ve günlükleri doğrulayın. Tek başına dosyanın varlığı geçerli olduğu anlamına gelmez.
 
-### 3. Specialist için iki harita çiftini üretin
+### 3. `sem-fusion` (ana sürüm) ve `specialist` (referans) kalibrasyonlarını üretin
 
-Tek model ve sıralı token modları için bu aşama gerekmez. Aşağıdaki komutlar mevcut yerel kalibrasyon çıktılarını yeniler. Yalnız ilk kurulumda veya kontrollü yeniden kalibrasyonda çalıştırın. Kalibrasyon metinleri derlemeye gömülüdür.
+Tek model ve sıralı token modları için bu aşama gerekmez. Ana sürüm `sem-fusion` (ve `medusa-v2` / `sem-pull`) için 620 benchmark-dışı ankor üzerinden çok-katmanlı kalibrasyon ve semantik yönlendirici üretilir:
 
 ```bash
-unset MEDUSA_PANEL MEDUSA_PROBE MEDUSA_FRESH
+unset MEDUSA_PANEL MEDUSA_PROBE MEDUSA_FRESH MEDUSA_BLIND
+target/release/medusa collect-layers > .local/collect_layers.out
+.local/env/bin/python -u research/analyze_layers.py --export > .local/analyze_layers.txt
+target/release/medusa sem-fusion "Bir örnekle özyinelemeyi açıkla."
+```
+
+3. seri referansı `specialist` için 40 ankorluk eski haritalar ayrıca korunur:
+
+```bash
+unset MEDUSA_PANEL MEDUSA_PROBE MEDUSA_FRESH MEDUSA_BLIND
 target/release/medusa collect > .local/hidden.jsonl
 target/release/medusa collect-reverse > .local/reverse-hidden.jsonl
 wc -l .local/hidden.jsonl .local/reverse-hidden.jsonl
@@ -212,7 +226,7 @@ wc -l .local/hidden.jsonl .local/reverse-hidden.jsonl
 target/release/medusa specialist "Bir örnekle özyinelemeyi açıkla."
 ```
 
-Her JSONL dosyasında **40 satır** beklenir. Kalibrasyon ayrıca `orthogonal` ve `cca` dosyalarını oluşturur. Model, tokenizer, şablon, nicemleme veya katman konumu değiştiğinde eski haritaları geçerli varsaymayın. Aynı boyutta olup farklı uzaya ait bir harita otomatik olarak reddedilmeyebilir.
+Model, tokenizer, şablon, nicemleme veya katman konumu değiştiğinde eski haritaları ve `semantic-router.json` dosyasını geçerli varsaymayın; yeni model çifti için kalibrasyon yeniden çalıştırılmalıdır.
 
 ## Deneyleri yeniden çalıştırma
 
@@ -223,26 +237,29 @@ cargo fmt --check
 cargo test --release
 cargo build --release
 .local/env/bin/python tests/calibration.py
+.local/env/bin/python tests/round_four_calibration.py
 target/release/medusa align > .local/alignment.jsonl
 target/release/medusa verify > .local/intervention.jsonl
 ```
 
-İlk dört komut biçim, Rust testleri, derleme ve sayısal kalibrasyon kontrolünü çalıştırır. Son ikisi gerçek modelleri yükler. `align` bayt sınırlarını karşılaştırır. `verify`, `.local/cca.json` ile iki aktarım yönünü bağımsız olarak açıp kapatır.
+İlk beş komut biçim, Rust testleri, derleme ve sayısal kalibrasyon kontrollerini çalıştırır. Son ikisi gerçek modelleri yükler. `align` bayt sınırlarını karşılaştırır. `verify`, `.local/cca.json` ile iki aktarım yönünü bağımsız olarak açıp kapatır.
 
 ### Tek bir profili ölçme
 
 ```bash
-unset MEDUSA_PANEL MEDUSA_PROBE MEDUSA_FRESH
+unset MEDUSA_PANEL MEDUSA_PROBE MEDUSA_FRESH MEDUSA_BLIND
 run=$(mktemp -d .local/manual.XXXXXX)
-target/release/medusa specialist > "$run/specialist.jsonl" 2> "$run/specialist.log"
+target/release/medusa sem-fusion > "$run/sem-fusion.jsonl" 2> "$run/sem-fusion.log"
+MEDUSA_BLIND=1 target/release/medusa sem-fusion > "$run/blind-sem-fusion.jsonl" 2> "$run/blind.log"
 MEDUSA_FRESH=1 target/release/medusa specialist-control > "$run/control.jsonl" 2> "$run/control.log"
-wc -l "$run/specialist.jsonl" "$run/control.jsonl"
+wc -l "$run/sem-fusion.jsonl" "$run/blind-sem-fusion.jsonl" "$run/control.jsonl"
 ```
 
 | Seçim | Kapsam |
 |---|---|
-| Ortam değişkeni yok | [60 soru](benchmarks/tasks.tsv), 10 alan × 6 |
+| Ortam değişkeni yok | [60 geliştirme sorusu](benchmarks/tasks.tsv), 10 alan × 6 |
 | `MEDUSA_FRESH=1` | [27 kısa soru](benchmarks/fresh.tsv), 9 alan × 3, uzun bağlam yok |
+| `MEDUSA_BLIND=1` | [60 kör soru](benchmarks/blind.tsv), 10 alan × 6, 15 adversarial yönlendirici tuzağı dahil |
 | `MEDUSA_PANEL=1` | Varsayılan kümede her alanın ilk sorusu, 10 satır |
 | `MEDUSA_PROBE=1` | Varsayılan kümede önceki kayıplar, 6 ve 25 numaralı sorular |
 
@@ -251,12 +268,13 @@ Filtreleri tek tek kullanın. Sayılar sıfırdan başlar ve her kümede yeniden
 ### Tüm serileri tekrarlama
 
 ```bash
-unset MEDUSA_PANEL MEDUSA_PROBE MEDUSA_FRESH
-bash benchmarks/light_trials.sh
+unset MEDUSA_PANEL MEDUSA_PROBE MEDUSA_FRESH MEDUSA_BLIND
+bash benchmarks/round_four.sh
 ```
 
 | Betik | Çalıştırdığı işler | Yeni çıktı klasörü |
 |---|---|---|
+| [round_four.sh](benchmarks/round_four.sh) | Eksikse 620 ankorluk kalibrasyon + yönlendiriciyi üretir, `BLIND-60` üzerinde `sem-fusion`, `medusa-v2`, `sem-pull`, `specialist`, `specialist-fast` ve `zero`/`mismatch` kontrollerini çalıştırır. | `.local/round4-run.*` |
 | [light_trials.sh](benchmarks/light_trials.sh) | Önceki 60 soruluk Gemma, Qwen ve Light kayıtlarını kopyalar. Adaptive ile Specialist’i yeniden çalıştırır. 27 soruda beş profil ve Specialist kontrolünü çalıştırır. | `.local/light-run.*` |
 | [second.sh](benchmarks/second.sh) | Sıralı token, iki kısa dikkat deneyi, Consensus, iki kayıp kontrolü ve Light. Hazır ters yön kalibrasyonu gerekir. | `.local/second.*` |
 | [repeat.sh](benchmarks/repeat.sh) | İlk temel koşular, iki kalibrasyon, ridge, CCA, müdahale testi ve ters yön. Kendi çalışma klasöründe kalibrasyon üretir. | `.local/run.*` |
@@ -266,27 +284,32 @@ Betikler tek seferlik ve sıralıdır. Düşük bellekli makinelerde aynı anda 
 ### Puanlama ve kayıtlar
 
 - Her soru eşit ağırlıklıdır. Açgözlü token seçimi kullanılır. Qwen düşünme modu kapalıdır. Kod üretimi, hata ayıklama ve algoritma sorularında sınırlı bir tamsayı ifade yorumlayıcısı 416 pozitif girdi çifti dener. Modelin ürettiği sistem komutları çalıştırılmaz.
-- Diğer görevler kısa referanslarla karşılaştırılır. `Farad (F)` gibi doğru bilgi içeren cevaplar biçim yüzünden puan kaybedebilir. Uzun bağlam testi 140 kayıttan değer bulmayı ölçer. Çok aşamalı alanda son beş profil de iki kümede sıfır aldı.
-- Her satırda `question`, `gold`, `answer`, `correct`, `error`, `truncated`, `tokens`, `ttft`, `seconds`, `tps` ve `peak_rss` bulunur. Yeni kayıtlarda `receiver` çıktı modelini, `relative_delta` iki yöndeki güncelleme normlarının oranını gösterir. Sıralı üretimde `trace`, Consensus’ta `changes` kullanılır. Eski kayıtların alanları farklı olabilir.
+- Diğer görevler kısa referanslarla karşılaştırılır. `Farad (F)` gibi doğru bilgi içeren cevaplar biçim yüzünden puan kaybedebilir. Uzun bağlam testi 140 kayıttan değer bulmayı ölçer. Çok aşamalı alanda son profiller de iki kümede sıfır aldı.
+- Her satırda `question`, `gold`, `answer`, `correct`, `error`, `truncated`, `tokens`, `ttft`, `seconds`, `tps` ve `peak_rss` bulunur. Yeni kayıtlarda `receiver` çıktı modelini, `relative_delta` iki yöndeki güncelleme normlarının oranını, 4. seride ayrıca `mode`, `routing_prob`, `fusion_beta` ve `changes` alanlarını gösterir.
 - İlk token süresi şablon ve tokenizasyonu kapsar. Model yüklemesi hariçtir. Adım hızı ilk token sonrasında, varsa bitiş kararı dahil hesaplanır. Toplam hız için adım sayılarını ve süreleri ayrı ayrı toplayın. RSS süreç tepe değeridir. Her koşu tek kez ölçüldü.
-- 27 soru [7d49d21](https://github.com/Uunan/Medusa/commit/7d49d21) sürümünde ölçümden önce kaydedildi. Önceki görevlerin benzerlerini içerir. Sonuçları artık bilindiği için gelecek çalışmada bağımsız doğrulama amacıyla yeni bir küme ayırın.
+- 60 kör soru ([blind.tsv](benchmarks/blind.tsv)) `00884c8` sürümünde ölçümden önce dondurulup 4. seri mimarisi (`766ce98`) sonrasında tek seferde ölçüldü.
 
 ## Kaynak kodda nereden başlanır?
 
 | Dosya | Sorumluluk |
 |---|---|
 | [main.rs](src/main.rs) | CLI, sohbet şablonları, profil seçimi, test satırları, çıktı ve süre ölçümü |
+| [round_four.rs](src/round_four.rs) | Ana sürüm `sem-fusion` ile `medusa-v2`, `sem-pull`, `dual-*` ve `zero`/`mismatch` kontrol akışı |
+| [semantic_router.rs](src/semantic_router.rs) | Benchmark-dışı `l_out-14` gizli-durum yönlendirici ve entropi kalibrasyon istatistikleri |
+| [prefix_fusion.rs](src/prefix_fusion.rs) | Z-skorlu entropi ağırlıklı tam UTF-8 çapraz-tokenizer önek olasılık füzyonu |
+| [bridge_v2.rs](src/bridge_v2.rs) | Yüksek-ranklı çok-katmanlı norm-koruyucu `residual-pull` ve jeodezik `mismatch` kontrolü |
 | [lib.rs](src/lib.rs) | Model kaydı, tensor denetimi, profil uyumu ve güvenli ifade puanlayıcısı |
-| [native.c](src/native.c) · [build.rs](build.rs) | llama.cpp bağlantısı, CPU bağlamı, ggml geri çağrıları, son konumu geri alma ve logit farkı |
-| [model_adapter.rs](src/model_adapter.rs) | Ortak adaptör, aktivasyon okuma, güncelleme, kalibrasyon toplama |
-| [router.rs](src/router.rs) | Specialist kuralı ve model/harita çiftinin birlikte değiştirilmesi |
-| [fusion_scheduler.rs](src/fusion_scheduler.rs) · [hidden_state_bridge.rs](src/hidden_state_bridge.rs) | Ön geçiş sırası, düşük boyutlu dönüşüm ve norm sınırı |
+| [native.c](src/native.c) · [build.rs](build.rs) | llama.cpp bağlantısı, CPU bağlamı, çok-katmanlı ggml geri çağrıları, donör erken çıkış, `top_probs` ve geri alma |
+| [model_adapter.rs](src/model_adapter.rs) | Ortak adaptör, çok-katmanlı aktivasyon okuma/enjeksiyon ve `collect-layers` |
+| [router.rs](src/router.rs) | 3. seri Specialist anahtar-kelime kuralı ve model/harita çiftinin değiştirilmesi |
+| [fusion_scheduler.rs](src/fusion_scheduler.rs) · [hidden_state_bridge.rs](src/hidden_state_bridge.rs) | 3. seri ön geçiş sırası, bit-özdeş `prefill_fast` erken çıkış, düşük boyutlu dönüşüm |
 | [adaptive.rs](src/adaptive.rs) | İlk iki logit farkına göre geçiş, paralel bileşeni çıkarma, son konumu tekrar işleme |
-| [memory_bridge.rs](src/memory_bridge.rs) · [consensus.rs](src/consensus.rs) | Eşlenmiş örnekler üzerinden dikkat ve yakın adayların ilk bayt ile yeniden sıralanması |
+| [memory_bridge.rs](src/memory_bridge.rs) · [consensus.rs](src/consensus.rs) | Eşlenmiş örnekler üzerinden dikkat ve 2. seri ilk-bayt yeniden sıralama |
 | [alternate.rs](src/alternate.rs) · [token_alignment.rs](src/token_alignment.rs) | Bağımsız önbellekler, token sırası, bayt ve karakter sınırı kontrolleri |
 | [intervention.rs](src/intervention.rs) | Gidiş ve dönüş bağlantılarını ayrı ayrı kapatma deneyi |
-| [light_compare.py](benchmarks/light_compare.py) | Satır eşleme, sistem metrikleri, köprüsüz referans, CSV/JSON çıktıları |
-| [tests](tests) | Puanlama, profil tanıma, test kümesi ayrımı ve sayısal kalibrasyon kontrolleri |
+| [analyze_layers.py](research/analyze_layers.py) · [round_four_compare.py](benchmarks/round_four_compare.py) | Katman hizalama matrisi, yönlendirici/köprü ihracı ve 4. seri karşılaştırma/hata ayrımı |
+| [light_compare.py](benchmarks/light_compare.py) | 3. seri satır eşleme, sistem metrikleri, köprüsüz referans |
+| [tests](tests) | Puanlama, profil tanıma, kör küme izolasyonu ve sayısal kalibrasyon kontrolleri |
 
 ## Sık karşılaşılan sorunlar
 
