@@ -10,7 +10,7 @@ Runner *load_model(const char *path){
  llama_backend_init();
  Runner *r=calloc(1,sizeof(Runner));
  struct llama_model_params m=llama_model_default_params();
- m.n_gpu_layers=99;
+ m.n_gpu_layers=0; static ggml_backend_dev_t devices[1]={NULL}; m.devices=devices;
  r->model=llama_model_load_from_file(path,m);
  if(!r->model)abort();
  r->v=llama_model_get_vocab(r->model);

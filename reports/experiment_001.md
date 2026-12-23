@@ -1,0 +1,5 @@
+# 001 · Yerel hazırlık ve arka uç
+
+Başlık denetimi iki dosyada da son veri ofsetinin dosya boyutuna ulaştığını gösterdi. Bu bütünlük kontrolü checksum doğrulaması sağlamaz. Gemma 26 yoğun blok, 8/4 sorgu ve KV başlığı, 2304 gizli boyut, 9216 ara boyut ve 256000 sözcük içeriyor. Qwen metin dalında 18 doğrusal ve 6 tam dikkat bloğu, 8/2 başlık, 2048 gizli boyut, 6144 ara boyut ve 248320 embedding satırı var. Görsel dal ve mtp.* anahtarları ayrıca mevcut. Envanterde iki dil omurgasında da yönlendirilen uzman yok. Müdahale için MLP sonrası artık akış (l_out), giriş embedding veya çıkış logitleri kullanılabilir.
+
+8 GiB RAM nedeniyle BF16 çift çalıştırma yapılmadı. Gemma dönüştürücüsü --no-mtp seçeneğini reddetti, seçenek yalnızca Qwen'e uygulandı. Yazımı süren GGUF açılınca başlık doğrulaması başarısız oldu. Tamamlanmış kopyalar Q4_K_M olarak 1623.67 ve 1215.22 MiB tensor verisi içeriyor. Metal aygıtı komut kuyruğu oluşturamadı. CPU seçilerek tekrar başlatıldı. Bu hazırlık hataları soru başına hata oranına dahil değil.
