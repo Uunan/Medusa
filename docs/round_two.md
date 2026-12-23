@@ -29,3 +29,9 @@ target/release/medusa consensus "Bir örnek ver."
 ```
 
 Önceki serilerde kullanılan görevler yeniden kullanılıyor. Yeni sonuçlar kör test sayılmaz.
+
+## Sonradan seçilmiş iki soru
+
+Gemma'nın daha önce çözüp ters yönlü ridge ile kaybettiği 6 ve 25 numaralı soruları ayrıca incelemek için `MEDUSA_PROBE=1` seçeneği kullanılır. Bu filtre yalnızca test satırlarını seçer, çıkarım kuralını değiştirmez. `reverse-control` iki yöne de sıfır ekler. `light` her iki haritanın ridge çıkışını 0,05 ile çarpar, sonra önceki medyan norm sınırını uygular. Bu iki sorudan toplam doğruluk tahmin edilemez.
+
+`bash benchmarks/second.sh` ikinci seriyi yeni bir yerel klasörde bir kez çalıştırır. Önceden ölçülmüş Gemma, Qwen ve reverse yanıtlarıyla eşleştirir. İki GGUF, reverse-hidden.jsonl ve reverse-ridge.json hazır olmalıdır.

@@ -105,6 +105,8 @@ fn main() {
         "ridge" | "cca" | "orthogonal" => Some((name.as_str(), 1.)),
         "bounded-cca" | "bounded-ridge" => Some((name.as_str(), 1.)),
         "attention" | "innovation" | "consensus" => Some((name.as_str(), 1.)),
+        "reverse-control" => Some(("bounded-reverse-ridge", 0.)),
+        "light" => Some(("bounded-reverse-ridge", 0.05)),
         "reverse" => Some(("bounded-reverse-ridge", 1.)),
         "medusa" => Some(("ridge", 2.)),
         _ => panic!("expected gemma, qwen, collect, control, ridge, cca, orthogonal or medusa"),
@@ -113,7 +115,13 @@ fn main() {
         "qwen"
     } else if matches!(
         name.as_str(),
-        "alt-g" | "reverse" | "attention" | "innovation" | "consensus"
+        "alt-g"
+            | "reverse"
+            | "reverse-control"
+            | "light"
+            | "attention"
+            | "innovation"
+            | "consensus"
     ) {
         "gemma"
     } else if config.is_some() {
@@ -124,6 +132,12 @@ fn main() {
     let scheduler = config.map(|(method, gain)| fusion_scheduler::Scheduler::new(method, gain));
     for (id, row) in include_str!("../benchmarks/tasks.tsv").lines().enumerate() {
         if args.len() == 2 && std::env::var("MEDUSA_PANEL").as_deref() == Ok("1") && id % 6 != 0 {
+            continue;
+        }
+        if args.len() == 2
+            && std::env::var("MEDUSA_PROBE").as_deref() == Ok("1")
+            && ![6, 25].contains(&id)
+        {
             continue;
         }
         let mut it = row.split('\t');
