@@ -1,4 +1,5 @@
 mod alternate;
+mod consensus;
 mod fusion_scheduler;
 mod hidden_state_bridge;
 mod intervention;
@@ -103,7 +104,7 @@ fn main() {
         "control" => Some(("ridge", 0.)),
         "ridge" | "cca" | "orthogonal" => Some((name.as_str(), 1.)),
         "bounded-cca" | "bounded-ridge" => Some((name.as_str(), 1.)),
-        "attention" | "innovation" => Some((name.as_str(), 1.)),
+        "attention" | "innovation" | "consensus" => Some((name.as_str(), 1.)),
         "reverse" => Some(("bounded-reverse-ridge", 1.)),
         "medusa" => Some(("ridge", 2.)),
         _ => panic!("expected gemma, qwen, collect, control, ridge, cca, orthogonal or medusa"),
@@ -112,7 +113,7 @@ fn main() {
         "qwen"
     } else if matches!(
         name.as_str(),
-        "alt-g" | "reverse" | "attention" | "innovation"
+        "alt-g" | "reverse" | "attention" | "innovation" | "consensus"
     ) {
         "gemma"
     } else if config.is_some() {
@@ -162,6 +163,13 @@ fn main() {
             Some(s) => s.prefill(&m, &input, &q),
             None => (m.decode(&input), [0.; 2]),
         };
+        let mut voting = name == "consensus" && q.len() <= 192;
+        let mut changes = 0;
+        if voting {
+            let new = scheduler.as_ref().unwrap().vote(&m, t);
+            changes += i32::from(t != new);
+            t = new;
+        }
         let first = begin.elapsed().as_secs_f64();
         let mut turns = peer
             .as_ref()
@@ -175,10 +183,20 @@ fn main() {
                 t = turns.emit(t, &mut out, n < limit);
                 continue;
             }
-            out.extend(m.bytes(t));
+            let bytes = m.bytes(t);
+            out.extend(&bytes);
             n += 1;
             if n < limit {
                 t = m.decode(&[t]);
+                if voting && n < 8 && t >= 0 {
+                    let s = scheduler.as_ref().unwrap();
+                    voting = s.advance(&bytes);
+                    if voting {
+                        let new = s.vote(&m, t);
+                        changes += i32::from(t != new);
+                        t = new;
+                    }
+                }
             }
         }
         let elapsed = begin.elapsed().as_secs_f64();
@@ -190,7 +208,7 @@ fn main() {
         let score = t != -2 && medusa::grade(code, &answer, gold);
         println!(
             "{}",
-            serde_json::json!({"trace":turns.map(|a|a.trace),"relative_delta":ratios,"id":id,"system":name,"category":cat,"question":q,"gold":gold,"answer":answer,"correct":score,"error":t== -2,"truncated":n==limit,"input":input.len(),"tokens":n,"ttft":first,"seconds":elapsed,"tps":(n-i32::from(n==limit)) as f64/(elapsed-first),"peak_rss":rss()})
+            serde_json::json!({"changes":changes,"trace":turns.map(|a|a.trace),"relative_delta":ratios,"id":id,"system":name,"category":cat,"question":q,"gold":gold,"answer":answer,"correct":score,"error":t== -2,"truncated":n==limit,"input":input.len(),"tokens":n,"ttft":first,"seconds":elapsed,"tps":(n-i32::from(n==limit)) as f64/(elapsed-first),"peak_rss":rss()})
         );
     }
 }

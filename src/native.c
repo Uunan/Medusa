@@ -82,3 +82,4 @@ int logits_copy(Runner *r, float *out, int cap) {
 int encode_piece(Runner *r, const char *s, int n, int *out, int cap) {
     return llama_tokenize(r->v, s, n, out, cap, false, false);
 }
+bool terminal(Runner *r,int id) { return llama_vocab_is_eog(r->v,id); }

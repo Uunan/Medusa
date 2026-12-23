@@ -4,7 +4,7 @@ extern "C" {
     fn encode_piece(r: Ptr, s: *const u8, n: i32, out: *mut i32, cap: i32) -> i32;
 }
 impl Model {
-    fn transcode(&self, bytes: &[u8]) -> Option<Vec<i32>> {
+    pub fn transcode(&self, bytes: &[u8]) -> Option<Vec<i32>> {
         let mut ids = vec![0; 1024];
         let n = unsafe {
             encode_piece(

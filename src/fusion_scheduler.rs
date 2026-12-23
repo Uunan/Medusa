@@ -18,7 +18,7 @@ fn tail(s: &str) -> &str {
 }
 impl Scheduler {
     pub fn new(method: &str, gain: f32) -> Self {
-        let memory = matches!(method, "attention" | "innovation").then(Memory::load);
+        let memory = matches!(method, "attention" | "innovation" | "consensus").then(Memory::load);
         let innovation = method != "attention";
         let method = if memory.is_some() {
             "bounded-reverse-ridge"
@@ -37,6 +37,14 @@ impl Scheduler {
             limited: method.starts_with("bounded-"),
             gain,
         }
+    }
+    pub fn vote(&self, m: &Model, t: i32) -> i32 {
+        super::consensus::choose(m, &self.donor, t)
+    }
+    pub fn advance(&self, bytes: &[u8]) -> bool {
+        self.donor
+            .transcode(bytes)
+            .is_some_and(|ids| self.donor.decode(&ids) >= 0)
     }
     pub fn prefill(&self, q: &Model, input: &[i32], prompt: &str) -> (i32, [f32; 2]) {
         let (last, head) = input.split_last().unwrap();

@@ -3,7 +3,7 @@ use super::{hidden_state_bridge::Bridge, model_adapter::Adapter, Model, Ptr};
 extern "C" {
     fn logits_copy(p: Ptr, out: *mut f32, cap: i32) -> i32;
 }
-fn logits(q: &Model) -> Vec<f32> {
+pub fn logits(q: &Model) -> Vec<f32> {
     let mut v = vec![0.; 300000];
     let n = unsafe { logits_copy(q.p, v.as_mut_ptr(), v.len() as i32) };
     assert!(n > 0);
