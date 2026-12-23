@@ -1,0 +1,27 @@
+knowledge	Capital of Kenya?	Nairobi
+knowledge	What is the chemical symbol for silver?	Ag
+knowledge	Who painted Guernica? Surname only.	Picasso
+logic	Sana is taller than Ben. Ben is taller than Li. Who is shortest?	Li
+logic	Every bird in the park is black. Is every black thing in the park a bird? yes/no	no
+logic	If today is Monday, what day is it in eleven days?	Friday
+math	28*13	364
+math	GCD of 72 and 60?	12
+math	11*11-19	102
+tr	'Ev' kelimesinin çoğulunu yaz.	evler
+tr	'Erken' kelimesinin zıt anlamlısını yaz.	geç
+tr	'Masayı Can sildi.' Masayı kim sildi?	Can
+en	Past tense of teach?	taught
+en	Plural of tooth?	teeth
+en	In 'Kim called Ray', who placed the call?	Kim
+code	Add five to the triple of y.	3*y+5
+code	Seconds in x minutes and y seconds.	60*x+y
+code	Remainder when y is divided by 7.	y%7
+debug	Fix x*y to return the sum instead.	x+y
+debug	Fix x/3 to return the remainder instead.	x%3
+debug	Fix x+y*3 to triple the entire sum.	(x+y)*3
+algorithm	Zero-based left child index of x in a binary heap.	2*x+1
+algorithm	Wrap x forward by y on a zero-based ring of size 17.	(x+y)%17
+algorithm	Minimum number of pages with 5 slots each for x entries.	(x+4)/5
+multi	Two bags hold 11 marbles each. Lose four marbles and divide the rest equally among three children. How many per child?	6
+multi	A ticket costs 15. Buy three tickets and pay 50. Change?	5
+multi	A train travels 80 km per hour for two hours then 50 km in the next hour. Total km?	210

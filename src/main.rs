@@ -6,6 +6,7 @@ mod hidden_state_bridge;
 mod intervention;
 mod memory_bridge;
 mod model_adapter;
+mod router;
 mod token_alignment;
 use std::{
     ffi::{c_void, CString},
@@ -107,13 +108,14 @@ fn main() {
         "bounded-cca" | "bounded-ridge" => Some((name.as_str(), 1.)),
         "attention" | "innovation" | "consensus" => Some((name.as_str(), 1.)),
         "reverse-control" => Some(("bounded-reverse-ridge", 0.)),
+        "specialist" => Some(("bounded-reverse-ridge", 0.0125)),
         "adaptive" => Some(("bounded-reverse-ridge", 0.05)),
         "light" => Some(("bounded-reverse-ridge", 0.05)),
         "reverse" => Some(("bounded-reverse-ridge", 1.)),
         "medusa" => Some(("ridge", 2.)),
         _ => panic!("expected gemma, qwen, collect, control, ridge, cca, orthogonal or medusa"),
     };
-    let m = Model::new(if name == "alt-q" {
+    let mut m = Model::new(if name == "alt-q" {
         "qwen"
     } else if matches!(
         name.as_str(),
@@ -122,6 +124,7 @@ fn main() {
             | "reverse-control"
             | "light"
             | "adaptive"
+            | "specialist"
             | "attention"
             | "innovation"
             | "consensus"
@@ -132,8 +135,14 @@ fn main() {
     } else {
         name
     });
-    let scheduler = config.map(|(method, gain)| fusion_scheduler::Scheduler::new(method, gain));
-    for (id, row) in include_str!("../benchmarks/tasks.tsv").lines().enumerate() {
+    let mut scheduler = config.map(|(method, gain)| fusion_scheduler::Scheduler::new(method, gain));
+    let mut router = (name == "specialist").then(router::Router::new);
+    let tasks = if std::env::var("MEDUSA_FRESH").as_deref() == Ok("1") {
+        include_str!("../benchmarks/fresh.tsv")
+    } else {
+        include_str!("../benchmarks/tasks.tsv")
+    };
+    for (id, row) in tasks.lines().enumerate() {
         if args.len() == 2 && std::env::var("MEDUSA_PANEL").as_deref() == Ok("1") && id % 6 != 0 {
             continue;
         }
@@ -175,6 +184,9 @@ fn main() {
             format!("Give only the short answer without explanation. {key}")
         };
         let begin = Instant::now();
+        if let Some(r) = router.as_mut() {
+            r.select(&mut m, scheduler.as_mut().unwrap(), &q);
+        }
         let input = m.prompt(&q);
         let (mut t, ratios) = match &scheduler {
             Some(s) if name == "adaptive" => s.adaptive(&m, &input, &q),
@@ -226,7 +238,7 @@ fn main() {
         let score = t != -2 && medusa::grade(code, &answer, gold);
         println!(
             "{}",
-            serde_json::json!({"changes":changes,"trace":turns.map(|a|a.trace),"relative_delta":ratios,"id":id,"system":name,"category":cat,"question":q,"gold":gold,"answer":answer,"correct":score,"error":t== -2,"truncated":n==limit,"input":input.len(),"tokens":n,"ttft":first,"seconds":elapsed,"tps":(n-i32::from(n==limit)) as f64/(elapsed-first),"peak_rss":rss()})
+            serde_json::json!({"receiver":if m.g{"gemma"}else{"qwen"},"changes":changes,"trace":turns.map(|a|a.trace),"relative_delta":ratios,"id":id,"system":name,"category":cat,"question":q,"gold":gold,"answer":answer,"correct":score,"error":t== -2,"truncated":n==limit,"input":input.len(),"tokens":n,"ttft":first,"seconds":elapsed,"tps":(n-i32::from(n==limit)) as f64/(elapsed-first),"peak_rss":rss()})
         );
     }
 }
