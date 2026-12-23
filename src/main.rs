@@ -2,6 +2,7 @@ mod alternate;
 mod fusion_scheduler;
 mod hidden_state_bridge;
 mod intervention;
+mod memory_bridge;
 mod model_adapter;
 mod token_alignment;
 use std::{
@@ -102,13 +103,17 @@ fn main() {
         "control" => Some(("ridge", 0.)),
         "ridge" | "cca" | "orthogonal" => Some((name.as_str(), 1.)),
         "bounded-cca" | "bounded-ridge" => Some((name.as_str(), 1.)),
+        "attention" | "innovation" => Some((name.as_str(), 1.)),
         "reverse" => Some(("bounded-reverse-ridge", 1.)),
         "medusa" => Some(("ridge", 2.)),
         _ => panic!("expected gemma, qwen, collect, control, ridge, cca, orthogonal or medusa"),
     };
     let m = Model::new(if name == "alt-q" {
         "qwen"
-    } else if name == "alt-g" || name == "reverse" {
+    } else if matches!(
+        name.as_str(),
+        "alt-g" | "reverse" | "attention" | "innovation"
+    ) {
         "gemma"
     } else if config.is_some() {
         "qwen"

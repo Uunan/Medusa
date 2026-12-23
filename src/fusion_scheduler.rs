@@ -1,3 +1,4 @@
+use super::memory_bridge::Memory;
 use super::{hidden_state_bridge::Bridge, model_adapter::Adapter, Model};
 
 pub struct Scheduler {
@@ -5,6 +6,8 @@ pub struct Scheduler {
     bridge: Bridge,
     gain: f32,
     limited: bool,
+    memory: Option<Memory>,
+    innovation: bool,
 }
 fn tail(s: &str) -> &str {
     let mut offset = s.len().saturating_sub(192);
@@ -15,7 +18,16 @@ fn tail(s: &str) -> &str {
 }
 impl Scheduler {
     pub fn new(method: &str, gain: f32) -> Self {
+        let memory = matches!(method, "attention" | "innovation").then(Memory::load);
+        let innovation = method != "attention";
+        let method = if memory.is_some() {
+            "bounded-reverse-ridge"
+        } else {
+            method
+        };
         Self {
+            memory,
+            innovation,
             donor: Model::new(if method.contains("reverse-") {
                 "qwen"
             } else {
@@ -29,15 +41,29 @@ impl Scheduler {
     pub fn prefill(&self, q: &Model, input: &[i32], prompt: &str) -> (i32, [f32; 2]) {
         let (last, head) = input.split_last().unwrap();
         q.observe(head, 1, None);
-        let mut forward = self.bridge.forward.transfer(&q.read(0), self.gain);
+        let x = q.read(0);
+        let mut forward = match &self.memory {
+            Some(mem) => mem.send(&x),
+            None => self.bridge.forward.transfer(&x, self.gain),
+        };
         if self.limited {
             self.bridge.forward.limit(&mut forward);
+            if self.memory.is_some() {
+                forward.iter_mut().for_each(|v| *v *= 0.5);
+            }
         }
         let g = &self.donor;
         g.observe(&g.prompt(tail(prompt)), 3, Some((1, &forward)));
-        let mut reverse = self.bridge.reverse.transfer(&g.read(1), self.gain);
+        let z = g.read(1);
+        let mut reverse = match &self.memory {
+            Some(mem) => mem.receive(&x, &z, self.innovation),
+            None => self.bridge.reverse.transfer(&z, self.gain),
+        };
         if self.limited {
             self.bridge.reverse.limit(&mut reverse);
+            if self.memory.is_some() {
+                reverse.iter_mut().for_each(|v| *v *= 0.5);
+            }
         }
         let token = q.observe(&[*last], 2, Some((2, &reverse)));
         let norm = |a: &[f32]| a.iter().map(|v| v * v).sum::<f32>().sqrt();
