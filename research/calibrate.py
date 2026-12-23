@@ -49,5 +49,5 @@ if __name__=='__main__':
             cos=((a*b).sum(1)/np.linalg.norm(a,axis=1)/np.linalg.norm(b,axis=1)).mean()
             print(f'|{method}|{label}|{cos:.4f}|{((a-b)**2).sum()/(b*b).sum():.4f}|')
             mx,v,w=factor(x,y,method)
-            maps.append(dict(mean=mx.tolist(),basis=v.tolist(),output=w.tolist()))
+            maps.append(dict(target_norm=float(np.median(np.linalg.norm(y,axis=1))),mean=mx.tolist(),basis=v.tolist(),output=w.tolist()))
         Path(f'.local/{method}.json').write_text(json.dumps(maps,allow_nan=False))

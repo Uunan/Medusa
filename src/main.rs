@@ -70,7 +70,10 @@ fn rss() -> i64 {
 }
 fn main() {
     let args: Vec<_> = std::env::args().collect();
-    let name = &args[1];
+    let Some(name) = args.get(1) else {
+        eprintln!("Usage: medusa MODEL [QUESTION]");
+        return;
+    };
     if name == "align" {
         token_alignment::audit(&Model::new("qwen"), &Model::new("gemma"));
         return;
@@ -83,12 +86,16 @@ fn main() {
         "gemma" | "qwen" => None,
         "control" => Some(("ridge", 0.)),
         "ridge" | "cca" | "orthogonal" => Some((name.as_str(), 1.)),
+        "bounded-cca" | "bounded-ridge" => Some((name.as_str(), 1.)),
         "medusa" => Some(("ridge", 2.)),
         _ => panic!("expected gemma, qwen, collect, control, ridge, cca, orthogonal or medusa"),
     };
     let m = Model::new(if config.is_some() { "qwen" } else { name });
     let scheduler = config.map(|(method, gain)| fusion_scheduler::Scheduler::new(method, gain));
     for (id, row) in include_str!("../benchmarks/tasks.tsv").lines().enumerate() {
+        if args.len() == 2 && std::env::var("MEDUSA_PANEL").as_deref() == Ok("1") && id % 6 != 0 {
+            continue;
+        }
         let mut it = row.split('\t');
         let cat = it.next().unwrap();
         let key = it.next().unwrap();

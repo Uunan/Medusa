@@ -25,3 +25,14 @@ python3 benchmarks/report.py gemma qwen medusa
 `control` sıfır kazanç, `ridge`, `orthogonal` ve `cca` birim kazanç, `medusa` iki kat ridge kazancı kullanır. İki yön için ayrı dönüşümler vardır. 40 kısa örnekle kalibrasyon, ön eğitim veya ağırlık birleştirme yapmaz. Makinede Metal komut kuyruğu açılamadığından CPU seçilmiştir. Kullanım macOS arm64 üzerinde denenmektedir. Deneysel CLI 3800 giriş token'ı ve tek soruda 240 çıktı token'ı ile sınırlıdır.
 
 MIT lisansı burada yazılan koda aittir. Model ve üçüncü taraf yazılım lisansları ayrıca geçerlidir.
+
+## Kontrollü denemeler
+
+`bounded-ridge` ve `bounded-cca` her aktarım vektörünü ilgili hedef katmanın kalibrasyon örneklerindeki medyan L2 normunun %20'siyle sınırlar. Anlık oran bu nedenle %20'den farklı olabilir. Hızlı kontrol için `MEDUSA_PANEL=1` her kategorinin ilk sorusunu çalıştırır. Bu çıktıyı 60 satırlık tam koşularla karıştırmayın.
+
+```sh
+MEDUSA_PANEL=1 target/release/medusa control > reports/control_panel.jsonl
+target/release/medusa bounded-cca > reports/bounded-cca.jsonl
+python3 benchmarks/report.py gemma qwen medusa bounded-cca
+python3 benchmarks/compare.py medusa bounded-cca
+```

@@ -4,6 +4,7 @@ pub struct Scheduler {
     donor: Model,
     bridge: Bridge,
     gain: f32,
+    limited: bool,
 }
 fn tail(s: &str) -> &str {
     let mut offset = s.len().saturating_sub(192);
@@ -16,17 +17,24 @@ impl Scheduler {
     pub fn new(method: &str, gain: f32) -> Self {
         Self {
             donor: Model::new("gemma"),
-            bridge: Bridge::load(method),
+            bridge: Bridge::load(method.strip_prefix("bounded-").unwrap_or(method)),
+            limited: method.starts_with("bounded-"),
             gain,
         }
     }
     pub fn prefill(&self, q: &Model, input: &[i32], prompt: &str) -> (i32, [f32; 2]) {
         let (last, head) = input.split_last().unwrap();
         q.observe(head, 1, None);
-        let forward = self.bridge.forward.transfer(&q.read(0), self.gain);
+        let mut forward = self.bridge.forward.transfer(&q.read(0), self.gain);
+        if self.limited {
+            self.bridge.forward.limit(&mut forward);
+        }
         let g = &self.donor;
         g.observe(&g.prompt(tail(prompt)), 3, Some((1, &forward)));
-        let reverse = self.bridge.reverse.transfer(&g.read(1), self.gain);
+        let mut reverse = self.bridge.reverse.transfer(&g.read(1), self.gain);
+        if self.limited {
+            self.bridge.reverse.limit(&mut reverse);
+        }
         let token = q.observe(&[*last], 2, Some((2, &reverse)));
         let norm = |a: &[f32]| a.iter().map(|v| v * v).sum::<f32>().sqrt();
         let ratios = [
