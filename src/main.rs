@@ -84,6 +84,29 @@ fn main() {
         eprintln!("Usage: medusa MODEL [QUESTION]");
         return;
     };
+    if name == "pack-safetensors" {
+        let py = if std::path::Path::new(".local/env/bin/python").exists() {
+            ".local/env/bin/python"
+        } else {
+            "python3"
+        };
+        let mut cmd = std::process::Command::new(py);
+        cmd.arg("research/pack_safetensors.py");
+        if let Some(first) = args.get(2) {
+            if !first.starts_with('-') {
+                cmd.arg("--out").arg(first).args(&args[3..]);
+            } else {
+                cmd.args(&args[2..]);
+            }
+        }
+        let status = cmd
+            .status()
+            .expect("failed to launch research/pack_safetensors.py");
+        if !status.success() {
+            std::process::exit(status.code().unwrap_or(1));
+        }
+        return;
+    }
     if round_four::handles(name) {
         round_four::run(name, &args);
         return;

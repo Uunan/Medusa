@@ -228,6 +228,28 @@ target/release/medusa specialist "Bir örnekle özyinelemeyi açıkla."
 
 Model, tokenizer, şablon, nicemleme veya katman konumu değiştiğinde eski haritaları ve `semantic-router.json` dosyasını geçerli varsaymayın; yeni model çifti için kalibrasyon yeniden çalıştırılmalıdır.
 
+### 4. Tek `model.safetensors` + tek `tokenizer.json` paketleme (HuggingFace)
+
+`sem-fusion` için donuk Gemma 2 2B IT + Qwen 3.5 2B (metin) ağırlıklarını ve `l_out-14` semantik yönlendiriciyi tek bir `model.safetensors` (~8,37 GiB BF16, 610 tensor) ve tek bir birleşik `tokenizer.json` (~20,5 MB) dosyasında paketleyebilirsiniz. Paketleyici 16 MiB bloklarla akış halinde yazar (8 GiB bellekli makinelerde ~340 MB tepe RSS), kaynak model klasörlerine dokunmaz ve ağırlıkları değiştirmez:
+
+```bash
+target/release/medusa pack-safetensors .local/medusa-sem-fusion
+# veya doğrudan Python ile:
+.local/env/bin/python research/pack_safetensors.py --out .local/medusa-sem-fusion
+```
+
+Üretilen dizin (`model.safetensors`, `tokenizer.json`, `tokenizer_config.json`, `config.json` ve `*_medusa.py` dosyaları) standart `transformers` arayüzüyle (`trust_remote_code=True`, ~10+ GiB RAM/VRAM önerilir) yüklenir:
+
+```python
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+path = ".local/medusa-sem-fusion"
+tok = AutoTokenizer.from_pretrained(path, trust_remote_code=True)
+model = AutoModelForCausalLM.from_pretrained(path, trust_remote_code=True, dtype=torch.bfloat16)
+print(model.generate_text("Rust dilinde üç elemanlı bir dizi örneği ver.", tok))
+```
+
 ## Deneyleri yeniden çalıştırma
 
 ### Önce hızlı doğrulama
@@ -238,11 +260,12 @@ cargo test --release
 cargo build --release
 .local/env/bin/python tests/calibration.py
 .local/env/bin/python tests/round_four_calibration.py
+.local/env/bin/python tests/pack_safetensors.py
 target/release/medusa align > .local/alignment.jsonl
 target/release/medusa verify > .local/intervention.jsonl
 ```
 
-İlk beş komut biçim, Rust testleri, derleme ve sayısal kalibrasyon kontrollerini çalıştırır. Son ikisi gerçek modelleri yükler. `align` bayt sınırlarını karşılaştırır. `verify`, `.local/cca.json` ile iki aktarım yönünü bağımsız olarak açıp kapatır.
+İlk altı komut biçim, Rust testleri, derleme, sayısal kalibrasyon ve tek-safetensors/tek-tokenizer paketleyici kontrollerini çalıştırır. Son ikisi gerçek modelleri yükler. `align` bayt sınırlarını karşılaştırır. `verify`, `.local/cca.json` ile iki aktarım yönünü bağımsız olarak açıp kapatır.
 
 ### Tek bir profili ölçme
 
@@ -308,6 +331,7 @@ Betikler tek seferlik ve sıralıdır. Düşük bellekli makinelerde aynı anda 
 | [alternate.rs](src/alternate.rs) · [token_alignment.rs](src/token_alignment.rs) | Bağımsız önbellekler, token sırası, bayt ve karakter sınırı kontrolleri |
 | [intervention.rs](src/intervention.rs) | Gidiş ve dönüş bağlantılarını ayrı ayrı kapatma deneyi |
 | [analyze_layers.py](research/analyze_layers.py) · [round_four_compare.py](benchmarks/round_four_compare.py) | Katman hizalama matrisi, yönlendirici/köprü ihracı ve 4. seri karşılaştırma/hata ayrımı |
+| [pack_safetensors.py](research/pack_safetensors.py) · [hf_package/](research/hf_package/) | `sem-fusion` için tek `model.safetensors` + tek `tokenizer.json` HuggingFace paketleyicisi |
 | [light_compare.py](benchmarks/light_compare.py) | 3. seri satır eşleme, sistem metrikleri, köprüsüz referans |
 | [tests](tests) | Puanlama, profil tanıma, kör küme izolasyonu ve sayısal kalibrasyon kontrolleri |
 
