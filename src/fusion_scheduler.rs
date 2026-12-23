@@ -16,7 +16,11 @@ fn tail(s: &str) -> &str {
 impl Scheduler {
     pub fn new(method: &str, gain: f32) -> Self {
         Self {
-            donor: Model::new("gemma"),
+            donor: Model::new(if method.contains("reverse-") {
+                "qwen"
+            } else {
+                "gemma"
+            }),
             bridge: Bridge::load(method.strip_prefix("bounded-").unwrap_or(method)),
             limited: method.starts_with("bounded-"),
             gain,

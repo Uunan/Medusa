@@ -36,8 +36,11 @@ for name in control bounded-ridge orthogonal; do
 done
 run bounded-cca
 "$bin" verify >reports/intervention.jsonl 2>.local/verify.log
+"$bin" collect-reverse >.local/reverse-hidden.jsonl 2>.local/reverse-hidden.log
+"$py" "$root/research/calibrate.py" --reverse >reports/experiment_006.md
+run reverse
 "$py" "$bench/panel.py" >reports/experiment_004.md
-"$py" "$bench/categories.py" gemma qwen medusa bounded-cca
-"$py" "$bench/report.py" gemma qwen medusa bounded-cca >reports/comparison.md
-"$py" "$bench/compare.py" medusa bounded-cca >>reports/comparison.md
+"$py" "$bench/categories.py" gemma qwen medusa bounded-cca reverse
+"$py" "$bench/report.py" gemma qwen medusa bounded-cca reverse >reports/comparison.md
+"$py" "$bench/compare.py" medusa bounded-cca reverse >>reports/comparison.md
 cat reports/comparison.md

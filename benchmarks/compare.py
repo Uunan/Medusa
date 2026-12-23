@@ -8,14 +8,16 @@ def read(n):
     assert len(data)==60 and not any(r['error'] for r in data)
     return data
 
-q=read('qwen')
+q=read("qwen")
 for name in sys.argv[1:]:
     data=read(name)
+    base="gemma" if name=="reverse" else "qwen"
+    q=read(base)
     assert all(r['question']==s['question'] for r,s in zip(q,data))
     print(f'## {name}\n')
     changed=[r['id'] for r,s in zip(q,data) if r['answer']!=s['answer']]
-    print(f'Qwen ile harfiyen farklı {len(changed)} yanıt {changed}.\n')
-    for i,d in enumerate(['Q → G','G → Q']):
+    print(f'{base} ile harfiyen farklı {len(changed)} yanıt {changed}.\n')
+    for i,d in enumerate(["G → Q","Q → G"] if name=="reverse" else ["Q → G","G → Q"]):
         ratios=[r['relative_delta'][i] for r in data]
         print(f'{d} göreli ekleme normu, medyan {median(ratios):.4f}, en yüksek {max(ratios):.4f}.\n')
     for flag in (True,False):

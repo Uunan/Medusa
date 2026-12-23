@@ -13,3 +13,7 @@ Bu planlama iki yönde aynı soruya bağlı çalışır. Bağımsız düğüm ol
 Her yön için X kaynak ve Y hedef olmak üzere sütun ortalamaları çıkarılır. İnce SVD ile örnek altuzayında hesap yapılır. Ridge cezası ortalama kare tekil değerin 0,2 katıdır. Ölçekli ortogonal Procrustes yalnızca gözlenen altuzayda uygulanır. Düzenlenmiş CCA beyazlatılmış çapraz kovaryansın 12 baskın yönünü kullanır. Yalnızca tahmin edilen fark eklenir. Kalibrasyon sırasında iki yön de müdahalesiz durumları görür. Çalışırken ikinci harita ilk müdahaleyi taşıyan durumu gördüğünden dağılım kayabilir.
 
 Her kayıttaki relative_delta iki yöndeki eklemenin L2 normunun alıcının önceki normuna oranıdır. Sıfırdan farklı oran bir güncellemeyi gösterir. Faydayı değerlendirmek için yanlış eşlenmiş kontrol ve daha büyük kör test gereklidir.
+
+## Ters yön
+
+`collect-reverse` aynı örnekleri kullanır, bu kez ilk ve son aşamada Gemma, ortada Qwen çalışır. Dolayısıyla iki haritanın katman uçları ve istatistikleri değişir. `research/calibrate.py --reverse` ayrı bir harita takımı yazar. `reverse` her iki yönde medyan hedef normunun %20'siyle sınırlı ridge kullanır. Dizilerde ilk oran Gemma → Qwen, ikinci oran Qwen → Gemma'dır. Sonraki token'ları yalnızca Gemma üretir. Bu deney çıktı omurgası ve dönüşüm seçimini birlikte değiştirdiği için farkı tek etkene bağlamak mümkün değildir.

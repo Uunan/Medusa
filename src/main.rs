@@ -83,6 +83,10 @@ fn main() {
         token_alignment::audit(&Model::new("qwen"), &Model::new("gemma"));
         return;
     }
+    if name == "collect-reverse" {
+        model_adapter::collect(&Model::new("gemma"), &Model::new("qwen"));
+        return;
+    }
     if name == "collect" {
         model_adapter::collect(&Model::new("qwen"), &Model::new("gemma"));
         return;
@@ -92,10 +96,17 @@ fn main() {
         "control" => Some(("ridge", 0.)),
         "ridge" | "cca" | "orthogonal" => Some((name.as_str(), 1.)),
         "bounded-cca" | "bounded-ridge" => Some((name.as_str(), 1.)),
+        "reverse" => Some(("bounded-reverse-ridge", 1.)),
         "medusa" => Some(("ridge", 2.)),
         _ => panic!("expected gemma, qwen, collect, control, ridge, cca, orthogonal or medusa"),
     };
-    let m = Model::new(if config.is_some() { "qwen" } else { name });
+    let m = Model::new(if name == "reverse" {
+        "gemma"
+    } else if config.is_some() {
+        "qwen"
+    } else {
+        name
+    });
     let scheduler = config.map(|(method, gain)| fusion_scheduler::Scheduler::new(method, gain));
     for (id, row) in include_str!("../benchmarks/tasks.tsv").lines().enumerate() {
         if args.len() == 2 && std::env::var("MEDUSA_PANEL").as_deref() == Ok("1") && id % 6 != 0 {
