@@ -1,6 +1,7 @@
 mod fusion_scheduler;
 mod hidden_state_bridge;
 mod model_adapter;
+mod token_alignment;
 use std::{
     ffi::{c_void, CString},
     time::Instant,
@@ -70,6 +71,10 @@ fn rss() -> i64 {
 fn main() {
     let args: Vec<_> = std::env::args().collect();
     let name = &args[1];
+    if name == "align" {
+        token_alignment::audit(&Model::new("qwen"), &Model::new("gemma"));
+        return;
+    }
     if name == "collect" {
         model_adapter::collect(&Model::new("qwen"), &Model::new("gemma"));
         return;
