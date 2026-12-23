@@ -105,45 +105,46 @@ bash benchmarks/light_trials.sh
 
 # Dördüncü deney serisi · Yüksek-Ranklı Gizli Durum Çekmesi, Çapraz-Tokenizer Önek Füzyonu ve Semantik Yönlendirme
 
-23 Aralık 2026 · Referans sürüm: `specialist` (3. seri korundu)
+23–24 Aralık 2026 · Korunan 3. seri referansı: `specialist`
 
-Dördüncü seride `specialist` ve `specialist-control` profilleri değiştirilmeden referans sürüm olarak korundu. Önceki serilerde gerçek bilgi aktarımını sınırlayan beş kök neden (rank-39 darboğazı, çift sayımlı ekleme, katman seçimi, donör erken çıkış eksikliği ve 1-baytlık konsensüs/anahtar-kelime kırılganlığı) izole edilip kontrollü deneylerle sınandı.
+Dördüncü seride `specialist` ve `specialist-control` profilleri değiştirilmeden referans sürüm olarak korundu. Önceki serilerde gerçek bilgi aktarımını sınırlayan beş kök neden (rank-39 darboğazı, çift sayımlı ekleme, katman seçimi, donör erken çıkış eksikliği ve 1-baytlık konsensüs/anahtar-kelime kırılganlığı) izole edilip 3 kümede toplam **147 soru** (`DEV-60 + FRESH-27 + BLIND-60`) üzerinde kontrollü olarak ölçüldü.
 
-## Öne çıkan ölçüm bulguları
+## 147 soruluk tam özet (`DEV-60 + FRESH-27 + BLIND-60`)
 
-1. **Örneklem ve rank ölçeklenmesi (`anchors_v2.tsv`, `N=620` benchmark-dışı ankor):** Kalibrasyon eğitim kümesini `N=32`’den `N=500`’e çıkarmak (120 ayrılmış doğrulama örneğinde) `Q16 → G16` göreli karesel hatasını **`0,5095 → 0,1848`** (kosinüs `0,701 → 0,907`), `G16 → Q16` hatasını **`0,4400 → 0,1696`** (kosinüs `0,754 → 0,914`) düzeyine indirdi. Geç katmanlar arası (`Q23→G22`, `G25→Q21`, `result_norm→result_norm`) merkezlenmiş kosinüs `0,85–0,90` aralığında ölçüldü ([layer_analysis.txt](reports/round_four/layer_analysis.txt)).
-2. **İçeriğe bağlı saf gizli durum aktarımı + ilk ortak yeni çözüm (sabit alıcı, yönlendirme yok):** Norm-koruyucu residual-pull (`h_new = ‖h‖ · unit(h + α(ŷ − h))`) ile `FRESH-27`’de:
-   - Sabit alıcı `Qwen` (`pull-qwen`, `G25→Q21`, `α=0,25`): **`15/27` (%55,56)** (`+[7] -[]`), sıfır kontrol `14/27`, aynı normda eşleşmemiş donör (`pull-qwen-mismatch`, medyan Δ `0,1134`) **`13/27` (%48,15)**.
-   - Sabit alıcı `Gemma` (`pull-gemma`, `Q23→G22`, `α=0,45`): **`15/27` (%55,56)** (`+[7] -[]`), sıfır kontrol `14/27`, eşleşmemiş kontrol `14/27` (`+[7] -[20]`).
-   - Her iki yön de tek başlarına yanlış yanıtladıkları 7 numaralı soruyu (`GCD of 72 and 60?`, Gemma=`18`, Qwen=`6`) bağımsız olarak **`12`** biçiminde çözdü (projede her iki tek modelin kaçırdığı bir sorunun ilk kez çözülmesi).
-   - Pertürbasyon arttıkça (`%6,6 → %21,3`) norm-eşlemeli `mismatch` puanı monoton biçimde `14 → 13 → 12 → 11 → 9`’a çökerken, eşleşmiş `pull` doğruluğu korudu veya yükseltti (`Matched − Mismatch = +1 → +4`).
-   - Buna karşın `DEV-60`’ta güven kapısı olmayan/geniş kapılı saf `sem-pull` (`32/60`, `-[25, 31]`) `sem-pull-control`’ün (`34/60`) gerisinde kaldı; Gemma’nın nazik marjlı (`sought`) ve emin sorularında koşulsuz gizli durum çekmesi yanlış veya gürültülü yön taşıyabiliyor.
-3. **Çapraz-tokenizer tam UTF-8 önek olasılık füzyonu (yeni en yüksek puanlar):**
-   - **Sabit alıcı `Qwen` (`dual-qwen-a0`, sıfır yönlendirme!):** `DEV-60`’ta **`27/60 → 30/60`** (`+[1: Tungsten, 29: Better, 35: 2*x+2*y] -[]`, 0 kayıp); `FRESH-27`’de **`14/27 → 17/27` (%62,96)** (`+[7: 12, 12: taught, 22: ( (x + y) % 17 )] -[]`, 0 kayıp; `mismatch` `11/27` — **+6 soru fark**).
-   - **`sem-fusion` (`DEV-60` en yüksek puan):** **`35/60` (%58,33)** — `specialist` (`34/60`) ve `sem-pull-control`’ü (`34/60`) sıfır kayıpla (`+[35] -[]`) geçti; daha düşük ilk token süresi (`3,478 sn` vs `3,630 sn`) ve daha az RSS (`4049 MiB` vs `4343 MiB`).
-   - **`medusa-v2` (`FRESH-27` en yüksek puan):** **`17/27` (%62,96)** — `specialist` (`16/27`) ve `sem-pull-control`’ü (`15/27`) sıfır kayıpla (`+[7, 22] -[]`, novel `[7]`) geçti; `medusa-v2-mismatch` `13/27` (**+4 soru fark**). Aynı zamanda ilk token süresi `0,987 sn` (Specialist `1,296 sn`, **%23,8 hızlı**), toplam yanıt `1,243 sn` (Specialist `1,528 sn`, **%18,7 hızlı**).
-4. **Donör erken çıkış (`specialist-fast`, bit-düzeyinde özdeş hızlanma):** `l_out-16` sonrası blokları ve `lm_head`’i `cb_eval` ile atlamak `FRESH-27`’de `0.00e+00` farkla birebir aynı `16/27` yanıtı üretirken TTFT’yi `1,663 sn → 1,199 sn` (**%27,9**), `BLIND-60`’ta `31/60` birebir koruyarak TTFT’yi `2,681 sn → 2,346 sn` (**%12,5**) düşürdü.
-5. **Dondurulmuş 60 soruluk kör küme (`benchmarks/blind.tsv`, 1. parti temel + adversarial yönlendirici testi):**
-   - `gemma` `30/60` (%50,00), `qwen` `29/60` (%48,33), birlik üst sınırı `38/60`.
-   - Referans `specialist` ve `specialist-control` her ikisi de **`31/60` (%51,67)** verdi (`+[] / -[]` — köprü katkısı sıfır).
-   - **Adversarial yönlendirici kıyası (15 tuzak soru: açık dil adı içermeyen kod/matematik soruları + teknik kelime içeren genel kültür/dil soruları):** Specialist’in anahtar-kelime yönlendiricisi alan ayrımında `44/60` (%73,3) alırken, yalnızca benchmark-dışı ankorlarla eğitilen semantik gizli-durum yönlendirici (`l_out-14`) **`59/60` (%98,3)** ile 15 adversarial sorunun 15’ini de doğru sınıflandırdı (`sem-pull-control` görev puanı `30/60`, çünkü `blind.tsv`’de Gemma iki kod sorusunda Qwen’i geçti).
-   - Not: `BLIND-60` 2. parti aktarım koşuları (`sem-pull`, `sem-fusion`, `medusa-v2` ve `mismatch` kontrolleri) kullanıcı isteğiyle durduruldu; kod ve kör küme dondurulmuş halde `bash benchmarks/round_four.sh` ile çalıştırılmaya hazırdır.
+|Profil|DEV-60|FRESH-27|BLIND-60 (kör)|**Toplam (147 soru)**|Not|
+|---|---:|---:|---:|---:|---|
+|gemma (tek model)|32/60 (%53,33)|14/27 (%51,85)|30/60 (%50,00)|76/147 (%51,70)|Referans|
+|qwen (tek model)|27/60 (%45,00)|14/27 (%51,85)|29/60 (%48,33)|70/147 (%47,62)|Referans|
+|dual-qwen-a0 (sabit Qwen, yönlendirme yok)|30/60 (%50,00)|17/27 (%62,96)|30/60 (%50,00)|77/147 (%52,38)|**Sabit alıcıda +7 doğru (Gemma’yı geçti)**|
+|sem-pull-control (semantik yönlendirici, 0 aktarım)|34/60 (%56,67)|15/27 (%55,56)|30/60 (%50,00)|79/147 (%53,74)|Anahtar kelimesiz sıfır kontrol|
+|sem-pull (saf gizli çekme, logit füzyonu yok)|32/60 (%53,33)|16/27 (%59,26)|30/60 (%50,00)|78/147 (%53,06)|`FRESH-27`’de novel `[7]`|
+|specialist (3. seri referansı)|34/60 (%56,67)|16/27 (%59,26)|31/60 (%51,67)|81/147 (%55,10)|Korunan referans|
+|medusa-v2 (semantik + gizli çekme + önek füzyonu)|34/60 (%56,67)|**17/27 (%62,96)**|31/60 (%51,67)|82/147 (%55,78)|`mismatch` 75/147 (**+7 fark**)|
+|**sem-fusion (semantik + tam UTF-8 önek füzyonu)**|**35/60 (%58,33)**|**17/27 (%62,96)**|**32/60 (%53,33)**|**84/147 (%57,14)**|**3/3 kümede en yüksek · `+5 / -0` vs sıfır kontrol**|
 
-## 4. seri özet karşılaştırma tabloları
+## Öne çıkan bilimsel bulgular
+
+1. **Örneklem ve rank ölçeklenmesi (`anchors_v2.tsv`, `N=620` benchmark-dışı ankor):** Kalibrasyon eğitim kümesini `N=32`’den `N=500`’e çıkarmak (120 ayrılmış doğrulama örneğinde) `Q16 → G16` göreli karesel hatasını **`0,5095 → 0,1848`** (kosinüs `0,701 → 0,907`), `G16 → Q16` hatasını **`0,4400 → 0,1696`** (kosinüs `0,754 → 0,914`) düzeyine indirdi ([layer_analysis.txt](reports/round_four/layer_analysis.txt)).
+2. **İçeriğe bağlı saf gizli durum aktarımı + ilk ortak yeni çözüm:** Norm-koruyucu residual-pull (`h_new = ‖h‖ · unit(h + α(ŷ − h))`) ile `FRESH-27`’de hem sabit `Qwen` (`pull-qwen`, `15/27`, `mismatch` `13/27`) hem sabit `Gemma` (`pull-gemma`, `15/27`) iki tek modelin de kaçırdığı 7 numaralı soruyu (`GCD of 72 and 60?`, Gemma=`18`, Qwen=`6`) bağımsız olarak **`12`** biçiminde çözdü. Pertürbasyon arttıkça (`%6,6 → %21,3`) norm-eşlemeli `mismatch` `14 → 13 → 12 → 11 → 9`’a çökerken eşleşmiş `pull` `14–15` bandını korudu (`Matched − Mismatch = +1 → +4`). Bununla birlikte kör `BLIND-60` kümesinde güven kapılı saf `sem-pull` sıfır kayıpla `30/60` verdi (`+[] / -[]`); yani saf sürekli gizli durum aktarımının kör genelleme kazancı hâlâ sınırlıdır.
+3. **Çapraz-tokenizer tam UTF-8 önek olasılık füzyonu (`sem-fusion` ve sabit alıcılı `dual-qwen-a0`):**
+   - **`sem-fusion`**, 3 benchmark kümesinin 3’ünde de hem referans `specialist`’i (`35 vs 34`, `17 vs 16`, `32 vs 31`) hem de kendi sıfır-aktarım kontrolünü (`sem-pull-control`: `35 vs 34`, `17 vs 15`, `32 vs 30`) **sıfır kayıpla (`+5 / -0`)** geçti: toplam **`84/147` (%57,14)**.
+   - **Yönlendirmesiz sabit alıcı (`dual-qwen-a0`):** `DEV-60`’ta `27 → 30` (`+[1: Tungsten, 29: Better, 35: 2*x+2*y]`), `FRESH-27`’de `14 → 17` (`+[7: 12, 12: taught, 22: ( (x + y) % 17 )]`, `mismatch` `11/27`), `BLIND-60`’ta `29 → 30` (`+[32, 35] -[14]`, `mismatch` `29/60`) ile toplam **`70 → 77/147`** (**+7 doğru**).
+   - **Kör kümede `mismatch` analizi (dürüst bulgu):** `BLIND-60`’ta `sem-fusion` (`32/60`) `sem-fusion-mismatch`’ı (`31/60`, `+[37] -[]`) geçti. `sf-mismatch`’in `id=32` ve `id=35`’i de çözebilmesinin nedeni, `pick_mismatch`’in bu iki kod sorusu için farklı kategoriden olsa da yine ifade formatlı (`debug`/`algorithm`) bir donör seçip Qwen’i yanlış başlangıç token’ı (`7` veya `(`) dışına itmesidir; buna karşılık `sf-mismatch` içerik uyumsuzluğu yüzünden `id=37`’yi (`x%5 → ((x + 1) / 5) * 5 - x`) ve `dual-q-mm` Türkçe `id=20`’yi (`Kodlar → Açık`) bozdu.
+4. **Donör erken çıkış (`specialist-fast`, bit-düzeyinde özdeş hızlanma):** `cb_eval` ile `l_out-16` sonrası katmanları ve `lm_head`’i atlamak `FRESH-27`’de `0.00e+00` farkla `16/27` koruyarak TTFT’yi `1,663 sn → 1,199 sn` (**-%27,9**), `BLIND-60`’ta `31/60` koruyarak TTFT’yi `2,681 sn → 2,346 sn` (**-%12,5**) düşürdü.
+5. **Adversarial yönlendirici testi (`BLIND-60`):** 15 adversarial soru (dil adı içermeyen kod/matematik + teknik kelime içeren genel kültür/dil) üzerinde `specialist` anahtar-kelime yönlendiricisi alan ayrımında `44/60` (%73,3) alırken, yalnızca benchmark-dışı ankorlarla eğitilen semantik gizli-durum yönlendirici (`l_out-14`) **`59/60` (%98,3)** ile 15/15 adversarial soruyu doğru sınıflandırdı.
+
+## 4. seri ayrıntılı tablolar
 
 ### DEV-60 (`reports/round_four/dev/summary.md`)
 
-|Profil|Doğru|Başarı|İlk token (sn)|Yanıt (sn)|RSS (MiB)|Biçim/Muhakeme Hata|Not|
+|Profil|Doğru|Başarı|İlk token (sn)|Yanıt (sn)|RSS (MiB)|Biçim/Muhakeme Hata|Kazanım/Kayıp (vs kendi kontrolü)|
 |---|---:|---:|---:|---:|---:|---:|---|
-|gemma (ref)|32/60|%53,33|2,798|3,295|3633|2/26|Tek model|
-|qwen (ref)|27/60|%45,00|2,104|2,286|2658|3/30|Tek model|
+|gemma / qwen (ref)|32 / 27|%53,33 / %45,00|2,798 / 2,104|3,295 / 2,286|3633 / 2658|2/26 · 3/30|Tek modeller|
 |specialist (ref)|34/60|%56,67|3,630|3,953|4343|4/22|3. seri referans|
 |sem-pull-control|34/60|%56,67|3,883|4,206|4154|3/23|Semantik yönlendirici, 0 aktarım|
-|sem-pull|32/60|%53,33|2,495|2,666|4149|3/25|Saf gizli çekme (`-[25, 31]`)|
-|sem-pull-mismatch|32/60|%53,33|4,735|5,071|4589|3/25|Norm-eşlemeli kontrol|
-|**sem-fusion**|**35/60**|**%58,33**|3,478|4,026|**4049**|2/23|**En yüksek DEV-60 (`+[35] -[]`)**|
-|medusa-v2|34/60|%56,67|**2,483**|**2,790**|4069|2/24|`+[35] -[25]`, mismatch’e +3|
-|medusa-v2-mismatch|31/60|%51,67|3,012|3,265|4353|2/27|Eşleşmemiş donör kontrolü|
+|sem-pull / mismatch|32 / 32|%53,33 / %53,33|2,495 / 4,735|2,666 / 5,071|4149 / 4589|3/25|`-[25, 31]`|
+|**sem-fusion**|**35/60**|**%58,33**|3,478|4,026|**4049**|2/23|**`+[35] -[]` (en yüksek DEV-60)**|
+|medusa-v2 / mismatch|34 / 31|%56,67 / %51,67|**2,483** / 3,012|**2,790** / 3,265|4069 / 4353|2/24 · 2/27|`+[35] -[25]` (**+3 vs mm**)|
 |dual-qwen-a0|30/60|%50,00|1,864|2,157|4127|1/29|Sabit Qwen +3 (`+[1, 29, 35] -[]`)|
 
 ### FRESH-27 (`reports/round_four/fresh/summary.md`)
@@ -157,18 +158,23 @@ Dördüncü seride `specialist` ve `specialist-control` profilleri değiştirilm
 |pull-gemma / ctrl / mismatch|15 / 14 / 14|%55,56 / %51,85 / %51,85|1,502|2,018|4046|Sabit Gemma, saf gizli çekme `+[7]` (novel!)|
 |**dual-qwen-a0 / mismatch**|**17 / 11**|**%62,96 / %40,74**|1,470|1,901|4442|**Sabit Qwen +3 (`+[7, 12, 22] -[]`, +6 vs mm)**|
 |sem-pull / ctrl / mismatch|16 / 15 / 14|%59,26 / %55,56 / %51,85|**0,929**|**1,073**|**4025**|Saf gizli çekme `+[7] -[]` (+2 vs mm)|
-|**medusa-v2 / ctrl / mismatch**|**17 / 15 / 13**|**%62,96 / %55,56 / %48,15**|0,987|1,243|4432|**En yüksek FRESH-27 (`+[7, 22] -[]`, +4 vs mm)**|
+|**sem-fusion / mismatch**|**17 / 13**|**%62,96 / %48,15**|1,848|2,441|4032|**`+[7, 22] -[]` (novel `[7]`, +4 vs mm)**|
+|**medusa-v2 / mismatch**|**17 / 13**|**%62,96 / %48,15**|0,987|1,243|4432|**`+[7, 22] -[]` (novel `[7]`, +4 vs mm)**|
 
-### BLIND-60 — 1. Parti Temel ve Yönlendirici Kıyaslaması (`reports/round_four/blind/summary.md`)
+### BLIND-60 — Tam Kör Değerlendirme (`reports/round_four/blind/summary.md`)
 
-|Profil|Doğru|Başarı|İlk token (sn)|Yanıt (sn)|RSS (MiB)|Alan Ayrımı Doğruluğu|
-|---|---:|---:|---:|---:|---:|---:|
-|gemma|30/60|%50,00|1,799|2,075|3065|—|
-|qwen|29/60|%48,33|1,407|1,512|2665|—|
-|specialist (ref)|31/60|%51,67|2,681|2,904|4299|44/60 (%73,3 — anahtar kelime)|
-|specialist-control (ref)|31/60|%51,67|2,510|2,715|4012|44/60 (%73,3)|
-|specialist-fast|31/60|%51,67|2,346|2,549|4431|44/60 (%73,3 · -%12,5 TTFT)|
-|sem-pull-control|30/60|%50,00|2,547|2,722|4384|**59/60 (%98,3 — 15/15 adversarial)**|
+|Profil|Doğru|Başarı|İlk token (sn)|Yanıt (sn)|RSS (MiB)|Biçim/Muhakeme Hata|Kazanım/Kayıp (vs kendi kontrolü)|
+|---|---:|---:|---:|---:|---:|---:|---|
+|gemma|30/60|%50,00|1,799|2,075|3065|1/29|Tek model|
+|qwen|29/60|%48,33|1,407|1,512|2665|2/29|Tek model|
+|specialist (ref)|31/60|%51,67|2,681|2,904|4299|0/29|Alan ayrımı 44/60 (%73,3) · `+[] / -[]` vs ctrl|
+|specialist-control (ref)|31/60|%51,67|2,510|2,715|4012|0/29|Sıfır aktarım referansı|
+|specialist-fast|31/60|%51,67|**2,346**|**2,549**|4431|0/29|Bit-özdeş erken çıkış (-%12,5 TTFT)|
+|sem-pull-control|30/60|%50,00|2,547|2,722|4384|2/28|**Alan ayrımı 59/60 (%98,3 · 15/15 adversarial)**|
+|sem-pull / mismatch|30 / 30|%50,00 / %50,00|4,019 / 5,000|4,334 / 5,304|3640 / 4245|2/28|`+[] / -[]`|
+|**sem-fusion / mismatch**|**32 / 31**|**%53,33 / %51,67**|4,025 / 4,797|4,620 / 5,339|4408 / 4534|2/26 · 2/27|**En yüksek BLIND-60 (`+[32, 35] -[]`, +1 vs mm)**|
+|medusa-v2 / mismatch|31 / 31|%51,67 / %51,67|4,225 / 4,697|4,838 / 5,192|4022 / 4293|2/27|`+[32, 35] -[39]`|
+|dual-qwen-a0 / mismatch|30 / 29|%50,00 / %48,33|3,021 / 3,687|3,454 / 4,055|4137 / 4389|3/27 · 2/29|Sabit Qwen +1 (`+[32, 35] -[14]`, +1 vs mm)|
 
-Kanıtlar: [DEV-60 4. seri](reports/round_four/dev/summary.md) · [FRESH-27 4. seri](reports/round_four/fresh/summary.md) · [BLIND-60 1. parti](reports/round_four/blind/summary.md) · [Katman analizi](reports/round_four/layer_analysis.txt) · [Tekrar betiği](benchmarks/round_four.sh)
+Kanıtlar: [DEV-60 4. seri](reports/round_four/dev/summary.md) · [FRESH-27 4. seri](reports/round_four/fresh/summary.md) · [BLIND-60 tam sonuçlar](reports/round_four/blind/summary.md) · [Katman analizi](reports/round_four/layer_analysis.txt) · [Tekrar betiği](benchmarks/round_four.sh)
 

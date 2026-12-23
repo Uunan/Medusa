@@ -4,9 +4,9 @@
 
 [Son rapor](rapor.md) · [4. seri kanıtları](reports/round_four/) · [60 sorunun yanıtları](reports/light_comparison.csv) · [27 yeni sorunun yanıtları](reports/fresh/light_comparison.csv) · [60 kör soru](benchmarks/blind.tsv) · [Araştırma notları](research/methods.md) · [Kurulum](#kurulum) · [Sonraki ajan için devir notları](#sonraki-ajan-için-devir-notları)
 
-> **23 Aralık 2026 · Korunan 3. seri referansı `specialist` · 4. seri bulguları (`medusa-v2`, `sem-fusion`, `sem-pull`, `specialist-fast`)**
-> Referans `specialist` 60 geliştirme sorusunda **34/60 (%56,67)**, 27 kısa soruda **16/27 (%59,26)**, yeni 60 kör soruda **31/60 (%51,67)** (sıfır aktarım kontrolüyle aynı) aldı.
-> 4. seride `N=620` ankorlu yüksek-ranklı `residual-pull` köprüleri (`Q16→G16` hata oranı `0,510→0,185`), donör erken çıkış (`specialist-fast`, bit-özdeş -%12,5 ila -%27,9 TTFT), semantik gizli-durum yönlendirici (kör kümede %98,3 vs anahtar kelime %73,3) ve tam UTF-8 çapraz-tokenizer önek füzyonu eklendi. Sabit Qwen alıcısında yönlendirme olmadan **`30/60`** (+3) ve **`17/27`** (+3; `mismatch` 11/27, ilk ortak yeni çözüm `[7]`), yönlendirmeli olarak **`sem-fusion` 35/60 (%58,33)** ve **`medusa-v2` 17/27 (%62,96)** (daha düşük gecikmeyle) ölçüldü. Kör küme 2. parti aktarım koşuları `bash benchmarks/round_four.sh` ile çalıştırılmaya hazırdır.
+> **24 Aralık 2026 · Korunan 3. seri referansı `specialist` · 4. seri tam sonuçları (`sem-fusion`, `medusa-v2`, `sem-pull`, `specialist-fast`)**
+> 3 kümede toplam **147 soruda** (`DEV-60 + FRESH-27 + BLIND-60`): tek `gemma` **76/147 (%51,70)**, tek `qwen` **70/147 (%47,62)**, korunan referans `specialist` **81/147 (%55,10)**, yeni **`sem-fusion`** (semantik gizli-durum yönlendirici + tam UTF-8 çapraz-tokenizer önek füzyonu) **84/147 (%57,14)** aldı ve **3/3 kümede** (`35/60`, `17/27`, `32/60`) hem `specialist`’i hem kendi sıfır-aktarım kontrolünü (`79/147`, **`+5 / -0`**) geçti.
+> Yönlendirmesiz sabit Qwen alıcısı (`dual-qwen-a0`) **77/147 (%52,38)** ile tek Qwen’e `+7` ekledi ve tek Gemma’yı geçti. Saf gizli durum çekmesi (`pull-qwen` / `pull-gemma`) `N=620` ankorla `Q16→G16` hatasını `0,510→0,185`’e indirdi, `FRESH-27`’de her iki tek modelin kaçırdığı ilk ortak soruyu (`[7]`) çözdü, ancak kör `BLIND-60`’ta ek doğru üretmedi (`30/60`). Donör erken çıkış (`specialist-fast`) bit-özdeş `0.00e+00` farkla TTFT’yi %12,5–27,9 düşürdü; semantik yönlendirici kör kümede 15/15 adversarial tuzağı doğru sınıflandırdı (%98,3 vs anahtar kelime %73,3).
 
 ## Projeyi devralırken
 
