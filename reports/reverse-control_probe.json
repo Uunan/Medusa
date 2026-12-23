@@ -1,0 +1,48 @@
+[
+ {
+  "answer": "No. \n",
+  "category": "logic",
+  "changes": 0,
+  "correct": true,
+  "error": false,
+  "gold": "no",
+  "id": 6,
+  "input": 39,
+  "peak_rss": 4724523008,
+  "question": "Give only the short answer without explanation. All glims are blue. Some blue things are round. Must some glims be round? yes/no",
+  "relative_delta": [
+   0.0,
+   0.0
+  ],
+  "seconds": 2.37197775,
+  "system": "reverse-control",
+  "tokens": 4,
+  "tps": 14.848678050034483,
+  "trace": null,
+  "truncated": false,
+  "ttft": 2.1025935000000002
+ },
+ {
+  "answer": "Sought \n",
+  "category": "en",
+  "changes": 0,
+  "correct": true,
+  "error": false,
+  "gold": "sought",
+  "id": 25,
+  "input": 22,
+  "peak_rss": 4724523008,
+  "question": "Give only the short answer without explanation. Past tense of seek?",
+  "relative_delta": [
+   0.0,
+   0.0
+  ],
+  "seconds": 1.219968833,
+  "system": "reverse-control",
+  "tokens": 4,
+  "tps": 13.838228814926635,
+  "trace": null,
+  "truncated": false,
+  "ttft": 0.9309145
+ }
+]

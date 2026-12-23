@@ -1,10 +1,14 @@
 # Medusa
 
+**İkinci seri** · [Sırayla token üretimi](reports/experiment_007.md) · [Yeni köprüler ve karşılaştırma](reports/experiment_008.md) · [Soru bazında sonuçlar](reports/paired.csv) · [Çalıştırma](docs/round_two.md)
+
+Sırayla üretimde Gemma başlarsa 23/60, Qwen başlarsa 19/60 ölçüldü. Yeni `consensus` köprüsü 30/60 ile önceki `reverse` sonucunu eşitledi ve ortalama daha uzun sürdü. İki sıralı mod da Medusa köprüsünden bağımsızdır.
+
 **İlk sonuçlar** · [Final raporu](reports/final_report.md) · [Temel ölçümler](reports/baseline_report.md) · [İki yönlü müdahale testi](reports/experiment_005.md)
 
 60 soruda Gemma 32, Qwen 27, en iyi birleşik profil `reverse` 30 doğru aldı. Aktarımın iki hesap grafiğini de değiştirdiği ölçüldü. En iyi tek modelin doğruluğu aşılamadı. `medusa` komut adı ilk yüksek kazançlı deneyi yeniden üretir.
 
-Gemma 2 2B IT ile Qwen 3.5 2B arasında çift yönlü artık durum aktarımını ölçen deneysel Rust motoru. Rust iki hesap grafiğini yönetir. llama.cpp yerel Q4_K_M ağırlıklarını çalıştırır. Seçilen profile göre tek çıktı Qwen veya Gemma başlığından gelir.
+Gemma 2 2B IT ile Qwen 3.5 2B arasında çift yönlü artık durum aktarımını ölçen deneysel Rust motoru. Rust iki hesap grafiğini yönetir. llama.cpp yerel Q4_K_M ağırlıklarını çalıştırır. Köprülü profillerde tek çıktı Qwen veya Gemma başlığından gelir.
 
 [Kurulum](docs/setup.md) · [Mimari](docs/architecture.md) · [Araştırma](research/methods.md) · [Tensor envanteri](reports/inventory.jsonl)
 

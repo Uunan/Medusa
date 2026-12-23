@@ -1,0 +1,5 @@
+answer,category,changes,correct,error,gold,id,input,peak_rss,question,relative_delta,seconds,system,tokens,tps,trace,truncated,ttft
+"No. 
+",logic,0,True,False,no,6,39,4912103424,Give only the short answer without explanation. All glims are blue. Some blue things are round. Must some glims be round? yes/no,"[0.02843654900789261, 0.030251871794462204]",2.3553522080000002,light,4,14.43992494849006,,False,2.078342458
+"Searched. 
+",en,0,False,False,sought,25,22,4912103424,Give only the short answer without explanation. Past tense of seek?,"[0.028224796056747437, 0.019409557804465294]",1.228492667,light,4,14.009581678269079,,False,0.942973792

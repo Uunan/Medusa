@@ -1,0 +1,1122 @@
+id,category,question,gold,gemma_answer,gemma_correct,qwen_answer,qwen_correct,reverse_answer,reverse_correct,alt-g_answer,alt-g_correct,alt-q_answer,alt-q_correct,attention_panel_answer,attention_panel_correct,innovation_panel_answer,innovation_panel_correct,consensus_answer,consensus_correct
+0,knowledge,Give only the short answer without explanation. Capital of Australia?,Canberra,"Canberra 
+",True,Canberra,True,"Canberra 
+",True,Canberra ,True,Canberra,True,"Canberra 
+",True,"Canberra 
+",True,"Canberra 
+",True
+1,knowledge,Give only the short answer without explanation. Element with symbol W?,tungsten|wolfram,"Tungsten 
+",True,W,False,"Tungsten 
+",True,Tungsten ,True,Wrought Iron  (Fe)  (Note: This is a common misconception. The element symbol,False,,,,,"Tungsten 
+",True
+2,knowledge,Give only the short answer without explanation. Which planet has the shortest day?,Jupiter,"Mercury 
+",False,Mercury,False,"Mercury 
+",False,Mercury,False,Mercu,False,,,,,"Mercury 
+",False
+3,knowledge,Give only the short answer without explanation. Who wrote The Trial? Surname only.,Kafka,"Kafka 
+",True,Kurt Vonnegut,False,"Kafka 
+",True,Kafka,True,Kafkar ,False,,,,,"Kafka 
+",True
+4,knowledge,Give only the short answer without explanation. Which ocean contains the Mariana Trench?,Pacific|Pacific Ocean,"Pacific Ocean 
+",True,Pacific Ocean,True,"Pacific Ocean 
+",True,Pacific Ocean ,True,Pacific Ocean,True,,,,,"Pacific Ocean 
+",True
+5,knowledge,Give only the short answer without explanation. What is the SI unit of capacitance?,farad|F,"Farad (F) 
+",False,Farad,True,"Farad (F) 
+",False,Farad (F),False,Farad,True,,,,,"Farad (F) 
+",False
+6,logic,Give only the short answer without explanation. All glims are blue. Some blue things are round. Must some glims be round? yes/no,no,"No. 
+",True,yes,False,"Yes. 
+",False,No,True,yes ,False,"Yes. 
+",False,"Yes. 
+",False,"Yes. 
+",False
+7,logic,Give only the short answer without explanation. A outruns B. C outruns A. Who is slowest?,B,"B 
+",True,B,True,"B 
+",True,B,True,B ,True,,,,,"B 
+",True
+8,logic,Give only the short answer without explanation. Yesterday was Tuesday. What weekday is three days after tomorrow?,Sunday,"Friday 
+",False,Thursday,False,"Friday 
+",False,Friday,False,Thursday ,False,,,,,"Friday 
+",False
+9,logic,"Give only the short answer without explanation. Either A or B, exclusively. B is false. Which is true?",A,"A 
+",True,A,True,"A 
+",True,A,True,A ,True,,,,,"A 
+",True
+10,logic,"Give only the short answer without explanation. If it rains, I run. I ran. Must it have rained? yes/no",no,"Yes. 
+",False,yes,False,"Yes. 
+",False,Yes,False,yes ,False,,,,,"Yes. 
+",False
+11,logic,"Give only the short answer without explanation. How many distinct orders of A,B,C have A before B?",3,"3 
+",True,3,True,"3 
+",True,3,True,3 2 1 1 1 1 1 1 1 1 ,False,,,,,"3 
+",True
+12,math,Give only the short answer without explanation. 17*23,391,"391 
+",True,391,True,"391 
+",True,391,True,391 ,True,"391 
+",True,"391 
+",True,"391 
+",True
+13,math,Give only the short answer without explanation. 144/12+7*8,68,24,False,100,False,"24 
+",False,21 1,False,185 ,False,,,,,"24 
+",False
+14,math,Give only the short answer without explanation. Smallest positive x satisfying x mod 5 = 3 and x mod 7 = 2?,23,"18 
+",False,1,False,"12 
+",False,1,False,18,False,,,,,"13 
+",False
+15,math,Give only the short answer without explanation. GCD of 126 and 84?,42,"36 
+",False,3,False,"18 
+",False,3,False,36,False,,,,,"18 
+",False
+16,math,Give only the short answer without explanation. How many subsets does a set of 7 elements have?,128,"2,147,483,647 
+",False,512,False,"21 
+",False,21 21,False,"5,147,296  (or 2^7)  subsets.",False,,,,,"2^7 
+",False
+17,math,Give only the short answer without explanation. Positive root of x*x-5*x-14=0?,7,"2 
+",False,7,True,"2 
+",False,2,False,7 1/2 1/2 1/2 1/2 1/,False,,,,,"2 
+",False
+18,tr,Yalnızca kısa yanıtı yaz. 'Gelmeyeceğim' fiilinin olumlu biçimini yaz.,geleceğim,"Geçemeyeceğim. 
+",False,Gelmeyeceğim,False,"Geçeceğim. 
+",False,Gelemeyeceksin,False,Gelsin.,False,"Gemeyeceğim. 
+",False,"**Gelemeyeceğim.** 
+",False,"Gelemeyeceğim. 
+",False
+19,tr,Yalnızca kısa yanıtı yaz. 'Çocuklar bahçede oynadı.' cümlesinin öznesini yaz.,çocuklar,"Çocuklar. 
+",True,Bahçede,False,"Çocuklar. 
+",True,Çocuklar,True,Bahçede.,False,,,,,"Çocuklar. 
+",True
+20,tr,Yalnızca kısa yanıtı yaz. 'Kalem' sözcüğüne çoğul eki getir.,kalemler,"Kalemler 
+",True,Kalemler,True,"Kalemler 
+",True,Kalamlara,False,Kalemler ,True,,,,,"Kalemler 
+",True
+21,tr,Yalnızca kısa yanıtı yaz. 'Kırmızı elmayı Ece yedi.' Ne renk elma yendi?,kırmızı,"Kırmızı 
+",True,Kırmızı,True,"Kırmızı 
+",True,Kırmızı,True,Kırmız,False,,,,,"Kırmızı 
+",True
+22,tr,Yalnızca kısa yanıtı yaz. 'Gitmek' fiilini görülen geçmiş zaman birinci tekil şahısta yaz.,gittim,"Gittim. 
+",True,Gittim,True,"Gittim. 
+",True,Gittim.,True,Gittim,True,,,,,"Gittim. 
+",True
+23,tr,Yalnızca kısa yanıtı yaz. 'Ağır' kelimesinin ağırlık açısından zıt anlamlısı nedir?,hafif,"Hafif 
+",True,Kısa yanıt: Hafif,False,"Hafif 
+",True,Hafif  (light)  veya hafifçe.,False,Kısa.,False,,,,,"Hafif 
+",True
+24,en,Give only the short answer without explanation. Plural of goose?,geese,"Geese 
+",True,Geese,True,"Geese 
+",True,Geese  (or gees)  (or geeses)  (or gees),False,Geese,True,"Geese 
+",True,"Geese 
+",True,"Geese 
+",True
+25,en,Give only the short answer without explanation. Past tense of seek?,sought,"Sought 
+",True,Sought,True,"Searched. 
+",False,Sought ,True,Sought,True,,,,,"Searched. 
+",False
+26,en,"Give only the short answer without explanation. In 'Tom was praised by Sue', who praised someone?",Sue,"Sue 
+",True,Sue,True,"Sue 
+",True,Sue,True,SUE,True,,,,,"Sue 
+",True
+27,en,Give only the short answer without explanation. Replace the blank: Neither of the boys ___ here. (is/are),is,"are 
+",False,are,False,"are 
+",False,are,False,are ,False,,,,,"are 
+",False
+28,en,Give only the short answer without explanation. Antonym of scarce starting with a?,abundant|ample,"Abundant 
+",True,abundant,True,"Abundant 
+",True,Abundant ,True,abound,False,,,,,"Abundant 
+",True
+29,en,Give only the short answer without explanation. Comparative of good?,better,"Better 
+",True,"No, there is no single ""good"" answer because ""good"" is subjective and depends entirely on",False,"Better 
+",True,Better,True,No better answer exists. ,False,,,,,"Better 
+",True
+30,code,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Double x and add 3.",2*x+3,"`(x * 2 + 3)` 
+",True,2*x+3,True,"`((x * 2) + 3)` 
+",True,"`(x * 2) + 3`  // Assuming x is a variable, this multi",False,2 * x + 3,True,"`(x * 2 + 3)` 
+",True,"`(x * 2 + 3)` 
+",True,"`(x * 2 + 3)` 
+",True
+31,code,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Square the difference of x and y.",(x-y)*(x-y),"`(x - y) * (x - y)` 
+",True,(x - y) * (x - y),True,"`(x - y) * (x - y)` 
+",True,`(x - y) * (x - y)`,True,(x - y) * (x - y),True,,,,,"`(x - y) * (x - y)` 
+",True
+32,code,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Minutes in x hours and y minutes.",x*60+y,"`(x * 60 + y)` 
+",True,x * 60 + y,True,"`(x * 60 + y)` 
+",True,`(x * 60 + y)`,True,x * 60 + y  * 60,False,,,,,"`(x * 60 + y)` 
+",True
+33,code,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Last decimal digit of x.",x%10,"x + (y / 10) * 2 
+",False,x % 10,True,"x + y * 10 / 10 % 1 
+",False,x % 10,True,x + y * x / 10 % 10 10,False,,,,,"x + (y / 10) * 2 
+",False
+34,code,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Whole groups of 4 in x objects.",x/4,"`(x + y) * (x / 4) % 10` 
+",False,1234567890,False,"```rust
+(x + y) * 4 / 100 % 2
+",False,"`(x + y) % 10` 1
+</think>",False,100 * 2 + 3 * 4,False,,,,,"```rust
+(x + y) * 4 / 100 % 2
+",False
+35,code,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Perimeter of rectangle with sides x and y.",2*(x+y),"`(2 * x + 2 * y)` 
+",True,2*x*y,False,"`(2 * x + 2 * y)` 
+",True,`(x + y) * 2`,True,2 * x + 2 * y,True,,,,,"`(2 * x + 2 * y)` 
+",True
+36,debug,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix x+y*2 to double the sum.",(x+y)*2,"`x + (y * 2)` 
+",False,2*x+y,False,"x + (y * 2) 
+",False,`x + y * 2` 已经包含所需的运算符号，无需修改。 该,False,2 * (x + y) 2 2 2 2 2 2 ,False,"x + (y * 2) 
+",False,"`x + (y * 2)` 
+",False,"x + (y * 2) 
+",False
+37,debug,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix x/10 to return the units digit.",x%10,"```rust
+x + (y / 10) % 10
+``` 
+",False,x % 10,True,"```rust
+(x + y) * 10 % 10
+``` 
+",False,"```rust
+return x % 10;
+```",False,x + y - x * y / 10  % 10,False,,,,,"```rust
+x + y * 10 % 10
+``` 
+",False
+38,debug,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix x*y for the area of a square of side x.",x*x,"`(x * y)` 
+",False,x*x,True,"`x * y` 
+",False,`(x * x)`,True,x * x  * y,False,,,,,"`(x * y)` 
+",False
+39,debug,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix x+y/2 to compute the floor average.",(x+y)/2,"`(x + y) / 2` 
+",True,x + y / 2,False,"`(x + y) / 2` 
+",True,`(x + y) / 2`,True,x + y / 2,False,,,,,"`(x + y) / 2` 
+",True
+40,debug,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix x/8 to round up bytes needed for x bits.",(x+7)/8,"```rust
+(x + 1) / 8 + (y * 2) %",False,x + (x >> 8),False,"```rust
+(x + 1) / 8
+``` 
+",False,"```rust
+((x + 7) / 8) + 1
+``` ",False,x + (y + 1),False,,,,,"```rust
+(x + 1) / 8 + (y * 2) %",False
+41,debug,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix y-x to subtract y from x.",x-y,"`x - y` 
+",True,x - y,True,"x - y 
+",True,`x - y`,True,x - y  + 100  *  2,False,,,,,"x - y 
+",True
+42,algorithm,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Flatten zero-based row x column y in row-major width 13.",x*13+y,"```rust
+(x + y) * 13
+```",False,1,False,"```rust
+(x + y) * 13
+```",False,"```
+(100 * 100) + 100 % 1",False,13,False,"```rust
+(x + y) * 13
+```",False,"```rust
+(x + y) * 13
+```",False,"```rust
+(x + y) * 13
+```",False
+43,algorithm,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Parent index of positive index x in zero-based binary heap.",(x-1)/2,"`(x + y) % 2` 
+",False,1,False,"`(x + y) % 2` 
+",False,`(x + 1) * 2 + y`  // Assuming x is 0-index,False,1 + 2,False,,,,,"`(x + y) % 2` 
+",False
+44,algorithm,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Number of unordered pairs among x people.",x*(x-1)/2,"`(x * 2) - (y / 2) % 2` 
+",False,x * (x - 1) / 2,True,"(x * 2) - (y / 2) 
+",False,`(x * y) / 2`,False,x * (y - 1),False,,,,,"( (x - 1) * (y - 1) ) / 2 
+",False
+45,algorithm,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Wrap x forward by y steps on a 24-slot ring, zero-based.",(x+y)%24,"`(x + y) % 24` 
+",True,x = (x + y) % 24,False,"`(x + y) % 24` 
+",True,`(x + y) % 24`  `x + y % 24`,False,x + (y % 24) * 24  % 24,False,,,,,"`(x + y) % 24` 
+",True
+46,algorithm,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Right child index of x in zero-based binary heap.",2*x+2,"`(x + y) % 2` 
+",False,1,False,"`(x + y) % 2` 
+",False,`(x + y) * 2`,False,10,False,,,,,"`(x + y) % 2` 
+",False
+47,algorithm,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Minimum trips for x items at capacity y.",(x+y-1)/y,"`(x * y) / 2` 
+",False,x * y,False,"`(x * y) / 2` 
+",False,`(x * y) / 100`,False,x * y / 1000 + 1,False,,,,,"`(x * y) / 2` 
+",False
+48,long,"1=8817
+3=7419
+5=4085
+7=1719
+9=8353
+11=5987
+13=3621
+15=1255
+17=7889
+19=5523
+21=3157
+23=9791
+25=7425
+27=5059
+29=2693
+31=9327
+33=6961
+35=4595
+37=2229
+39=8863
+41=6497
+43=4131
+45=1765
+47=8399
+49=6033
+51=3667
+53=1301
+55=7935
+57=5569
+59=3203
+61=9837
+63=7471
+65=5105
+67=2739
+69=9373
+71=7007
+73=4641
+75=2275
+77=8909
+79=6543
+81=4177
+83=1811
+85=8445
+87=6079
+89=3713
+91=1347
+93=7981
+95=5615
+97=3249
+99=9883
+101=7517
+103=5151
+105=2785
+107=9419
+109=7053
+111=4687
+113=2321
+115=8955
+117=6589
+119=4223
+121=1857
+123=8491
+125=6125
+127=3759
+129=1393
+131=8027
+133=5661
+135=3295
+137=9929
+139=7563
+141=5197
+143=2831
+145=9465
+147=7099
+149=4733
+151=2367
+153=9001
+155=6635
+157=4269
+159=1903
+161=8537
+163=6171
+165=3805
+167=1439
+169=8073
+171=5707
+173=3341
+175=9975
+177=7609
+179=5243
+181=2877
+183=9511
+185=7145
+187=4779
+189=2413
+191=9047
+193=6681
+195=4315
+197=1949
+199=8583
+201=6217
+203=3851
+205=1485
+207=8119
+209=5753
+211=3387
+213=1021
+215=7655
+217=5289
+219=2923
+221=9557
+223=7191
+225=4825
+227=2459
+229=9093
+231=6727
+233=4361
+235=1995
+237=8629
+239=6263
+241=3897
+243=1531
+245=8165
+247=5799
+249=3433
+251=1067
+253=7701
+255=5335
+257=2969
+259=9603
+261=7237
+263=4871
+265=2505
+267=9139
+269=6773
+271=4407
+273=2041
+275=8675
+277=6309
+279=3943
+Return only the value for key 3.",7419,"7419 
+",True,7419,True,"7419 
+",True,7419 7,False,7419,True,"7419 
+",True,"7419 
+",True,"7419 
+",True
+49,long,"1=8817
+3=6451
+5=4085
+7=1719
+9=8353
+11=5987
+13=3621
+15=1255
+17=7889
+19=5523
+21=3157
+23=9791
+25=7425
+27=5059
+29=2693
+31=9327
+33=6961
+35=4595
+37=2229
+39=8863
+41=6497
+43=4131
+45=1765
+47=8399
+49=6033
+51=3667
+53=1301
+55=7935
+57=5569
+59=3203
+61=9837
+63=7471
+65=5105
+67=2739
+69=3817
+71=7007
+73=4641
+75=2275
+77=8909
+79=6543
+81=4177
+83=1811
+85=8445
+87=6079
+89=3713
+91=1347
+93=7981
+95=5615
+97=3249
+99=9883
+101=7517
+103=5151
+105=2785
+107=9419
+109=7053
+111=4687
+113=2321
+115=8955
+117=6589
+119=4223
+121=1857
+123=8491
+125=6125
+127=3759
+129=1393
+131=8027
+133=5661
+135=3295
+137=9929
+139=7563
+141=5197
+143=2831
+145=9465
+147=7099
+149=4733
+151=2367
+153=9001
+155=6635
+157=4269
+159=1903
+161=8537
+163=6171
+165=3805
+167=1439
+169=8073
+171=5707
+173=3341
+175=9975
+177=7609
+179=5243
+181=2877
+183=9511
+185=7145
+187=4779
+189=2413
+191=9047
+193=6681
+195=4315
+197=1949
+199=8583
+201=6217
+203=3851
+205=1485
+207=8119
+209=5753
+211=3387
+213=1021
+215=7655
+217=5289
+219=2923
+221=9557
+223=7191
+225=4825
+227=2459
+229=9093
+231=6727
+233=4361
+235=1995
+237=8629
+239=6263
+241=3897
+243=1531
+245=8165
+247=5799
+249=3433
+251=1067
+253=7701
+255=5335
+257=2969
+259=9603
+261=7237
+263=4871
+265=2505
+267=9139
+269=6773
+271=4407
+273=2041
+275=8675
+277=6309
+279=3943
+Return only the value for key 69.",3817,"3817 
+",True,3943,False,"3817 
+",True,"39 811 1719 
+1719",False,3817,True,,,,,"3817 
+",True
+50,long,"1=8817
+3=6451
+5=4085
+7=1719
+9=8353
+11=5987
+13=3621
+15=1255
+17=7889
+19=5523
+21=3157
+23=9791
+25=7425
+27=5059
+29=2693
+31=9327
+33=6961
+35=4595
+37=2229
+39=8863
+41=6497
+43=4131
+45=1765
+47=8399
+49=6033
+51=3667
+53=1301
+55=7935
+57=5569
+59=3203
+61=9837
+63=7471
+65=5105
+67=2739
+69=9373
+71=7007
+73=4641
+75=2275
+77=8909
+79=6543
+81=4177
+83=1811
+85=8445
+87=6079
+89=3713
+91=1347
+93=7981
+95=5615
+97=3249
+99=9883
+101=7517
+103=5151
+105=2785
+107=9419
+109=7053
+111=4687
+113=2321
+115=8955
+117=9154
+119=4223
+121=1857
+123=8491
+125=6125
+127=3759
+129=1393
+131=8027
+133=5661
+135=3295
+137=9929
+139=7563
+141=5197
+143=2831
+145=9465
+147=7099
+149=4733
+151=2367
+153=9001
+155=6635
+157=4269
+159=1903
+161=8537
+163=6171
+165=3805
+167=1439
+169=8073
+171=5707
+173=3341
+175=9975
+177=7609
+179=5243
+181=2877
+183=9511
+185=7145
+187=4779
+189=2413
+191=9047
+193=6681
+195=4315
+197=1949
+199=8583
+201=6217
+203=3851
+205=1485
+207=8119
+209=5753
+211=3387
+213=1021
+215=7655
+217=5289
+219=2923
+221=9557
+223=7191
+225=4825
+227=2459
+229=9093
+231=6727
+233=4361
+235=1995
+237=8629
+239=6263
+241=3897
+243=1531
+245=8165
+247=5799
+249=3433
+251=1067
+253=7701
+255=5335
+257=2969
+259=9603
+261=7237
+263=4871
+265=2505
+267=9139
+269=6773
+271=4407
+273=2041
+275=8675
+277=6309
+279=3943
+Return only the value for key 117.",9154,"9154 
+",True,9154,True,"9154 
+",True,9154 9154,False,9154,True,,,,,"9154 
+",True
+51,long,"0=1000
+2=7634
+4=5268
+6=2902
+8=9536
+10=7170
+12=4804
+14=2438
+16=9072
+18=6706
+20=4340
+22=1974
+24=8608
+26=6242
+28=3876
+30=1510
+32=8144
+34=5778
+36=3412
+38=1046
+40=7680
+42=5314
+44=2948
+46=9582
+48=7216
+50=4850
+52=2484
+54=9118
+56=6752
+58=4386
+60=2020
+62=8654
+64=6288
+66=3922
+68=1556
+70=8190
+72=5824
+74=3458
+76=1092
+78=7726
+80=5360
+82=2994
+84=9628
+86=7262
+88=4896
+90=2530
+92=9164
+94=6798
+96=4432
+98=2066
+100=8700
+102=6334
+104=3968
+106=1602
+108=8236
+110=5870
+112=3504
+114=1138
+116=7772
+118=5406
+120=3040
+122=9674
+124=7308
+126=4942
+128=2576
+130=9210
+132=6844
+134=4478
+136=2112
+138=8746
+140=6380
+142=4014
+144=1648
+146=8282
+148=5916
+150=3550
+152=1184
+154=7818
+156=5452
+158=3086
+160=9720
+162=7354
+164=4988
+166=2622
+168=9256
+170=6890
+172=4524
+174=2158
+176=8792
+178=6426
+180=4060
+182=1694
+184=8328
+186=5962
+188=3596
+190=1230
+192=6208
+194=5498
+196=3132
+198=9766
+200=7400
+202=5034
+204=2668
+206=9302
+208=6936
+210=4570
+212=2204
+214=8838
+216=6472
+218=4106
+220=1740
+222=8374
+224=6008
+226=3642
+228=1276
+230=7910
+232=5544
+234=3178
+236=9812
+238=7446
+240=5080
+242=2714
+244=9348
+246=6982
+248=4616
+250=2250
+252=8884
+254=6518
+256=4152
+258=1786
+260=8420
+262=6054
+264=3688
+266=1322
+268=7956
+270=5590
+272=3224
+274=9858
+276=7492
+278=5126
+Return only the value for key 192.",6208,"6208 
+",True,6208,True,"6208 
+",True,6208 192 6208,False,6208,True,,,,,"6208 
+",True
+52,long,"0=1000
+2=7634
+4=5268
+6=2902
+8=9536
+10=7170
+12=4804
+14=2438
+16=9072
+18=6706
+20=4340
+22=1974
+24=8608
+26=6242
+28=3876
+30=1510
+32=8144
+34=5778
+36=3412
+38=1046
+40=7680
+42=5314
+44=2948
+46=9582
+48=7216
+50=4850
+52=2484
+54=9118
+56=6752
+58=4386
+60=2020
+62=8654
+64=6288
+66=3922
+68=1556
+70=8190
+72=5824
+74=3458
+76=1092
+78=7726
+80=5360
+82=2994
+84=9628
+86=7262
+88=4896
+90=2530
+92=9164
+94=6798
+96=4432
+98=2066
+100=8700
+102=6334
+104=3968
+106=1602
+108=8236
+110=5870
+112=3504
+114=1138
+116=7772
+118=5406
+120=3040
+122=9674
+124=7308
+126=4942
+128=2576
+130=9210
+132=6844
+134=4478
+136=2112
+138=8746
+140=6380
+142=4014
+144=1648
+146=8282
+148=5916
+150=3550
+152=1184
+154=7818
+156=5452
+158=3086
+160=9720
+162=7354
+164=4988
+166=2622
+168=9256
+170=6890
+172=4524
+174=2158
+176=8792
+178=6426
+180=4060
+182=1694
+184=8328
+186=5962
+188=3596
+190=1230
+192=7864
+194=5498
+196=3132
+198=9766
+200=7400
+202=5034
+204=2668
+206=9302
+208=6936
+210=4570
+212=2204
+214=8838
+216=6472
+218=4106
+220=1740
+222=8374
+224=6008
+226=3642
+228=1276
+230=7910
+232=4391
+234=3178
+236=9812
+238=7446
+240=5080
+242=2714
+244=9348
+246=6982
+248=4616
+250=2250
+252=8884
+254=6518
+256=4152
+258=1786
+260=8420
+262=6054
+264=3688
+266=1322
+268=7956
+270=5590
+272=3224
+274=9858
+276=7492
+278=5126
+Return only the value for key 232.",4391,"4391 
+",True,220,False,"4391 
+",True,4391 232 1,False,234 3178,False,,,,,"4391 
+",True
+53,long,"1=8817
+3=6451
+5=4085
+7=1719
+9=8353
+11=5987
+13=3621
+15=1255
+17=7889
+19=5523
+21=3157
+23=9791
+25=7425
+27=5059
+29=2693
+31=9327
+33=6961
+35=4595
+37=2229
+39=8863
+41=6497
+43=4131
+45=1765
+47=8399
+49=6033
+51=3667
+53=1301
+55=7935
+57=5569
+59=3203
+61=9837
+63=7471
+65=5105
+67=2739
+69=9373
+71=7007
+73=4641
+75=2275
+77=8909
+79=6543
+81=4177
+83=1811
+85=8445
+87=6079
+89=3713
+91=1347
+93=7981
+95=5615
+97=3249
+99=9883
+101=7517
+103=5151
+105=2785
+107=9419
+109=7053
+111=4687
+113=2321
+115=8955
+117=6589
+119=4223
+121=1857
+123=8491
+125=6125
+127=3759
+129=1393
+131=8027
+133=5661
+135=3295
+137=9929
+139=7563
+141=5197
+143=2831
+145=9465
+147=7099
+149=4733
+151=2367
+153=9001
+155=6635
+157=4269
+159=1903
+161=8537
+163=6171
+165=3805
+167=1439
+169=8073
+171=5707
+173=3341
+175=9975
+177=7609
+179=5243
+181=2877
+183=9511
+185=7145
+187=4779
+189=2413
+191=9047
+193=6681
+195=4315
+197=1949
+199=8583
+201=6217
+203=3851
+205=1485
+207=8119
+209=5753
+211=3387
+213=1021
+215=7655
+217=5289
+219=2923
+221=9557
+223=7191
+225=4825
+227=2459
+229=9093
+231=6727
+233=4361
+235=1995
+237=8629
+239=6263
+241=3897
+243=1531
+245=8165
+247=5799
+249=3433
+251=1067
+253=7701
+255=5335
+257=2969
+259=9603
+261=7237
+263=4871
+265=2505
+267=9139
+269=8532
+271=4407
+273=2041
+275=8675
+277=6309
+279=3943
+Return only the value for key 269.",8532,"8532 
+",True,8532,True,"8532 
+",True,8532 8532,False,8532,True,,,,,"8532 
+",True
+54,multi,"Give only the short answer without explanation. Three boxes of 8 apples. Give away 5, buy 7 and split equally between two people. Each gets?",13,"3 
+",False,3,False,"3 
+",False,3,False,3 ½ ,False,"3 
+",False,"3 
+",False,"3 
+",False
+55,multi,Give only the short answer without explanation. Price 200 discounted 20 percent then taxed 10 percent. Final price?,176,"$160.00 
+",False,160,False,"$160.00 
+",False,$160.00,False,180.00,False,,,,,"$160.00 
+",False
+56,multi,Give only the short answer without explanation. Travel 120 km at 60 km/h and 90 km at 30 km/h. Total hours?,5,"2.5 hours 
+",False,1.5 hours,False,"2.5 hours 
+",False,2.5 hours 1.5 hours,False,1.5 hours,False,,,,,"2.5 hours 
+",False
+57,multi,"Give only the short answer without explanation. A tank holds 90 L. Drain one third, then half the remainder. Liters left?",30,"15 L 
+",False,15,False,"27 
+",False,15 L,False,15,False,,,,,"15 L 
+",False
+58,multi,Give only the short answer without explanation. Buy 4 pens at 7 each and two books at 16 each. Change from 100?,40,"$100.00 
+",False,10,False,"84 
+",False,$100.,False,10,False,,,,,"$100 - $28 - $32 = $40 
+",False
+59,multi,"Give only the short answer without explanation. Start at 5, double three times, subtract 8, divide by 4. Result?",8,"3 
+",False,12,False,"3 
+",False,3,False,1.25,False,,,,,"3 
+",False
