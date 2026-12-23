@@ -2,10 +2,11 @@
 
 **Gemma 2 2B IT ve Qwen 3.5 2B arasında çift yönlü gizli durum aktarımı yapan deneysel Rust çıkarım motoru.** İki model aynı soruyu işler. Birinin ara katmanındaki bilgi diğerinin hesaplamasına girer ve geri döner. Specialist profilinde tek bir model ortak hesaplamanın ardından yanıtı üretir.
 
-[Son rapor](rapor.md) · [60 sorunun yanıtları](reports/light_comparison.csv) · [27 yeni sorunun yanıtları](reports/fresh/light_comparison.csv) · [Araştırma notları](research/methods.md) · [Kurulum](#kurulum) · [Sonraki ajan için devir notları](#sonraki-ajan-için-devir-notları)
+[Son rapor](rapor.md) · [4. seri kanıtları](reports/round_four/) · [60 sorunun yanıtları](reports/light_comparison.csv) · [27 yeni sorunun yanıtları](reports/fresh/light_comparison.csv) · [60 kör soru](benchmarks/blind.tsv) · [Araştırma notları](research/methods.md) · [Kurulum](#kurulum) · [Sonraki ajan için devir notları](#sonraki-ajan-için-devir-notları)
 
-> **23 Aralık 2026 · Önerilen profil `specialist`**
-> 60 soruda **34 doğru (%56,67)**, ardından 27 yeni kısa soruda **16 doğru (%59,26)**. İki kümede de en yüksek puanı aldı. Kazancın çoğu hangi modelin yanıt vereceğini seçmekten geldi. Aynı seçimlerle köprüyü kapatınca yeni kümede 15 doğru kaldı. Köprünün genellenebilir katkısı hâlâ açık bir araştırma sorusu.
+> **23 Aralık 2026 · Korunan 3. seri referansı `specialist` · 4. seri bulguları (`medusa-v2`, `sem-fusion`, `sem-pull`, `specialist-fast`)**
+> Referans `specialist` 60 geliştirme sorusunda **34/60 (%56,67)**, 27 kısa soruda **16/27 (%59,26)**, yeni 60 kör soruda **31/60 (%51,67)** (sıfır aktarım kontrolüyle aynı) aldı.
+> 4. seride `N=620` ankorlu yüksek-ranklı `residual-pull` köprüleri (`Q16→G16` hata oranı `0,510→0,185`), donör erken çıkış (`specialist-fast`, bit-özdeş -%12,5 ila -%27,9 TTFT), semantik gizli-durum yönlendirici (kör kümede %98,3 vs anahtar kelime %73,3) ve tam UTF-8 çapraz-tokenizer önek füzyonu eklendi. Sabit Qwen alıcısında yönlendirme olmadan **`30/60`** (+3) ve **`17/27`** (+3; `mismatch` 11/27, ilk ortak yeni çözüm `[7]`), yönlendirmeli olarak **`sem-fusion` 35/60 (%58,33)** ve **`medusa-v2` 17/27 (%62,96)** (daha düşük gecikmeyle) ölçüldü. Kör küme 2. parti aktarım koşuları `bash benchmarks/round_four.sh` ile çalıştırılmaya hazırdır.
 
 ## Projeyi devralırken
 

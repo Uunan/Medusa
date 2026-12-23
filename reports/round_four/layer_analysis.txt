@@ -1,0 +1,111 @@
+Loaded N=620 samples (train=500, val=120)
+
+=== 1. Sample-Size Scaling Curve (Val=120, Legacy l_out-10 & l_out-16) ===
+  N= 32 | G10h->Q10l cos=0.8828 mse=0.2149 | Q16l->G16l cos=0.7014 mse=0.5095 | Q10h->G10l cos=0.8375 mse=0.2995 | G16l->Q16l cos=0.7535 mse=0.4400
+  N= 80 | G10h->Q10l cos=0.9229 mse=0.1408 | Q16l->G16l cos=0.7966 mse=0.3685 | Q10h->G10l cos=0.8940 mse=0.2097 | G16l->Q16l cos=0.8274 mse=0.3249
+  N=160 | G10h->Q10l cos=0.9387 mse=0.1099 | Q16l->G16l cos=0.8557 mse=0.2739 | Q10h->G10l cos=0.9202 mse=0.1612 | G16l->Q16l cos=0.8758 mse=0.2407
+  N=320 | G10h->Q10l cos=0.9536 mse=0.0849 | Q16l->G16l cos=0.8942 mse=0.2075 | Q10h->G10l cos=0.9419 mse=0.1214 | G16l->Q16l cos=0.9048 mse=0.1873
+  N=500 | G10h->Q10l cos=0.9597 mse=0.0740 | Q16l->G16l cos=0.9068 mse=0.1848 | Q10h->G10l cos=0.9491 mse=0.1079 | G16l->Q16l cos=0.9144 mse=0.1696
+
+=== 2A. Forward (Gemma receiver -> Qwen donor): G_head -> Q_last ===
+  Top 12 pairs (lowest val rel_mse):
+    l_out-10    -> l_out-10    | rel_mse=0.0767 ctr_cos=0.9582 full_cos=0.9915 rel_err=0.1234 lam=0.02
+    l_out-14    -> l_out-10    | rel_mse=0.0805 ctr_cos=0.9562 full_cos=0.9911 rel_err=0.1252 lam=0.02
+    l_out-14    -> l_out-11    | rel_mse=0.0811 ctr_cos=0.9563 full_cos=0.9877 rel_err=0.1479 lam=0.02
+    l_out-10    -> l_out-11    | rel_mse=0.0819 ctr_cos=0.9563 full_cos=0.9876 rel_err=0.1495 lam=0.02
+    l_out-16    -> l_out-11    | rel_mse=0.0824 ctr_cos=0.9557 full_cos=0.9875 rel_err=0.1479 lam=0.02
+    l_out-16    -> l_out-10    | rel_mse=0.0836 ctr_cos=0.9547 full_cos=0.9908 rel_err=0.1273 lam=0.05
+    l_out-10    -> l_out-7     | rel_mse=0.0919 ctr_cos=0.9499 full_cos=0.9940 rel_err=0.1051 lam=0.02
+    l_out-6     -> l_out-10    | rel_mse=0.0965 ctr_cos=0.9474 full_cos=0.9894 rel_err=0.1373 lam=0.02
+    l_out-14    -> l_out-7     | rel_mse=0.1025 ctr_cos=0.9442 full_cos=0.9933 rel_err=0.1094 lam=0.02
+    l_out-6     -> l_out-7     | rel_mse=0.1029 ctr_cos=0.9433 full_cos=0.9933 rel_err=0.1111 lam=0.02
+    l_out-16    -> l_out-7     | rel_mse=0.1055 ctr_cos=0.9428 full_cos=0.9931 rel_err=0.1105 lam=0.05
+    l_out-6     -> l_out-11    | rel_mse=0.1094 ctr_cos=0.9416 full_cos=0.9834 rel_err=0.1712 lam=0.02
+
+=== 2B. Reverse (Qwen donor -> Gemma receiver): Q_last -> G_last ===
+  Top 12 pairs (lowest val rel_mse):
+    l_out-11    -> l_out-6     | rel_mse=0.1017 ctr_cos=0.9499 full_cos=0.9984 rel_err=0.0526 lam=0.02
+    l_out-10    -> l_out-6     | rel_mse=0.1025 ctr_cos=0.9495 full_cos=0.9984 rel_err=0.0530 lam=0.02
+    l_out-11    -> l_out-10    | rel_mse=0.1030 ctr_cos=0.9514 full_cos=0.9905 rel_err=0.1223 lam=0.02
+    l_out-7     -> l_out-6     | rel_mse=0.1033 ctr_cos=0.9493 full_cos=0.9984 rel_err=0.0535 lam=0.02
+    l_out-10    -> l_out-10    | rel_mse=0.1044 ctr_cos=0.9507 full_cos=0.9904 rel_err=0.1237 lam=0.02
+    l_out-15    -> l_out-10    | rel_mse=0.1137 ctr_cos=0.9459 full_cos=0.9895 rel_err=0.1304 lam=0.02
+    l_out-7     -> l_out-10    | rel_mse=0.1140 ctr_cos=0.9465 full_cos=0.9896 rel_err=0.1307 lam=0.02
+    l_out-16    -> l_out-10    | rel_mse=0.1153 ctr_cos=0.9454 full_cos=0.9894 rel_err=0.1317 lam=0.05
+    l_out-15    -> l_out-6     | rel_mse=0.1221 ctr_cos=0.9376 full_cos=0.9981 rel_err=0.0579 lam=0.02
+    l_out-19    -> l_out-10    | rel_mse=0.1239 ctr_cos=0.9412 full_cos=0.9886 rel_err=0.1392 lam=0.02
+    l_out-16    -> l_out-6     | rel_mse=0.1255 ctr_cos=0.9358 full_cos=0.9980 rel_err=0.0588 lam=0.02
+    l_out-21    -> l_out-10    | rel_mse=0.1287 ctr_cos=0.9390 full_cos=0.9882 rel_err=0.1424 lam=0.02
+
+=== 2C. Forward (Qwen receiver -> Gemma donor): Q_head -> G_last ===
+  Top 12 pairs (lowest val rel_mse):
+    l_out-10    -> l_out-6     | rel_mse=0.1062 ctr_cos=0.9474 full_cos=0.9983 rel_err=0.0546 lam=0.02
+    l_out-15    -> l_out-10    | rel_mse=0.1068 ctr_cos=0.9497 full_cos=0.9901 rel_err=0.1250 lam=0.02
+    l_out-11    -> l_out-6     | rel_mse=0.1079 ctr_cos=0.9461 full_cos=0.9983 rel_err=0.0548 lam=0.02
+    l_out-15    -> l_out-6     | rel_mse=0.1088 ctr_cos=0.9456 full_cos=0.9983 rel_err=0.0544 lam=0.02
+    l_out-16    -> l_out-10    | rel_mse=0.1088 ctr_cos=0.9487 full_cos=0.9899 rel_err=0.1268 lam=0.02
+    l_out-7     -> l_out-6     | rel_mse=0.1089 ctr_cos=0.9463 full_cos=0.9983 rel_err=0.0556 lam=0.02
+    l_out-11    -> l_out-10    | rel_mse=0.1118 ctr_cos=0.9468 full_cos=0.9897 rel_err=0.1293 lam=0.02
+    l_out-16    -> l_out-6     | rel_mse=0.1126 ctr_cos=0.9431 full_cos=0.9982 rel_err=0.0554 lam=0.02
+    l_out-10    -> l_out-10    | rel_mse=0.1134 ctr_cos=0.9461 full_cos=0.9895 rel_err=0.1308 lam=0.02
+    l_out-7     -> l_out-10    | rel_mse=0.1209 ctr_cos=0.9427 full_cos=0.9889 rel_err=0.1364 lam=0.02
+    l_out-15    -> l_out-14    | rel_mse=0.1739 ctr_cos=0.9132 full_cos=0.9721 rel_err=0.2161 lam=0.02
+    l_out-16    -> l_out-14    | rel_mse=0.1762 ctr_cos=0.9117 full_cos=0.9717 rel_err=0.2188 lam=0.02
+
+=== 2D. Reverse (Gemma donor -> Qwen receiver): G_last -> Q_last ===
+  Top 12 pairs (lowest val rel_mse):
+    l_out-10    -> l_out-10    | rel_mse=0.0784 ctr_cos=0.9577 full_cos=0.9914 rel_err=0.1234 lam=0.02
+    l_out-10    -> l_out-11    | rel_mse=0.0818 ctr_cos=0.9564 full_cos=0.9876 rel_err=0.1482 lam=0.02
+    l_out-14    -> l_out-11    | rel_mse=0.0839 ctr_cos=0.9547 full_cos=0.9873 rel_err=0.1494 lam=0.05
+    l_out-16    -> l_out-11    | rel_mse=0.0846 ctr_cos=0.9543 full_cos=0.9872 rel_err=0.1508 lam=0.05
+    l_out-14    -> l_out-10    | rel_mse=0.0877 ctr_cos=0.9524 full_cos=0.9903 rel_err=0.1297 lam=0.05
+    l_out-16    -> l_out-10    | rel_mse=0.0886 ctr_cos=0.9522 full_cos=0.9902 rel_err=0.1313 lam=0.05
+    l_out-6     -> l_out-10    | rel_mse=0.0908 ctr_cos=0.9506 full_cos=0.9900 rel_err=0.1323 lam=0.02
+    l_out-19    -> l_out-11    | rel_mse=0.0956 ctr_cos=0.9494 full_cos=0.9856 rel_err=0.1611 lam=0.05
+    l_out-10    -> l_out-7     | rel_mse=0.0978 ctr_cos=0.9470 full_cos=0.9936 rel_err=0.1070 lam=0.02
+    l_out-19    -> l_out-10    | rel_mse=0.0981 ctr_cos=0.9476 full_cos=0.9892 rel_err=0.1395 lam=0.05
+    l_out-6     -> l_out-11    | rel_mse=0.0993 ctr_cos=0.9468 full_cos=0.9850 rel_err=0.1624 lam=0.02
+    l_out-6     -> l_out-7     | rel_mse=0.1005 ctr_cos=0.9453 full_cos=0.9935 rel_err=0.1088 lam=0.02
+
+=== 2E. Asymmetric Late-Donor -> Receiver Return Pairs ===
+  Q_late -> G_rec:
+    l_out-15    -> L16:0.198/0.900  L19:0.270/0.857  L22:0.331/0.822  L24:0.317/0.828  L25:0.266/0.850  RN:0.263/0.846
+    l_out-16    -> L16:0.197/0.900  L19:0.265/0.859  L22:0.325/0.825  L24:0.311/0.831  L25:0.260/0.852  RN:0.256/0.849
+    l_out-19    -> L16:0.215/0.890  L19:0.278/0.853  L22:0.326/0.825  L24:0.311/0.831  L25:0.262/0.851  RN:0.258/0.849
+    l_out-21    -> L16:0.221/0.887  L19:0.286/0.848  L22:0.328/0.823  L24:0.310/0.832  L25:0.261/0.852  RN:0.257/0.851
+    l_out-23    -> L16:0.233/0.881  L19:0.297/0.843  L22:0.338/0.818  L24:0.317/0.829  L25:0.264/0.851  RN:0.261/0.849
+    result_norm -> L16:0.225/0.884  L19:0.286/0.848  L22:0.328/0.823  L24:0.308/0.833  L25:0.258/0.854  RN:0.257/0.851
+  G_late -> Q_rec:
+    l_out-16    -> L15:0.171/0.915  L16:0.174/0.912  L19:0.262/0.868  L21:0.282/0.860  L23:0.271/0.863  RN:0.269/0.857
+    l_out-19    -> L15:0.179/0.911  L16:0.179/0.909  L19:0.258/0.871  L21:0.277/0.862  L23:0.265/0.866  RN:0.264/0.860
+    l_out-22    -> L15:0.196/0.904  L16:0.192/0.903  L19:0.261/0.869  L21:0.277/0.862  L23:0.266/0.866  RN:0.265/0.860
+    l_out-24    -> L15:0.200/0.901  L16:0.196/0.901  L19:0.265/0.867  L21:0.278/0.861  L23:0.263/0.867  RN:0.263/0.861
+    l_out-25    -> L15:0.208/0.897  L16:0.204/0.897  L19:0.272/0.862  L21:0.285/0.857  L23:0.266/0.865  RN:0.265/0.859
+    result_norm -> L15:0.221/0.892  L16:0.216/0.892  L19:0.285/0.857  L21:0.296/0.853  L23:0.276/0.861  RN:0.278/0.853
+
+=== 3. Semantic Hidden-State Router (Trained ONLY on anchors_v2) ===
+  gemma_head l_out-10   : val_acc=99.17% val_logloss=0.0119 (l2=0.05)
+  gemma_head l_out-16   : val_acc=99.17% val_logloss=0.0217 (l2=0.2)
+  gemma_last l_out-10   : val_acc=99.17% val_logloss=0.0143 (l2=0.01)
+  gemma_last l_out-16   : val_acc=99.17% val_logloss=0.0183 (l2=0.05)
+  gemma_last l_out-19   : val_acc=99.17% val_logloss=0.0167 (l2=0.05)
+  gemma_last l_out-22   : val_acc=100.00% val_logloss=0.0050 (l2=0.01)
+  qwen_last  l_out-10   : val_acc=100.00% val_logloss=0.0050 (l2=0.01)
+  qwen_last  l_out-11   : val_acc=99.17% val_logloss=0.0150 (l2=0.01)
+  qwen_last  l_out-15   : val_acc=98.33% val_logloss=0.0321 (l2=0.2)
+  qwen_last  l_out-16   : val_acc=98.33% val_logloss=0.0403 (l2=0.2)
+  qwen_last  l_out-19   : val_acc=98.33% val_logloss=0.0190 (l2=0.05)
+  qwen_last  l_out-23   : val_acc=100.00% val_logloss=0.0053 (l2=0.01)
+
+=== 4. Anchor Confidence Calibration Stats (N=620) ===
+  Gemma: entropy mean=0.636 std=0.666 | gap mean=3.339 std=2.720
+  Qwen : entropy mean=1.354 std=1.025 | gap mean=2.233 std=2.200
+  Exported .local/bridge-v2-l16-gemma.json (f_lam=0.02, r_lam=0.05)
+  Exported .local/bridge-v2-l16-qwen.json (f_lam=0.02, r_lam=0.05)
+  Exported .local/bridge-v2-deep-gemma.json (f_lam=0.02, r_lam=0.05)
+  Exported .local/bridge-v2-deep-qwen.json (f_lam=0.02, r_lam=0.1)
+  Exported .local/bridge-v2-late-gemma.json (f_lam=0.02, r_lam=0.1)
+  Exported .local/bridge-v2-late-qwen.json (f_lam=0.02, r_lam=0.05)
+  Exported .local/bridge-v2-multi-gemma.json (f_lam=0.02, r_lam=0.05)
+  Exported .local/bridge-v2-multi-qwen.json (f_lam=0.02, r_lam=0.05)
+  Exported .local/semantic-router.json (layer=l_out-14, val_acc=99.17%)
