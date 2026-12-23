@@ -1,6 +1,10 @@
 # Medusa
 
-Gemma 2 2B IT ile Qwen 3.5 2B arasında çift yönlü artık durum aktarımını ölçen deneysel Rust motoru. Rust iki hesap grafiğini yönetir. llama.cpp yerel Q4_K_M ağırlıklarını çalıştırır. Tek çıktı Qwen'den gelir.
+**İlk sonuçlar** · [Final raporu](reports/final_report.md) · [Temel ölçümler](reports/baseline_report.md) · [İki yönlü müdahale testi](reports/experiment_005.md)
+
+60 soruda Gemma 32, Qwen 27, en iyi birleşik profil `reverse` 30 doğru aldı. Aktarımın iki hesap grafiğini de değiştirdiği ölçüldü. En iyi tek modelin doğruluğu aşılamadı. `medusa` komut adı ilk yüksek kazançlı deneyi yeniden üretir.
+
+Gemma 2 2B IT ile Qwen 3.5 2B arasında çift yönlü artık durum aktarımını ölçen deneysel Rust motoru. Rust iki hesap grafiğini yönetir. llama.cpp yerel Q4_K_M ağırlıklarını çalıştırır. Seçilen profile göre tek çıktı Qwen veya Gemma başlığından gelir.
 
 [Kurulum](docs/setup.md) · [Mimari](docs/architecture.md) · [Araştırma](research/methods.md) · [Tensor envanteri](reports/inventory.jsonl)
 
@@ -36,3 +40,14 @@ target/release/medusa bounded-cca > reports/bounded-cca.jsonl
 python3 benchmarks/report.py gemma qwen medusa bounded-cca
 python3 benchmarks/compare.py medusa bounded-cca
 ```
+
+### Ters yön ve müdahale doğrulaması
+
+```sh
+target/release/medusa verify > reports/intervention.jsonl
+target/release/medusa collect-reverse > .local/reverse-hidden.jsonl
+.local/env/bin/python research/calibrate.py --reverse > reports/experiment_006.md
+target/release/medusa reverse "Neden gökyüzü mavidir?"
+```
+
+`reverse` çıktıyı Gemma ile üretir. `verify` Qwen çıkışlı sınırlı CCA için iki aktarım yönünü bağımsız açıp kapatır ve logit farklarını kaydeder. Tam bir tekrar için [yönergeleri](docs/setup.md) izleyin.

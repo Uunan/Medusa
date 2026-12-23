@@ -23,4 +23,4 @@ Python yalnızca çevrimdışı ağırlık hazırlama ve sonuç analizi için ku
 
 ## Yeniden ölçüm
 
-`cargo run --release --example plan` yerel profilleri keşfeder. İki GGUF hazırken `bash benchmarks/repeat.sh` testler, iki temel koşu, kalibrasyon, iki birleşik koşu, üç küçük kontrol ve müdahale testini bir kez sırayla çalıştırır. Çıktılar yeni bir `.local/run.*` dizinine gider. Sürüm kontrolündeki sonuçlar korunur. Tekrar koşusunda model dosyaları sembolik bağ ile kullanılır. Başarısız bir komut döngüyü durdurur. Ham ölçümler üretilir, yorumlar otomatik yenilenmez.
+`cargo run --release --example plan` yerel profilleri keşfeder. İki GGUF hazırken `bash benchmarks/repeat.sh` testler, iki temel koşu, kalibrasyon, üç birleşik koşu, üç küçük kontrol ve müdahale testini bir kez sırayla çalıştırır. Çıktılar yeni bir `.local/run.*` dizinine gider. Sürüm kontrolündeki sonuçlar korunur. Tekrar koşusunda model dosyaları sembolik bağ ile kullanılır. Başarısız bir komut döngüyü durdurur. Ham ölçümler üretilir, yorumlar otomatik yenilenmez.

@@ -4,6 +4,7 @@ fn main() {
         return;
     }
     println!("cargo:rerun-if-changed=src/native.c");
+    println!("cargo:rerun-if-env-changed=MACOSX_DEPLOYMENT_TARGET");
     let out = std::env::var("OUT_DIR").unwrap();
     let bin = root.join("build/bin");
     assert!(std::process::Command::new("clang")
