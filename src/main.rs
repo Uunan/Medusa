@@ -1,12 +1,16 @@
 mod adaptive;
 mod alternate;
+mod bridge_v2;
 mod consensus;
 mod fusion_scheduler;
 mod hidden_state_bridge;
 mod intervention;
 mod memory_bridge;
 mod model_adapter;
+mod prefix_fusion;
+mod round_four;
 mod router;
+mod semantic_router;
 mod token_alignment;
 use std::{
     ffi::{c_void, CString},
@@ -80,6 +84,10 @@ fn main() {
         eprintln!("Usage: medusa MODEL [QUESTION]");
         return;
     };
+    if round_four::handles(name) {
+        round_four::run(name, &args);
+        return;
+    }
     if name == "verify" {
         intervention::verify();
         return;
