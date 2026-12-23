@@ -28,3 +28,16 @@ fn coverage() {
     assert_eq!(counts.len(), 10);
     assert!(counts.values().all(|&v| v == 6));
 }
+#[test]
+fn routing() {
+    use medusa::model_registry::route;
+    let mut rows = include_str!("../reports/inventory.jsonl")
+        .lines()
+        .map(|s| serde_json::from_str::<serde_json::Value>(s).unwrap());
+    let g = rows.next().unwrap();
+    let mut q = rows.next().unwrap();
+    assert!(route(&g, &q).starts_with("dense"));
+    assert_eq!(route(&g, &q), route(&q, &g));
+    q["expert_keys"] = 1.into();
+    assert!(route(&g, &q).starts_with("unsupported"));
+}

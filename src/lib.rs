@@ -1,5 +1,30 @@
 pub mod model_registry {
     use serde_json::Value;
+    /// Only profiles with verified layer names and matching projection widths may share state.
+    pub fn route(a: &Value, b: &Value) -> &'static str {
+        let (g, q) = if a["architecture"] == "Gemma2ForCausalLM" {
+            (a, b)
+        } else {
+            (b, a)
+        };
+        if g["expert_keys"] != 0 || q["expert_keys"] != 0 {
+            return "unsupported: inspect expert routing before use";
+        }
+        if g["architecture"] == "Gemma2ForCausalLM"
+            && g["embedding"] == serde_json::json!([256000, 2304])
+            && g["dense"] == 26
+            && g["full_or_windowed"] == 26
+            && q["architecture"] == "Qwen3_5ForConditionalGeneration"
+            && q["embedding"] == serde_json::json!([248320, 2048])
+            && q["linear"] == 18
+            && q["full_or_windowed"] == 6
+            && q["dense"] == 24
+        {
+            "dense residual layers 10 and 16; calibrate both directions"
+        } else {
+            "unsupported: verify templates and residual layers"
+        }
+    }
     use std::{
         fs::{self, File},
         io::Read,
