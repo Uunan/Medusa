@@ -1,3 +1,4 @@
+mod alternate;
 mod fusion_scheduler;
 mod hidden_state_bridge;
 mod intervention;
@@ -91,8 +92,13 @@ fn main() {
         model_adapter::collect(&Model::new("qwen"), &Model::new("gemma"));
         return;
     }
+    let peer = match name.as_str() {
+        "alt-g" => Some(Model::new("qwen")),
+        "alt-q" => Some(Model::new("gemma")),
+        _ => None,
+    };
     let config = match name.as_str() {
-        "gemma" | "qwen" => None,
+        "gemma" | "qwen" | "alt-g" | "alt-q" => None,
         "control" => Some(("ridge", 0.)),
         "ridge" | "cca" | "orthogonal" => Some((name.as_str(), 1.)),
         "bounded-cca" | "bounded-ridge" => Some((name.as_str(), 1.)),
@@ -100,7 +106,9 @@ fn main() {
         "medusa" => Some(("ridge", 2.)),
         _ => panic!("expected gemma, qwen, collect, control, ridge, cca, orthogonal or medusa"),
     };
-    let m = Model::new(if name == "reverse" {
+    let m = Model::new(if name == "alt-q" {
+        "qwen"
+    } else if name == "alt-g" || name == "reverse" {
         "gemma"
     } else if config.is_some() {
         "qwen"
@@ -150,10 +158,18 @@ fn main() {
             None => (m.decode(&input), [0.; 2]),
         };
         let first = begin.elapsed().as_secs_f64();
+        let mut turns = peer
+            .as_ref()
+            .map(|other| alternate::Turns::new(&m, other, &q));
         let mut out = vec![];
         let mut n = 0;
         let limit = if args.len() > 2 { 240 } else { 20 };
         while t >= 0 && n < limit {
+            if let Some(turns) = turns.as_mut() {
+                n += 1;
+                t = turns.emit(t, &mut out, n < limit);
+                continue;
+            }
             out.extend(m.bytes(t));
             n += 1;
             if n < limit {
@@ -166,10 +182,10 @@ fn main() {
             println!("{answer}");
             break;
         }
-        let score = medusa::grade(code, &answer, gold);
+        let score = t != -2 && medusa::grade(code, &answer, gold);
         println!(
             "{}",
-            serde_json::json!({"relative_delta":ratios,"id":id,"system":name,"category":cat,"question":q,"gold":gold,"answer":answer,"correct":score,"error":t== -2,"truncated":n==limit,"input":input.len(),"tokens":n,"ttft":first,"seconds":elapsed,"tps":(n-i32::from(n==limit)) as f64/(elapsed-first),"peak_rss":rss()})
+            serde_json::json!({"trace":turns.map(|a|a.trace),"relative_delta":ratios,"id":id,"system":name,"category":cat,"question":q,"gold":gold,"answer":answer,"correct":score,"error":t== -2,"truncated":n==limit,"input":input.len(),"tokens":n,"ttft":first,"seconds":elapsed,"tps":(n-i32::from(n==limit)) as f64/(elapsed-first),"peak_rss":rss()})
         );
     }
 }

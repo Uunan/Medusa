@@ -77,3 +77,8 @@ int logits_copy(Runner *r, float *out, int cap) {
     memcpy(out, llama_get_logits_ith(r->ctx, -1), n * sizeof(float));
     return n;
 }
+
+// Encode exactly the bytes emitted by the peer, without clearing the KV cache.
+int encode_piece(Runner *r, const char *s, int n, int *out, int cap) {
+    return llama_tokenize(r->v, s, n, out, cap, false, false);
+}
