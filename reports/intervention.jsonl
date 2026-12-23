@@ -1,0 +1,3 @@
+{"gemma16_change":0.1444499290497148,"prompt":"Write a word about the sea.","qwen_blocked_change":0.0,"qwen_reverse_change":0.31439349681944984,"qwen_roundtrip_change":0.04200915255939515}
+{"gemma16_change":0.14573533881331155,"prompt":"Yedi artı beş kaç eder?","qwen_blocked_change":0.0,"qwen_reverse_change":0.2546779903370988,"qwen_roundtrip_change":0.05151628122180151}
+{"gemma16_change":0.07542128810771799,"prompt":"What does a compiler do?","qwen_blocked_change":0.0,"qwen_reverse_change":0.19145166594840768,"qwen_roundtrip_change":0.03781041529323698}

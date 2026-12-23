@@ -10,3 +10,4 @@ Sıfır kazançlı kontrol de iki modeli ve bölünmüş Qwen ön geçişini ça
 |medusa|2|[0, 6, 18, 24, 30, 36, 54]|3.028|21.69|4401|
 |bounded-ridge_panel|5|[24]|3.210|24.70|4391|
 |orthogonal_panel|4|[6, 24, 36]|3.632|22.89|4535|
+|bounded-cca|5|[24]|3.248|20.70|4256|
