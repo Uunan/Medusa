@@ -1,0 +1,212 @@
+[
+ {
+  "answer": "Canberra",
+  "category": "knowledge",
+  "correct": true,
+  "error": false,
+  "gold": "Canberra",
+  "id": 0,
+  "input": 24,
+  "peak_rss": 4429201408,
+  "question": "Give only the short answer without explanation. Capital of Australia?",
+  "relative_delta": [
+   0.0,
+   0.0
+  ],
+  "seconds": 1.465631334,
+  "system": "control",
+  "tokens": 2,
+  "tps": 29.741011258920786,
+  "truncated": false,
+  "ttft": 1.398384125
+ },
+ {
+  "answer": "yes",
+  "category": "logic",
+  "correct": false,
+  "error": false,
+  "gold": "no",
+  "id": 6,
+  "input": 41,
+  "peak_rss": 4434444288,
+  "question": "Give only the short answer without explanation. All glims are blue. Some blue things are round. Must some glims be round? yes/no",
+  "relative_delta": [
+   0.0,
+   0.0
+  ],
+  "seconds": 1.447073416,
+  "system": "control",
+  "tokens": 1,
+  "tps": 24.49477025632384,
+  "truncated": false,
+  "ttft": 1.406248375
+ },
+ {
+  "answer": "391",
+  "category": "math",
+  "correct": true,
+  "error": false,
+  "gold": "391",
+  "id": 12,
+  "input": 26,
+  "peak_rss": 4434444288,
+  "question": "Give only the short answer without explanation. 17*23",
+  "relative_delta": [
+   0.0,
+   0.0
+  ],
+  "seconds": 1.052778375,
+  "system": "control",
+  "tokens": 3,
+  "tps": 18.044438869648477,
+  "truncated": false,
+  "ttft": 0.886522166
+ },
+ {
+  "answer": "Gelmeyeceğim",
+  "category": "tr",
+  "correct": false,
+  "error": false,
+  "gold": "geleceğim",
+  "id": 18,
+  "input": 37,
+  "peak_rss": 4434444288,
+  "question": "Yalnızca kısa yanıtı yaz. 'Gelmeyeceğim' fiilinin olumlu biçimini yaz.",
+  "relative_delta": [
+   0.0,
+   0.0
+  ],
+  "seconds": 1.604971291,
+  "system": "control",
+  "tokens": 5,
+  "tps": 14.847110028591823,
+  "truncated": false,
+  "ttft": 1.268205416
+ },
+ {
+  "answer": "Geese",
+  "category": "en",
+  "correct": true,
+  "error": false,
+  "gold": "geese",
+  "id": 24,
+  "input": 25,
+  "peak_rss": 4434444288,
+  "question": "Give only the short answer without explanation. Plural of goose?",
+  "relative_delta": [
+   0.0,
+   0.0
+  ],
+  "seconds": 1.172930542,
+  "system": "control",
+  "tokens": 2,
+  "tps": 31.330611214952018,
+  "truncated": false,
+  "ttft": 1.109095209
+ },
+ {
+  "answer": "2*x+3",
+  "category": "code",
+  "correct": true,
+  "error": false,
+  "gold": "2*x+3",
+  "id": 30,
+  "input": 44,
+  "peak_rss": 4438687744,
+  "question": "Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Double x and add 3.",
+  "relative_delta": [
+   0.0,
+   0.0
+  ],
+  "seconds": 1.744389083,
+  "system": "control",
+  "tokens": 4,
+  "tps": 26.755039990691373,
+  "truncated": false,
+  "ttft": 1.5948845409999999
+ },
+ {
+  "answer": "2*x+y",
+  "category": "debug",
+  "correct": false,
+  "error": false,
+  "gold": "(x+y)*2",
+  "id": 36,
+  "input": 47,
+  "peak_rss": 4438687744,
+  "question": "Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix x+y*2 to double the sum.",
+  "relative_delta": [
+   0.0,
+   0.0
+  ],
+  "seconds": 2.917683625,
+  "system": "control",
+  "tokens": 3,
+  "tps": 33.04258902254473,
+  "truncated": false,
+  "ttft": 2.826891708
+ },
+ {
+  "answer": "1",
+  "category": "algorithm",
+  "correct": false,
+  "error": false,
+  "gold": "x*13+y",
+  "id": 42,
+  "input": 52,
+  "peak_rss": 4438687744,
+  "question": "Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Flatten zero-based row x column y in row-major width 13.",
+  "relative_delta": [
+   0.0,
+   0.0
+  ],
+  "seconds": 1.891505291,
+  "system": "control",
+  "tokens": 1,
+  "tps": 25.177396156710692,
+  "truncated": false,
+  "ttft": 1.851787125
+ },
+ {
+  "answer": "7419",
+  "category": "long",
+  "correct": true,
+  "error": false,
+  "gold": "7419",
+  "id": 48,
+  "input": 1226,
+  "peak_rss": 4438687744,
+  "question": "1=8817\n3=7419\n5=4085\n7=1719\n9=8353\n11=5987\n13=3621\n15=1255\n17=7889\n19=5523\n21=3157\n23=9791\n25=7425\n27=5059\n29=2693\n31=9327\n33=6961\n35=4595\n37=2229\n39=8863\n41=6497\n43=4131\n45=1765\n47=8399\n49=6033\n51=3667\n53=1301\n55=7935\n57=5569\n59=3203\n61=9837\n63=7471\n65=5105\n67=2739\n69=9373\n71=7007\n73=4641\n75=2275\n77=8909\n79=6543\n81=4177\n83=1811\n85=8445\n87=6079\n89=3713\n91=1347\n93=7981\n95=5615\n97=3249\n99=9883\n101=7517\n103=5151\n105=2785\n107=9419\n109=7053\n111=4687\n113=2321\n115=8955\n117=6589\n119=4223\n121=1857\n123=8491\n125=6125\n127=3759\n129=1393\n131=8027\n133=5661\n135=3295\n137=9929\n139=7563\n141=5197\n143=2831\n145=9465\n147=7099\n149=4733\n151=2367\n153=9001\n155=6635\n157=4269\n159=1903\n161=8537\n163=6171\n165=3805\n167=1439\n169=8073\n171=5707\n173=3341\n175=9975\n177=7609\n179=5243\n181=2877\n183=9511\n185=7145\n187=4779\n189=2413\n191=9047\n193=6681\n195=4315\n197=1949\n199=8583\n201=6217\n203=3851\n205=1485\n207=8119\n209=5753\n211=3387\n213=1021\n215=7655\n217=5289\n219=2923\n221=9557\n223=7191\n225=4825\n227=2459\n229=9093\n231=6727\n233=4361\n235=1995\n237=8629\n239=6263\n241=3897\n243=1531\n245=8165\n247=5799\n249=3433\n251=1067\n253=7701\n255=5335\n257=2969\n259=9603\n261=7237\n263=4871\n265=2505\n267=9139\n269=6773\n271=4407\n273=2041\n275=8675\n277=6309\n279=3943\nReturn only the value for key 3.",
+  "relative_delta": [
+   0.0,
+   0.0
+  ],
+  "seconds": 20.042278916,
+  "system": "control",
+  "tokens": 4,
+  "tps": 31.210103490752758,
+  "truncated": false,
+  "ttft": 19.914115291
+ },
+ {
+  "answer": "3",
+  "category": "multi",
+  "correct": false,
+  "error": false,
+  "gold": "13",
+  "id": 54,
+  "input": 45,
+  "peak_rss": 4438687744,
+  "question": "Give only the short answer without explanation. Three boxes of 8 apples. Give away 5, buy 7 and split equally between two people. Each gets?",
+  "relative_delta": [
+   0.0,
+   0.0
+  ],
+  "seconds": 1.4638016249999999,
+  "system": "control",
+  "tokens": 1,
+  "tps": 24.584546365581772,
+  "truncated": false,
+  "ttft": 1.423125666
+ }
+]
