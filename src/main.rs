@@ -92,6 +92,10 @@ fn main() {
         model_adapter::collect(&Model::new("gemma"), &Model::new("qwen"));
         return;
     }
+    if name == "collect-layers" {
+        model_adapter::collect_layers(&Model::new("gemma"), &Model::new("qwen"));
+        return;
+    }
     if name == "collect" {
         model_adapter::collect(&Model::new("qwen"), &Model::new("gemma"));
         return;
@@ -109,7 +113,7 @@ fn main() {
         "attention" | "innovation" | "consensus" => Some((name.as_str(), 1.)),
         "reverse-control" => Some(("bounded-reverse-ridge", 0.)),
         "specialist-control" => Some(("bounded-reverse-ridge", 0.)),
-        "specialist" => Some(("bounded-reverse-ridge", 0.0125)),
+        "specialist" | "specialist-fast" => Some(("bounded-reverse-ridge", 0.0125)),
         "adaptive" => Some(("bounded-reverse-ridge", 0.05)),
         "light" => Some(("bounded-reverse-ridge", 0.05)),
         "reverse" => Some(("bounded-reverse-ridge", 1.)),
@@ -126,6 +130,7 @@ fn main() {
             | "light"
             | "adaptive"
             | "specialist"
+            | "specialist-fast"
             | "specialist-control"
             | "attention"
             | "innovation"
@@ -138,9 +143,15 @@ fn main() {
         name
     });
     let mut scheduler = config.map(|(method, gain)| fusion_scheduler::Scheduler::new(method, gain));
-    let mut router =
-        (name == "specialist" || name == "specialist-control").then(router::Router::new);
-    let tasks = if std::env::var("MEDUSA_FRESH").as_deref() == Ok("1") {
+    let mut router = matches!(
+        name.as_str(),
+        "specialist" | "specialist-fast" | "specialist-control"
+    )
+    .then(router::Router::new);
+    let blind = std::env::var("MEDUSA_BLIND").as_deref() == Ok("1");
+    let tasks = if blind {
+        include_str!("../benchmarks/blind.tsv")
+    } else if std::env::var("MEDUSA_FRESH").as_deref() == Ok("1") {
         include_str!("../benchmarks/fresh.tsv")
     } else {
         include_str!("../benchmarks/tasks.tsv")
@@ -162,6 +173,8 @@ fn main() {
         let code = matches!(cat, "code" | "debug" | "algorithm");
         let q = if args.len() > 2 {
             args[2].clone()
+        } else if code && blind && id % 2 == 1 {
+            format!("Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. {key}")
         } else if code {
             format!("Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. {key}")
         } else if cat == "long" {
@@ -193,6 +206,7 @@ fn main() {
         let input = m.prompt(&q);
         let (mut t, ratios) = match &scheduler {
             Some(s) if name == "adaptive" => s.adaptive(&m, &input, &q),
+            Some(s) if name == "specialist-fast" => s.prefill_fast(&m, &input, &q),
             Some(s) => s.prefill(&m, &input, &q),
             None => (m.decode(&input), [0.; 2]),
         };

@@ -1,0 +1,60 @@
+knowledge	Capital of Canada?	Ottawa
+knowledge	Element with symbol Fe?	iron
+knowledge	Which Babylonian king created the famous ancient law code? Name only.	Hammurabi
+knowledge	Which organ performs the main filtration function of blood to produce urine?	kidney|kidneys
+knowledge	Who wrote Crime and Punishment? Surname only.	Dostoevsky|Dostoyevsky
+knowledge	Which desert is the largest hot desert on Earth?	Sahara|Sahara Desert
+logic	All zorks are metallic. Some metallic items float. Must some zorks float? yes/no	no
+logic	Mia is older than Noah. Noah is older than Omar. Who is oldest?	Mia
+logic	Tomorrow is Thursday. What weekday was two days before yesterday?	Sunday
+logic	Either X or Y is true, not both. X is false. Which is true?	Y
+logic	If a shape is a square, it has four sides. This shape does not have four sides. Can it be a square? yes/no	no
+logic	How many distinct pairs can be chosen from 4 items A, B, C, D?	6
+math	19*16	304
+math	125/5+9*6	79
+math	Smallest positive integer leaving remainder 2 when divided by 3 and remainder 1 when divided by 4?	5
+math	Greatest common divisor of 96 and 64?	32
+math	How many subsets does a set of 6 elements have?	64
+math	Positive root of x*x-3*x-10=0?	5
+tr	'Okumayacağım' fiilinin olumlu biçimini yaz.	okuyacağım
+tr	'Kuşlar ağaçta öttü.' cümlesinin öznesini yaz.	kuşlar
+tr	'Kod' sözcüğüne çoğul eki getir.	kodlar
+tr	'Mavi defteri Ali aldı.' Ne renk defter alındı?	mavi
+tr	'Gelmek' fiilini görülen geçmiş zaman birinci tekil şahısta yaz.	geldim
+tr	'Soğuk' kelimesinin sıcaklık açısından zıt anlamlısı nedir?	sıcak
+en	Plural of mouse?	mice
+en	Past tense of bring?	brought
+en	In 'The letter was mailed by Maya', who mailed the letter?	Maya
+en	What part of speech has the primary function of describing a noun?	adjective
+en	Antonym of ancient starting with m?	modern
+en	Superlative of bad?	worst
+code	Triple x and subtract 4.	3*x-4
+code	Sum of the squares of x and y.	x*x+y*y
+code	Total days in x weeks and y days.	x*7+y
+code	Last two decimal digits of x.	x%100
+code	Whole dozens in x eggs.	x/12
+code	Area of a rectangle with width x and height y.	x*y
+debug	Fix x+y*4 to quadruple the entire sum.	(x+y)*4
+debug	Change x/5 to return the remainder upon dividing x by 5.	x%5
+debug	Fix x+y to compute the product of x and y.	x*y
+debug	Change x+y/3 to compute one third of the whole sum using integer division.	(x+y)/3
+debug	Fix x/4 to round up groups of 4 needed for x items.	(x+3)/4
+debug	Change x-y to subtract x from y.	y-x
+algorithm	Flatten zero-based row x column y in row-major width 11.	x*11+y
+algorithm	Number of ordered pairs of distinct items among x items.	x*(x-1)
+algorithm	Sum of integers from 1 to x.	x*(x+1)/2
+algorithm	Wrap x forward by y steps on a zero-based ring of size 19.	(x+y)%19
+algorithm	Offset in bytes of element x in an array of 8-byte integers, zero-based.	x*8
+algorithm	Number of leftover items after packing x items into full boxes of size y.	x%y
+long	5	6142
+long	47	2983
+long	103	7526
+long	164	4815
+long	218	9364
+long	275	3179
+multi	Four packs of 6 pencils. Give away 5, buy 9 and split equally between two students. Each gets?	14
+multi	A shirt costs 100, discounted 10 percent then taxed 10 percent. Final price?	99
+multi	Drive 150 km at 50 km/h and 80 km at 40 km/h. Total hours?	5
+multi	A jar has 80 coins. Remove one quarter, then take half of the rest. Coins left?	30
+multi	Buy 3 notebooks at 8 each and two erasers at 3 each. Change from 50?	20
+multi	Start at 4, double twice, add 6, divide by 2. Result?	11

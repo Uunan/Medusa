@@ -1,0 +1,620 @@
+knowledge	What is the capital of Portugal?
+logic	Every tulip is a flower. Is every flower a tulip? yes/no
+math	What is 14 times 12?
+tr	'Kitap' kelimesinin çoğulunu yaz.
+en	Give only the short answer without explanation. Plural of child?
+code	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Add 7 to x.
+debug	Fix a-b to return the sum of a and b.
+algorithm	What is the time complexity of binary search on a sorted array?
+lookup	a=41\nb=72\nc=19\nReturn only the value for key b.
+multi	Give only the short answer without explanation. Two boxes of 5 oranges plus 3 more oranges. Total?
+knowledge	Give only the short answer without explanation. Which planet is closest to the Sun?
+logic	Give only the short answer without explanation. Leo runs faster than Sam. Sam runs faster than Eve. Who is fastest?
+math	Give only the short answer without explanation. 15*11
+tr	Yalnızca kısa yanıtı yaz. 'Büyük' sözcüğünün zıt anlamlısı nedir?
+en	Give only the short answer without explanation. Past tense of write?
+code	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Subtract 9 from y.
+debug	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix x+y to return x minus y.
+algorithm	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Double index x in a zero-based array.
+lookup	10=501\n20=602\n30=703\n40=804\nReturn only the value for key 30.
+multi	Three jars hold 4 marbles each. Give away 2 marbles. How many remain?
+knowledge	What chemical element has symbol Na?
+logic	If a number is divisible by 4, it is even. 10 is even. Must 10 be divisible by 4? yes/no
+math	Compute 81 divided by 9 plus 4.
+tr	'Deniz' sözcüğüne bulunma durumu eki getir.
+en	Past tense of swim?
+code	Write an expression for four times a plus b.
+debug	Change n*2 to compute n squared.
+algorithm	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Index of element following x in a circular buffer of size 10.
+lookup	k1=88\nk2=44\nk3=99\nReturn only the value for key k1.
+multi	A book costs 12 and a pen costs 3. Total cost for two pens and one book?
+knowledge	Give only the short answer without explanation. Who wrote The Odyssey?
+logic	Either P or Q holds, not both. P is true. Is Q true? yes/no
+math	Give only the short answer without explanation. 24*5
+tr	Yalnızca kısa yanıtı yaz. 'Koşmak' fiilini gelecek zaman birinci tekil şahısta yaz.
+en	Give only the short answer without explanation. Plural of foot?
+code	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Five times x minus y.
+debug	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Change x+y*5 to multiply the whole sum by 5.
+algorithm	How many edges are in a tree with 10 vertices?
+lookup	2=111\n4=222\n6=333\n8=444\nReturn only the value for key 6.
+multi	Give only the short answer without explanation. Start with 10, add 8, divide by 3. Result?
+knowledge	Which continent is Brazil located in?
+logic	All oaks are trees. All trees need sunlight. Must all oaks need sunlight? yes/no
+math	What is the square root of 169?
+tr	'Sıcak çay içtim.' cümlesinin yüklemini yaz.
+en	In 'The dog chased the cat', who was chased?
+code	Expression for the product of x and three more than y.
+debug	Fix x/2 to compute remainder modulo 2.
+algorithm	What data structure follows Last In First Out order?
+lookup	red=12\nblue=34\ngreen=56\nReturn only the value for key green.
+multi	Buy 5 apples at 2 each and pay with 20. Change?
+knowledge	Give only the short answer without explanation. What is the SI unit of electric current?
+logic	Give only the short answer without explanation. Today is Friday. What day is two days after tomorrow?
+math	Give only the short answer without explanation. 96/8+5*3
+tr	Yalnızca kısa yanıtı yaz. 'Karanlık' kelimesinin zıt anlamlısını yaz.
+en	Give only the short answer without explanation. Comparative of far?
+code	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Average of x and y using integer division.
+debug	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix x-y*3 to triple the difference x minus y.
+algorithm	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Byte offset of element x in an array of 4-byte integers.
+lookup	11=901\n13=802\n15=703\n17=604\nReturn only the value for key 15.
+multi	Give only the short answer without explanation. Walk 6 km at 3 km/h and 8 km at 4 km/h. Total hours?
+knowledge	What is the chemical symbol for gold?
+logic	None of the frogs are birds. Kermit is a frog. Can Kermit be a bird? yes/no
+math	What is 2 to the power of 8?
+tr	'Yazmayacağım' fiilinin olumlu biçimini yaz.
+en	Antonym of bright starting with d?
+code	Write an integer expression for the cube of x.
+debug	Fix a/b to multiply a by b instead.
+algorithm	Which sorting algorithm has guaranteed O(n log n) worst-case time and uses divide and conquer?
+lookup	p=305\nq=406\nr=507\nReturn only the value for key p.
+multi	A rope is 40 meters long. Cut off one quarter, then cut off 5 meters. Meters left?
+knowledge	Give only the short answer without explanation. Capital of Japan?
+logic	Give only the short answer without explanation. Ava sits left of Dan. Dan sits left of Zoe. Who is in the middle?
+math	Give only the short answer without explanation. GCD of 48 and 18?
+tr	Yalnızca kısa yanıtı yaz. 'Masa' sözcüğüne çoğul eki getir.
+en	Give only the short answer without explanation. Past tense of fly?
+code	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Remainder of x divided by 6.
+debug	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Change x*2+y to double the sum of x and y.
+algorithm	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Flatten row x column y in a grid of width 8.
+lookup	101=14\n102=28\n103=42\n104=56\nReturn only the value for key 102.
+multi	Give only the short answer without explanation. Six bags with 3 coins each, add 6 coins, split among 4 people. Each gets?
+knowledge	Which gas makes up most of Earth's atmosphere?
+logic	How many ways can 3 distinct books be arranged on a shelf?
+math	What is the least common multiple of 6 and 8?
+tr	'Sarı çiçeği Ayşe suladı.' Ne renk çiçek sulandı?
+en	Plural of leaf?
+code	Return an expression for total seconds in x hours.
+debug	Fix y/x to divide x by y.
+algorithm	What is the maximum number of nodes in a binary tree of height 3 with root at height 0?
+lookup	north=1\nsouth=2\neast=3\nwest=4\nReturn only the value for key west.
+multi	A bus carries 30 passengers. 12 get off and 7 get on. How many passengers now?
+knowledge	Give only the short answer without explanation. Who painted the Mona Lisa? Surname only.
+logic	Give only the short answer without explanation. If it snows, schools close. Schools did not close. Did it snow? yes/no
+math	Give only the short answer without explanation. 13*14
+tr	Yalnızca kısa yanıtı yaz. 'Hızlı' kelimesinin zıt anlamlısı nedir?
+en	Give only the short answer without explanation. Past tense of sing?
+code	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Sum of x, y, and 10.
+debug	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix x/6 to return the remainder when divided by 6.
+algorithm	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Number of vertices in a graph with x connected pairs if each pair is separate.
+lookup	7=310\n9=420\n11=530\n13=640\nReturn only the value for key 13.
+multi	Give only the short answer without explanation. Price 50 discounted 20 percent. Final price?
+knowledge	What is the largest mammal on Earth?
+logic	Some musicians are painters. All painters are artists. Must some musicians be artists? yes/no
+math	Positive root of x*x-x-6=0?
+tr	'Bakmak' fiilini görülen geçmiş zaman birinci tekil şahısta yaz.
+en	In 'The chef baked the cake', who baked the cake?
+code	Write an integer expression for ten times x plus y.
+debug	Change (x+y)*0 to return x plus y.
+algorithm	What structure maps keys to values in expected O(1) time?
+lookup	cat=7\ndog=9\nbird=4\nfish=2\nReturn only the value for key dog.
+multi	Four boxes contain 9 candies each. Eat 6 candies. Candies left?
+knowledge	Give only the short answer without explanation. Capital of Egypt?
+logic	Give only the short answer without explanation. Yesterday was Sunday. What weekday is tomorrow?
+math	Give only the short answer without explanation. Smallest positive x with x mod 4 = 1 and x mod 3 = 2?
+tr	Yalnızca kısa yanıtı yaz. 'Kedi süt içti.' cümlesinin öznesini yaz.
+en	Give only the short answer without explanation. Plural of ox?
+code	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Twice the product of x and y.
+debug	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Change x+y/4 to divide the entire sum by 4.
+algorithm	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Wrap x forward by y on a zero-based ring of size 12.
+lookup	21=777\n23=888\n25=999\n27=666\nReturn only the value for key 25.
+multi	Give only the short answer without explanation. Start at 3, double twice, subtract 2. Result?
+knowledge	Which river flows through Cairo?
+logic	No reptiles have feathers. Every robin has feathers. Can a robin be a reptile? yes/no
+math	What is 120 minus 37?
+tr	'Uzun' kelimesinin zıt anlamlısını yaz.
+en	Antonym of expand starting with c?
+code	Integer expression for whole hours in x minutes.
+debug	Fix x*8 to compute x modulo 8.
+algorithm	How many bits are in two bytes?
+lookup	jan=31\nfeb=28\nmar=31\napr=30\nReturn only the value for key apr.
+multi	A car travels 70 km per hour for 3 hours. Total distance in km?
+knowledge	Give only the short answer without explanation. Element with symbol O?
+logic	Give only the short answer without explanation. Either M or N is true, exclusively. M is false. Which is true?
+math	Give only the short answer without explanation. 16*16
+tr	Yalnızca kısa yanıtı yaz. 'Defter' sözcüğüne çoğul eki getir.
+en	Give only the short answer without explanation. Past tense of catch?
+code	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Square of the sum of x and y.
+debug	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix x+y to compute the square of y.
+algorithm	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Minimum crates of size 6 needed for x items.
+lookup	50=123\n60=456\n70=789\n80=321\nReturn only the value for key 70.
+multi	Give only the short answer without explanation. Buy 3 cups at 6 each and a plate at 12. Change from 40?
+knowledge	What is the freezing point of water in Celsius?
+logic	If A implies B and B implies C, and A is true, must C be true? yes/no
+math	What is 45 percent of 200?
+tr	'Bilmeyeceğim' fiilinin olumlu biçimini yaz.
+en	Comparative of little when referring to amount?
+code	Write a Rust integer expression for x divided by 3 plus y.
+debug	Fix x%100 to divide x by 100 using integer division.
+algorithm	What traversal visits left subtree, root, then right subtree?
+lookup	a1=55\na2=66\na3=77\na4=88\nReturn only the value for key a3.
+multi	An orchard has 5 rows of 8 trees. Plant 4 more trees. Total trees?
+knowledge	Give only the short answer without explanation. Capital of Italy?
+logic	Give only the short answer without explanation. How many distinct subsets of size 1 exist in {A, B, C, D}?
+math	Give only the short answer without explanation. 72/9+6*4
+tr	Yalnızca kısa yanıtı yaz. 'Kuşlar uçtu.' cümlesinin öznesini yaz.
+en	Give only the short answer without explanation. Plural of cactus?
+code	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Difference between triple x and double y.
+debug	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Change x/10 to round up tens needed for x items.
+algorithm	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Number of full weeks in x days.
+lookup	1=991\n3=882\n5=773\n7=664\nReturn only the value for key 3.
+multi	Give only the short answer without explanation. Tank holds 60 L. Drain half, then add 10 L. Liters now?
+knowledge	Which organ pumps blood through the human body?
+logic	All squares are rectangles. Some rectangles are red. Must some squares be red? yes/no
+math	What is the value of 5 factorial?
+tr	'Almak' fiilini görülen geçmiş zaman birinci tekil şahısta yaz.
+en	Past tense of begin? Give only one word.
+code	Write an integer expression for total cents in x dollars and y cents.
+debug	Fix y-2*x to compute twice the difference y minus x.
+algorithm	Which graph algorithm finds shortest paths with non-negative edge weights?
+lookup	sun=10\nmon=20\ntue=30\nwed=40\nReturn only the value for key tue.
+multi	Earn 15 per hour for 4 hours and spend 18. Money left?
+knowledge	Give only the short answer without explanation. Element with symbol Cu?
+logic	Give only the short answer without explanation. Tom is younger than Eva. Eva is younger than Kai. Who is youngest?
+math	Give only the short answer without explanation. How many subsets does a set of 5 elements have?
+tr	Yalnızca kısa yanıtı yaz. 'Yeşil elbiseyi Deniz giydi.' Ne renk elbise giyildi?
+en	Give only the short answer without explanation. Antonym of hollow starting with s?
+code	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Remainder when x plus y is divided by 9.
+debug	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix x*y to compute twice x plus twice y.
+algorithm	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Zero-based column of linear index x in row-major width 16.
+lookup	4=512\n8=624\n12=736\n16=848\nReturn only the value for key 12.
+multi	Give only the short answer without explanation. Three packs of 7 stickers. Lose 3 and divide equally among 3 friends. Each gets?
+knowledge	Who discovered penicillin? Surname only.
+logic	Tomorrow is Monday. What day was yesterday?
+math	What is the greatest common divisor of 36 and 24?
+tr	'Eski' kelimesinin zıt anlamlısını yaz.
+en	In 'The song was sung by Nora', who sang the song?
+code	Return an expression for half of the sum of x and y.
+debug	Change x+1 to subtract 1 from x.
+algorithm	What is the worst-case time complexity of quicksort?
+lookup	x=17\ny=29\nz=43\nReturn only the value for key y.
+multi	A baker makes 24 rolls and sells them in packs of 6. How many packs?
+knowledge	Give only the short answer without explanation. Capital of Spain?
+logic	Give only the short answer without explanation. All pugs are dogs. All dogs are mammals. Are all pugs mammals? yes/no
+math	Give only the short answer without explanation. 18*15
+tr	Yalnızca kısa yanıtı yaz. 'Çiçek' sözcüğüne çoğul eki getir.
+en	Give only the short answer without explanation. Past tense of build?
+code	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Multiply x by 8 and add 1.
+debug	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Change x+y*6 to multiply the sum of x and y by 6.
+algorithm	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Zero-based row of linear index x in row-major width 16.
+lookup	14=209\n18=308\n22=407\n26=506\nReturn only the value for key 22.
+multi	Give only the short answer without explanation. Price 80 increased by 25 percent. New price?
+knowledge	What is the boiling point of water at sea level in Celsius?
+logic	If a switch is on, the lamp glows. The lamp is glowing. Must the switch be on if another switch could light it? yes/no
+math	What is 7 cubed?
+tr	'Verme' fiilinin olumlu emir biçimini yaz.
+en	Plural of crisis?
+code	Expression for the area of a triangle with base x and height y using integer division.
+debug	Fix x*3 to add 3 to x.
+algorithm	What data structure supports O(1) push and pop at both ends?
+lookup	dog=100\ncat=200\nfox=300\nowl=400\nReturn only the value for key fox.
+multi	Start at 6, multiply by 3, subtract 4, divide by 2. Result?
+knowledge	Give only the short answer without explanation. Which ocean lies between Europe and North America?
+logic	Give only the short answer without explanation. How many pairs can be formed from 3 letters A, B, C?
+math	Give only the short answer without explanation. Positive root of x*x-4*x-5=0?
+tr	Yalnızca kısa yanıtı yaz. 'Öğrenciler sınıfa girdi.' cümlesinin öznesini yaz.
+en	Give only the short answer without explanation. Superlative of happy?
+code	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Total minutes in x days.
+debug	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix x/12 to return the remainder modulo 12.
+algorithm	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Minimum buckets of size 10 needed for x items.
+lookup	90=115\n92=225\n94=335\n96=445\nReturn only the value for key 94.
+multi	Give only the short answer without explanation. Two shelves hold 14 books each. Remove 4 books and split equally into 3 piles. Per pile?
+knowledge	What is the currency of the United Kingdom?
+logic	Every pine is evergreen. This tree is not evergreen. Can it be a pine? yes/no
+math	What is 200 divided by 25?
+tr	'Görmek' fiilini görülen geçmiş zaman birinci tekil şahısta yaz.
+en	Past tense of choose?
+code	Write an expression for x squared minus y squared.
+debug	Change x-y to return x plus y.
+algorithm	What is the height of a balanced binary tree with 15 nodes?
+lookup	alpha=9\nbeta=8\ngamma=7\ndelta=6\nReturn only the value for key gamma.
+multi	A cyclist rides 20 km/h for 2 hours and 15 km/h for 2 hours. Total km?
+knowledge	Give only the short answer without explanation. Element with symbol K?
+logic	Give only the short answer without explanation. Ray is taller than Mia. Mia is taller than Sam. Who is tallest?
+math	Give only the short answer without explanation. 14*13
+tr	Yalnızca kısa yanıtı yaz. 'Kısa' kelimesinin zıt anlamlısını yaz.
+en	Give only the short answer without explanation. Plural of knife?
+code	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Add double y to triple x.
+debug	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Change x/7 to round up weeks needed for x days.
+algorithm	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Flatten row x column y in row-major width 20.
+lookup	33=412\n35=513\n37=614\n39=715\nReturn only the value for key 37.
+multi	Give only the short answer without explanation. Buy 4 apples at 3 each and 3 pears at 4 each. Total cost?
+knowledge	What is the largest planet in our solar system?
+logic	Some chefs are runners. No runners are lazy. Must some chefs be not lazy? yes/no
+math	What is 1000 divided by 8?
+tr	'Yürümeyeceğim' fiilinin olumlu biçimini yaz.
+en	Antonym of rigid starting with f?
+code	Integer expression for the perimeter of a square of side x.
+debug	Fix x+x to compute x multiplied by x.
+algorithm	Which traversal of a binary search tree yields keys in sorted order?
+lookup	east=15\nwest=25\nnorth=35\nsouth=45\nReturn only the value for key north.
+multi	A box holds 48 tiles. Use one third of them. Tiles remaining?
+knowledge	Give only the short answer without explanation. Capital of Greece?
+logic	Give only the short answer without explanation. Today is Wednesday. What weekday is four days from today?
+math	Give only the short answer without explanation. GCD of 54 and 36?
+tr	Yalnızca kısa yanıtı yaz. 'Ağaç' sözcüğüne çoğul eki getir.
+en	Give only the short answer without explanation. Past tense of think?
+code	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Quotient of x divided by 5.
+debug	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix x*y+1 to add 1 to y before multiplying by x.
+algorithm	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Wrap x forward by y on a zero-based ring of size 32.
+lookup	61=204\n63=305\n65=406\n67=507\nReturn only the value for key 65.
+multi	Give only the short answer without explanation. Start at 8, halve it, add 5, multiply by 3. Result?
+knowledge	Which metal is liquid at room temperature?
+logic	All foxes are mammals. No mammals are insects. Can any fox be an insect? yes/no
+math	What is 99 plus 47?
+tr	'Siyah arabayı Emre yıkadı.' Ne renk araba yıkandı?
+en	In 'The bridge was built by engineers', who built the bridge?
+code	Expression for the product of x minus 1 and y plus 1.
+debug	Change x%4 to divide x by 4.
+algorithm	What is the time complexity of inserting at the front of a linked list?
+lookup	iron=26\ngold=79\nzinc=30\nlead=82\nReturn only the value for key zinc.
+multi	Save 15 dollars each week for 6 weeks, then spend 25. Dollars left?
+knowledge	Give only the short answer without explanation. Who wrote Pride and Prejudice? Surname only.
+logic	Give only the short answer without explanation. Either R or S is false, not both. R is true. Is S false? yes/no
+math	Give only the short answer without explanation. 108/9+4*7
+tr	Yalnızca kısa yanıtı yaz. 'Temiz' kelimesinin zıt anlamlısını yaz.
+en	Give only the short answer without explanation. Plural of deer?
+code	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Sum of four times x and five times y.
+debug	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Change y/x to return x remainder y.
+algorithm	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Number of vertices in a cycle graph with x edges.
+lookup	120=91\n122=82\n124=73\n126=64\nReturn only the value for key 124.
+multi	Give only the short answer without explanation. Five crates of 4 bottles. Break 2 bottles and pack the rest in pairs. How many pairs?
+knowledge	What is the main function of red blood cells in the body?
+logic	If a plant gets no water, it wilts. The plant did not wilt. Did it get water? yes/no
+math	What is 3 to the power of 5?
+tr	'Konuşmak' fiilini görülen geçmiş zaman birinci tekil şahısta yaz.
+en	Past tense of draw?
+code	Return an integer expression for total inches in x feet and y inches.
+debug	Fix x*2+y*2 to compute x times y.
+algorithm	What data structure is used to implement breadth-first search?
+lookup	oak=11\npine=22\nelm=33\nash=44\nReturn only the value for key elm.
+multi	A garden has 36 flowers. One third are roses and 6 are tulips. How many other flowers?
+knowledge	Give only the short answer without explanation. Capital of Norway?
+logic	Give only the short answer without explanation. Ben is heavier than Ali. Ali is heavier than Roy. Who is lightest?
+math	Give only the short answer without explanation. Smallest positive x with x mod 3 = 1 and x mod 5 = 4?
+tr	Yalnızca kısa yanıtı yaz. 'Köpek havladı.' cümlesinin öznesini yaz.
+en	Give only the short answer without explanation. Comparative of bad?
+code	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Remainder of x divided by 11.
+debug	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix x+y/5 to compute integer division of the sum by 5.
+algorithm	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Sum of even numbers 2 + 4 + ... + 2*x.
+lookup	81=319\n83=418\n85=517\n87=616\nReturn only the value for key 85.
+multi	Give only the short answer without explanation. Buy 2 shirts at 18 each and a hat at 9. Change from 50?
+knowledge	Which country is home to the ancient city of Petra?
+logic	How many distinct orders of X, Y, Z have Z last?
+math	What is the square of 15?
+tr	'Pencere' sözcüğüne çoğul eki getir.
+en	Antonym of generous starting with s?
+code	Write an expression for twice the square of x.
+debug	Change (x-y)*2 to return twice x minus y.
+algorithm	What is the space complexity of storing an adjacency matrix for n vertices?
+lookup	mars=4\nvenus=2\nearth=3\nsaturn=6\nReturn only the value for key saturn.
+multi	A bus leaves with 25 people. At stop one 9 leave and 4 board. People on board?
+knowledge	Give only the short answer without explanation. Element with symbol He?
+logic	Give only the short answer without explanation. All whales are mammals. No mammals breathe underwater. Do whales breathe underwater? yes/no
+math	Give only the short answer without explanation. 22*14
+tr	Yalnızca kısa yanıtı yaz. 'Açık' kelimesinin zıt anlamlısı nedir?
+en	Give only the short answer without explanation. Past tense of freeze?
+code	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Whole groups of 8 in x items.
+debug	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Change x*y to compute the square of x.
+algorithm	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Minimum containers of size 8 needed for x items.
+lookup	200=51\n202=62\n204=73\n206=84\nReturn only the value for key 204.
+multi	Give only the short answer without explanation. Travel 90 km at 45 km/h and 100 km at 50 km/h. Total hours?
+knowledge	What is the Morse code signal for distress?
+logic	Yesterday was Saturday. What day is two days after today?
+math	What is 144 divided by 16?
+tr	'Söylemeyeceğim' fiilinin olumlu biçimini yaz.
+en	Plural of radius?
+code	Expression for total months in x years and y months.
+debug	Fix x/3 to multiply x by 3.
+algorithm	Which data structure maintains the minimum element with O(log n) insert and extract?
+lookup	c=3\nf=6\ni=9\nl=12\nReturn only the value for key i.
+multi	Three buckets hold 9 liters each. Pour out 7 liters. Liters remaining?
+knowledge	Give only the short answer without explanation. Capital of Peru?
+logic	Give only the short answer without explanation. Some books are heavy. All heavy items cost extra to ship. Must some books cost extra to ship? yes/no
+math	Give only the short answer without explanation. How many subsets does a set of 4 elements have?
+tr	Yalnızca kısa yanıtı yaz. 'Beyaz kazağı Ela ördü.' Ne renk kazak örüldü?
+en	Give only the short answer without explanation. Past tense of bite?
+code	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Subtract double x from triple y.
+debug	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix x+y*7 to multiply the whole sum by 7.
+algorithm	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Number of edges in a complete graph of x vertices divided by 1.
+lookup	41=701\n43=802\n45=903\n47=604\nReturn only the value for key 45.
+multi	Give only the short answer without explanation. Start at 9, subtract 3, triple it, divide by 2. Result?
+knowledge	Which vitamin is produced in human skin by sunlight?
+logic	Either A or B is true, not both. A is true. Is B true? yes/no
+math	What is 17 plus 28 plus 15?
+tr	'Duymak' fiilini görülen geçmiş zaman birinci tekil şahısta yaz.
+en	In 'The window was broken by wind', what broke the window?
+code	Write an expression for x modulo 3 plus y modulo 3.
+debug	Change x+y to subtract x from y.
+algorithm	What is the time complexity of accessing an element by index in an array?
+lookup	b1=12\nb2=24\nb3=36\nb4=48\nReturn only the value for key b3.
+multi	A team scores 14 points in half one and 19 in half two. How many points total?
+knowledge	Give only the short answer without explanation. Element with symbol C?
+logic	Give only the short answer without explanation. If today is Thursday, what weekday is it in six days?
+math	Give only the short answer without explanation. 63/7+8*5
+tr	Yalnızca kısa yanıtı yaz. 'Yüksek' kelimesinin zıt anlamlısını yaz.
+en	Give only the short answer without explanation. Plural of wolf?
+code	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Product of x and y minus 5.
+debug	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Change x/16 to return the remainder when divided by 16.
+algorithm	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Flatten row x column y in row-major width 10.
+lookup	71=114\n73=215\n75=316\n77=417\nReturn only the value for key 75.
+multi	Give only the short answer without explanation. Price 150 discounted 20 percent. Final price?
+knowledge	Who developed the theory of general relativity? Surname only.
+logic	All cedar trees are conifers. No conifers lose needles in autumn except larch. Is cedar a conifer? yes/no
+math	Positive root of x*x-6*x-7=0?
+tr	'Kitaplık' sözcüğüne çoğul eki getir.
+en	Antonym of shallow starting with d?
+code	Expression for the volume of a cube of side x.
+debug	Fix x-1 to increment x by 1.
+algorithm	What algorithm finds a minimum spanning tree by adding the cheapest non-cycle edge?
+lookup	cup=5\nmug=8\nbowl=11\ndish=14\nReturn only the value for key bowl.
+multi	Divide 72 cookies equally among 8 jars, then eat 2 from one jar. Cookies in that jar?
+knowledge	Give only the short answer without explanation. Capital of Sweden?
+logic	Give only the short answer without explanation. Lily beat Sam. Sam beat Max. Who finished last?
+math	Give only the short answer without explanation. GCD of 45 and 30?
+tr	Yalnızca kısa yanıtı yaz. 'Martılar denize kondu.' cümlesinin öznesini yaz.
+en	Give only the short answer without explanation. Past tense of steal?
+code	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Remainder of y divided by 4.
+debug	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix y*x-1 to subtract 1 from x before multiplying by y.
+algorithm	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Wrap x forward by y on a zero-based ring of size 60.
+lookup	150=811\n152=722\n154=633\n156=544\nReturn only the value for key 154.
+multi	Give only the short answer without explanation. Four bags of 5 apples, lose 4, share equally among 4 kids. Each gets?
+knowledge	What is the chemical symbol for potassium?
+logic	No square is a circle. Shape Q is a circle. Can Q be a square? yes/no
+math	What is 19 times 5?
+tr	'Koşmayacağım' fiilinin olumlu biçimini yaz.
+en	Comparative of tall?
+code	Write an integer expression for total legs of x cows and y chickens.
+debug	Change x+y to compute x divided by y.
+algorithm	How many comparisons are needed at minimum to find the maximum of n elements?
+lookup	h1=30\nh2=60\nh3=90\nh4=120\nReturn only the value for key h3.
+multi	A factory makes 12 toys per hour for 5 hours. Then 8 toys fail inspection. Good toys?
+knowledge	Give only the short answer without explanation. Which country has the city of Kyoto?
+logic	Give only the short answer without explanation. How many distinct ways can 2 items be chosen from 5 items?
+math	Give only the short answer without explanation. 25*12
+tr	Yalnızca kısa yanıtı yaz. 'Zor' kelimesinin zıt anlamlısını yaz.
+en	Give only the short answer without explanation. Plural of sheep?
+code	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Six times y plus 2.
+debug	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Change x/6 to round up groups of 6 needed for x items.
+algorithm	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Byte offset of element x in an array of 2-byte integers.
+lookup	301=19\n303=28\n305=37\n307=46\nReturn only the value for key 305.
+multi	Give only the short answer without explanation. Tank has 50 L. Drain one fifth, then half the remainder. Liters left?
+knowledge	What is the hardest naturally occurring mineral on the Mohs scale?
+logic	If a bell rings, class ends. Class ended. Must the bell have rung? yes/no
+math	What is 256 divided by 16?
+tr	'Oturmak' fiilini görülen geçmiş zaman birinci tekil şahısta yaz.
+en	Past tense of wake?
+code	Write an expression for x plus twice y plus 1.
+debug	Fix x*y to subtract y from x.
+algorithm	What is the base-2 logarithm of 1024?
+lookup	a=101\nb=202\nc=303\nd=404\nReturn only the value for key c.
+multi	Buy 6 pens at 4 each and pay 30. Change?
+knowledge	Give only the short answer without explanation. Capital of Poland?
+logic	Give only the short answer without explanation. Tomorrow is Sunday. What weekday was yesterday?
+math	Give only the short answer without explanation. 84/7+3*9
+tr	Yalnızca kısa yanıtı yaz. 'Mor şapkayı Mert taktı.' Ne renk şapka takıldı?
+en	Give only the short answer without explanation. Antonym of temporary starting with p?
+code	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Whole groups of 10 in x objects.
+debug	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix x+y*9 to multiply the sum by 9.
+algorithm	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Parent index of positive index x in zero-based 4-ary heap.
+lookup	19=612\n21=723\n23=834\n25=945\nReturn only the value for key 23.
+multi	Give only the short answer without explanation. Start at 7, double it, add 4, divide by 3. Result?
+knowledge	Which astronomer formulated the laws of planetary motion? Surname only.
+logic	All hammers are tools. Some tools are wooden. Must some hammers be wooden? yes/no
+math	What is 11 cubed?
+tr	'Yol' sözcüğüne çoğul eki getir.
+en	In 'The ball was kicked by Leo', who kicked the ball?
+code	Write an integer expression for x squared plus 2*x plus 1.
+debug	Change x%8 to return x divided by 8.
+algorithm	Which search algorithm uses a heuristic estimate of remaining distance to the goal?
+lookup	k=14\nm=28\nn=42\np=56\nReturn only the value for key n.
+multi	Five baskets hold 6 pears each. Sell 12 pears. Pears left?
+knowledge	Give only the short answer without explanation. Element with symbol Ne?
+logic	Give only the short answer without explanation. Either U or V holds, not both. V is true. Is U true? yes/no
+math	Give only the short answer without explanation. Smallest positive x with x mod 4 = 3 and x mod 5 = 1?
+tr	Yalnızca kısa yanıtı yaz. 'Geniş' kelimesinin zıt anlamlısını yaz.
+en	Give only the short answer without explanation. Past tense of shake?
+code	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Half of x plus half of y.
+debug	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Change x+y to subtract 2*y from x.
+algorithm	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Flatten row x column y in row-major width 7.
+lookup	401=91\n403=82\n405=73\n407=64\nReturn only the value for key 405.
+multi	Give only the short answer without explanation. Drive 100 km at 50 km/h and 60 km at 30 km/h. Total hours?
+knowledge	What is the primary function of chlorophyll in plants?
+logic	Every diamond is carbon. This stone is not carbon. Can it be a diamond? yes/no
+math	What is 75 percent of 80?
+tr	'Çalışmayacağım' fiilinin olumlu biçimini yaz.
+en	Plural of loaf?
+code	Expression for total seconds in x hours and y minutes.
+debug	Fix x+3 to multiply x by 3.
+algorithm	What is the maximum number of edges in a simple undirected graph with 5 vertices?
+lookup	t1=500\nt2=600\nt3=700\nt4=800\nReturn only the value for key t3.
+multi	Two classes have 15 students each. 6 students leave. Remaining students?
+knowledge	Give only the short answer without explanation. Capital of Austria?
+logic	Give only the short answer without explanation. Nora is faster than Liam. Liam is faster than Hugo. Who is slowest?
+math	Give only the short answer without explanation. 21*13
+tr	Yalnızca kısa yanıtı yaz. 'Balıklar nehirde yüzdü.' cümlesinin öznesini yaz.
+en	Give only the short answer without explanation. Superlative of narrow?
+code	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Product of x plus 2 and y plus 3.
+debug	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix x/9 to return the remainder modulo 9.
+algorithm	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Minimum pages of 12 items needed for x items.
+lookup	51=310\n53=411\n55=512\n57=613\nReturn only the value for key 55.
+multi	Give only the short answer without explanation. Buy 3 books at 11 each and 2 pens at 2 each. Change from 50?
+knowledge	Which river is the longest in South America?
+logic	How many permutations of 4 distinct letters exist?
+math	Positive root of x*x-2*x-15=0?
+tr	'Açmak' fiilini görülen geçmiş zaman birinci tekil şahısta yaz.
+en	Past tense of drink? No explanation.
+code	Write an expression for seven times x minus three times y.
+debug	Change x+y to multiply x and y.
+algorithm	What sorting algorithm repeatedly swaps adjacent out-of-order elements?
+lookup	m1=41\nm2=52\nm3=63\nm4=74\nReturn only the value for key m3.
+multi	A shelf has 20 jars. Add 16 jars and divide evenly across 4 boxes. Jars per box?
+knowledge	Give only the short answer without explanation. Element with symbol Zn?
+logic	Give only the short answer without explanation. Today is Tuesday. What weekday is five days from today?
+math	Give only the short answer without explanation. GCD of 60 and 45?
+tr	Yalnızca kısa yanıtı yaz. 'Kuru' kelimesinin zıt anlamlısını yaz.
+en	Give only the short answer without explanation. Plural of phenomenon?
+code	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Remainder of x times y divided by 10.
+debug	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Change x+y/6 to divide the whole sum by 6.
+algorithm	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Wrap x forward by y on a zero-based ring of size 26.
+lookup	88=415\n90=516\n92=617\n94=718\nReturn only the value for key 92.
+multi	Give only the short answer without explanation. Start at 2, triple it, add 6, divide by 4. Result?
+knowledge	What is the chemical symbol for mercury?
+logic	All crows are birds. Some birds migrate. Must some crows migrate? yes/no
+math	What is 14 squared?
+tr	'Soru' sözcüğüne çoğul eki getir.
+en	Antonym of victory starting with d?
+code	Integer expression for the difference of squares of x and y.
+debug	Fix x*4 to divide x by 4.
+algorithm	Which tree keeps all leaf nodes at the exact same depth and is used in databases?
+lookup	r1=205\nr2=306\nr3=407\nr4=508\nReturn only the value for key r3.
+multi	Four rows of 7 chairs. Remove 4 chairs and form 3 equal rows. Chairs per row?
+knowledge	Give only the short answer without explanation. Capital of Thailand?
+logic	Give only the short answer without explanation. If it freezes, pipes burst. Pipes did not burst. Did it freeze? yes/no
+math	Give only the short answer without explanation. 120/10+6*9
+tr	Yalnızca kısa yanıtı yaz. 'Turuncu topu Can attı.' Ne renk top atıldı?
+en	Give only the short answer without explanation. Past tense of speak? Answer with one word.
+code	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Nine times x plus y.
+debug	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix x/5 to round up groups of 5 needed for x items.
+algorithm	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Zero-based right child index of x in a binary heap minus 1.
+lookup	110=21\n112=32\n114=43\n116=54\nReturn only the value for key 114.
+multi	Give only the short answer without explanation. Price 120 discounted 25 percent. Final price?
+knowledge	Which country invented paper?
+logic	No amphibians have scales. A frog is an amphibian. Does a frog have scales? yes/no
+math	What is 180 divided by 15?
+tr	'İçmeyeceğim' fiilinin olumlu biçimini yaz.
+en	In 'The portrait was painted by Frida', who painted the portrait?
+code	Write an expression for whole minutes in x seconds.
+debug	Change x-2 to add 2 to x.
+algorithm	What is the time complexity of merging two sorted arrays of total length n?
+lookup	v1=77\nv2=88\nv3=99\nv4=11\nReturn only the value for key v3.
+multi	A runner covers 12 km/h for 2 hours and 8 km in the next hour. Total km?
+knowledge	Give only the short answer without explanation. Element with symbol Mg?
+logic	Give only the short answer without explanation. Zara is taller than Owen. Owen is taller than Jade. Who is shortest?
+math	Give only the short answer without explanation. How many subsets does a set of 3 elements have?
+tr	Yalnızca kısa yanıtı yaz. 'Taze' kelimesinin zıt anlamlısını yaz.
+en	Give only the short answer without explanation. Plural of woman?
+code	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Remainder when x is divided by 8.
+debug	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Change x+y*8 to multiply the entire sum by 8.
+algorithm	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Flatten row x column y in row-major width 15.
+lookup	24=601\n26=702\n28=803\n30=904\nReturn only the value for key 28.
+multi	Give only the short answer without explanation. Three boxes of 10 pens. Give away 6 and split among 4 people. Each gets?
+knowledge	What is the largest moon of Saturn?
+logic	Either J or K is true, exclusively. K is false. Which is true?
+math	What is 23 times 7?
+tr	'Satmak' fiilini görülen geçmiş zaman birinci tekil şahısta yaz.
+en	Past tense of throw?
+code	Expression for the area of a square with side x plus 1.
+debug	Fix x/2 to multiply x by 2.
+algorithm	What is the worst-case lookup time of a balanced binary search tree with n nodes?
+lookup	g1=13\ng2=26\ng3=39\ng4=52\nReturn only the value for key g3.
+multi	Buy 5 oranges at 3 each and 2 melons at 7 each. Change from 50?
+knowledge	Give only the short answer without explanation. Capital of South Korea?
+logic	Give only the short answer without explanation. Yesterday was Monday. What weekday is three days from today?
+math	Give only the short answer without explanation. 16*17
+tr	Yalnızca kısa yanıtı yaz. 'Kuş' sözcüğüne çoğul eki getir.
+en	Give only the short answer without explanation. Comparative of easy?
+code	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Double the sum of x and 5.
+debug	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix x*y+y to add x to y before multiplying by y.
+algorithm	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Wrap x forward by y on a zero-based ring of size 100.
+lookup	70=912\n72=823\n74=734\n76=645\nReturn only the value for key 74.
+multi	Give only the short answer without explanation. Start at 12, divide by 3, add 6, multiply by 2. Result?
+knowledge	Which scientist proposed the laws of motion and universal gravitation? Surname only.
+logic	All emeralds are green. Some green stones are jade. Must some emeralds be jade? yes/no
+math	What is the least common multiple of 9 and 12?
+tr	'Çocuklar parkta güldü.' cümlesinin öznesini yaz.
+en	Antonym of permanent starting with t?
+code	Write an integer expression for total cents in x quarters and y nickels.
+debug	Change x+y to compute x modulo y.
+algorithm	What technique breaks a problem into overlapping subproblems and caches results?
+lookup	z1=404\nz2=505\nz3=606\nz4=707\nReturn only the value for key z3.
+multi	A jar holds 90 beads. Remove one third, then remove 10 more. Beads left?
+knowledge	Give only the short answer without explanation. Element with symbol Ca?
+logic	Give only the short answer without explanation. How many subsets of size 2 exist in a set of 5 items?
+math	Give only the short answer without explanation. 132/11+5*6
+tr	Yalnızca kısa yanıtı yaz. 'Tatlı' kelimesinin zıt anlamlısını yaz.
+en	Give only the short answer without explanation. Past tense of wear?
+code	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Difference between x squared and y.
+debug	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Change x/15 to return the remainder when divided by 15.
+algorithm	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Minimum packets of 9 items needed for x items.
+lookup	180=34\n182=45\n184=56\n186=67\nReturn only the value for key 184.
+multi	Give only the short answer without explanation. Two tanks hold 25 L each. Drain 10 L and divide equally into 5 buckets. Per bucket?
+knowledge	Which mountain range separates Europe from Asia?
+logic	If a figure is a triangle, it has three angles. This figure has four angles. Can it be a triangle? yes/no
+math	Positive root of x*x-8*x-9=0?
+tr	'Uyuyacağım' fiilinin olumsuz biçimini yaz.
+en	Plural of oasis?
+code	Expression for total legs of x tables and y stools with 3 legs each.
+debug	Fix x*5 to add 5 to x.
+algorithm	What is the expected lookup time of a hash table with uniform hashing?
+lookup	p1=81\np2=72\np3=63\np4=54\nReturn only the value for key p3.
+multi	Drive 180 km at 60 km/h and 40 km at 40 km/h. Total hours?
+knowledge	Give only the short answer without explanation. Capital of Turkey?
+logic	Give only the short answer without explanation. Paul arrived before Gina. Gina arrived before Eli. Who arrived first?
+math	Give only the short answer without explanation. GCD of 80 and 32?
+tr	Yalnızca kısa yanıtı yaz. 'Pembe çantayı Zeynep taşıdı.' Ne renk çanta taşındı?
+en	Give only the short answer without explanation. Past tense of forgive?
+code	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Whole groups of 3 in x objects.
+debug	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix x-y*2 to multiply the difference x minus y by 2.
+algorithm	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Flatten row x column y in row-major width 24.
+lookup	3=419\n6=528\n9=637\n12=746\nReturn only the value for key 9.
+multi	Give only the short answer without explanation. Price 250 discounted 10 percent. Final price?
+knowledge	What is the legal code of a country called when written as its supreme law?
+logic	Tomorrow is Wednesday. What day is three days after tomorrow?
+math	What is 16 squared?
+tr	'Yatmak' fiilini görülen geçmiş zaman birinci tekil şahısta yaz.
+en	In 'The speech was given by Maya', who gave the speech?
+code	Write an expression for three times the product of x and y.
+debug	Change x/4 to compute x modulo 4.
+algorithm	Which data structure stores strings by shared prefixes for fast dictionary lookup?
+lookup	q1=15\nq2=30\nq3=45\nq4=60\nReturn only the value for key q3.
+multi	Buy 4 tickets at 12 each and 2 snacks at 5 each. Total spent?
+knowledge	Give only the short answer without explanation. Element with symbol Al?
+logic	Give only the short answer without explanation. All lions are cats. All cats are carnivores. Must all lions be carnivores? yes/no
+math	Give only the short answer without explanation. 17*14
+tr	Yalnızca kısa yanıtı yaz. 'Yavaş' kelimesinin zıt anlamlısını yaz.
+en	Give only the short answer without explanation. Plural of person?
+code	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Sum of x cubed and y.
+debug	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Change x+y/7 to compute floor seventh of the sum.
+algorithm	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Byte offset of element x in an array of 16-byte structs.
+lookup	95=208\n97=309\n99=410\n101=511\nReturn only the value for key 99.
+multi	Give only the short answer without explanation. Start at 15, subtract 3, divide by 4, multiply by 5. Result?
+knowledge	Which planet is known as the Red Planet?
+logic	No insects have eight legs. Spiders have eight legs. Are spiders insects? yes/no
+math	What is 40 percent of 150?
+tr	'Gemi' sözcüğüne çoğul eki getir.
+en	Antonym of artificial starting with n?
+code	Write an expression for x plus y divided by 1 minus 1.
+debug	Fix y+x*3 to triple the sum of y and x.
+algorithm	What is the number of edges in a complete binary tree with 7 nodes?
+lookup	s1=19\ns2=29\ns3=39\ns4=49\nReturn only the value for key s3.
+multi	A roll of tape is 50 meters long. Cut four pieces of 7 meters each. Meters left?
+knowledge	Give only the short answer without explanation. Capital of Brazil?
+logic	Give only the short answer without explanation. Either C or D is true, exclusively. C is false. Which is true?
+math	Give only the short answer without explanation. Smallest positive x with x mod 5 = 2 and x mod 3 = 1?
+tr	Yalnızca kısa yanıtı yaz. 'Yağmur hızla yağdı.' cümlesinin öznesini yaz.
+en	Give only the short answer without explanation. Past tense of rise?
+code	Return only a single integer expression using x, y, digits, parentheses, and standard arithmetic operators. No markdown. Remainder of x divided by 13.
+debug	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix x/11 to round up groups of 11 needed for x items.
+algorithm	Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Wrap x forward by y on a zero-based ring of size 36.
+lookup	600=12\n602=23\n604=34\n606=45\nReturn only the value for key 604.
+multi	Give only the short answer without explanation. Five boxes of 6 apples. Eat 6 and share equally among 6 kids. Each gets?
