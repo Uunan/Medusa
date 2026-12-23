@@ -1,3 +1,6 @@
+mod fusion_scheduler;
+mod hidden_state_bridge;
+mod model_adapter;
 use std::{
     ffi::{c_void, CString},
     time::Instant,
@@ -67,7 +70,19 @@ fn rss() -> i64 {
 fn main() {
     let args: Vec<_> = std::env::args().collect();
     let name = &args[1];
-    let m = Model::new(name);
+    if name == "collect" {
+        model_adapter::collect(&Model::new("qwen"), &Model::new("gemma"));
+        return;
+    }
+    let config = match name.as_str() {
+        "gemma" | "qwen" => None,
+        "control" => Some(("ridge", 0.)),
+        "ridge" | "cca" | "orthogonal" => Some((name.as_str(), 1.)),
+        "medusa" => Some(("ridge", 2.)),
+        _ => panic!("expected gemma, qwen, collect, control, ridge, cca, orthogonal or medusa"),
+    };
+    let m = Model::new(if config.is_some() { "qwen" } else { name });
+    let scheduler = config.map(|(method, gain)| fusion_scheduler::Scheduler::new(method, gain));
     for (id, row) in include_str!("../benchmarks/tasks.tsv").lines().enumerate() {
         let mut it = row.split('\t');
         let cat = it.next().unwrap();
@@ -102,7 +117,10 @@ fn main() {
         };
         let begin = Instant::now();
         let input = m.prompt(&q);
-        let mut t = m.decode(&input);
+        let (mut t, ratios) = match &scheduler {
+            Some(s) => s.prefill(&m, &input, &q),
+            None => (m.decode(&input), [0.; 2]),
+        };
         let first = begin.elapsed().as_secs_f64();
         let mut out = vec![];
         let mut n = 0;
@@ -123,7 +141,7 @@ fn main() {
         let score = medusa::grade(code, &answer, gold);
         println!(
             "{}",
-            serde_json::json!({"id":id,"system":name,"category":cat,"question":q,"gold":gold,"answer":answer,"correct":score,"error":t== -2,"truncated":n==limit,"input":input.len(),"tokens":n,"ttft":first,"seconds":elapsed,"tps":(n-i32::from(n==limit)) as f64/(elapsed-first),"peak_rss":rss()})
+            serde_json::json!({"relative_delta":ratios,"id":id,"system":name,"category":cat,"question":q,"gold":gold,"answer":answer,"correct":score,"error":t== -2,"truncated":n==limit,"input":input.len(),"tokens":n,"ttft":first,"seconds":elapsed,"tps":(n-i32::from(n==limit)) as f64/(elapsed-first),"peak_rss":rss()})
         );
     }
 }

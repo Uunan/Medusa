@@ -5,7 +5,43 @@ typedef struct {
  struct llama_model *model;
  struct llama_context *ctx;
  const struct llama_vocab *v;
+    int width, mask, seen;
+    float states[2][4096];
+    float delta[4096];
+    int inject;
 } Runner;
+
+// The scheduler pauses after the selected residual add. Touch one row only.
+static bool capture(struct ggml_tensor *t, bool ask, void *data) {
+    Runner *r = data;
+    if (!r->mask) return false;
+    int i = !strcmp(t->name, "l_out-10") ? 0 :
+            !strcmp(t->name, "l_out-16") ? 1 : -1;
+    if (i < 0 || !(r->mask & (1 << i))) return false;
+    if (ask) return true;
+    if (t->type != GGML_TYPE_F32 || t->ne[0] != r->width ||
+        t->ne[1] < 1 || t->nb[0] != sizeof(float)) abort();
+    size_t offset = (t->ne[1] - 1) * t->nb[1];
+    size_t bytes = r->width * sizeof(float);
+    ggml_backend_tensor_get(t, r->states[i], offset, bytes);
+    r->seen |= 1 << i;
+    if (r->inject == i + 1) {
+        float tmp[4096];
+        for (int j=0; j<r->width; j++) tmp[j]=r->states[i][j]+r->delta[j];
+        ggml_backend_tensor_set(t,tmp,offset,bytes);
+    }
+    return true;
+}
+void watch(Runner *r,int mask,int inject,const float *d,int dim) {
+    if (dim != r->width || dim>4096) abort();
+    r->seen=0;
+    r->mask=mask;
+    r->inject=inject;
+    if (inject) memcpy(r->delta,d,sizeof(float)*dim);
+}
+const float *state(Runner *r,int i) {
+    return (r->seen & (1<<i)) ? r->states[i] : NULL;
+}
 Runner *load_model(const char *path){
  llama_backend_init();
  Runner *r=calloc(1,sizeof(Runner));
@@ -16,6 +52,7 @@ Runner *load_model(const char *path){
  r->v=llama_model_get_vocab(r->model);
  struct llama_context_params p=llama_context_default_params();
  p.n_ctx=4096;p.n_batch=4096;p.n_ubatch=512;p.n_threads=4;p.n_threads_batch=4;
+ r->width=llama_model_n_embd(r->model);p.cb_eval=capture;p.cb_eval_user_data=r;
  r->ctx=llama_init_from_model(r->model,p);
  if(!r->ctx)abort();
  return r;
