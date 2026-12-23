@@ -1,4 +1,7 @@
-# Medusa
+<div align="center">
+  <img src="medusa.png" alt="Medusa" width="260" />
+  <h1>Medusa</h1>
+</div>
 
 **Gemma 2 2B IT ve Qwen 3.5 2B arasında çift yönlü gizli durum aktarımı yapan deneysel Rust çıkarım motoru.** İki model aynı soruyu işler. Birinin ara katmanındaki bilgi diğerinin hesaplamasına girer ve geri döner. Specialist profilinde tek bir model ortak hesaplamanın ardından yanıtı üretir.
 
@@ -233,20 +236,22 @@ Model, tokenizer, şablon, nicemleme veya katman konumu değiştiğinde eski har
 `sem-fusion` için donuk Gemma 2 2B IT + Qwen 3.5 2B (metin) ağırlıklarını ve `l_out-14` semantik yönlendiriciyi tek bir `model.safetensors` (~8,37 GiB BF16, 610 tensor) ve tek bir birleşik `tokenizer.json` (~20,5 MB) dosyasında paketleyebilirsiniz. Paketleyici 16 MiB bloklarla akış halinde yazar (8 GiB bellekli makinelerde ~340 MB tepe RSS), kaynak model klasörlerine dokunmaz ve ağırlıkları değiştirmez:
 
 ```bash
-target/release/medusa pack-safetensors .local/medusa-sem-fusion
-# veya doğrudan Python ile:
-.local/env/bin/python research/pack_safetensors.py --out .local/medusa-sem-fusion
+target/release/medusa pack-safetensors .local/medusa-5b
+# veya doğrudan Python ile (özel model adı / HF repo kimliğiyle):
+.local/env/bin/python research/pack_safetensors.py --out .local/medusa-5b --model-name "Medusa 5B"
 ```
 
-Üretilen dizin (`model.safetensors`, `tokenizer.json`, `tokenizer_config.json`, `config.json` ve `*_medusa.py` dosyaları) standart `transformers` arayüzüyle (`trust_remote_code=True`, ~10+ GiB RAM/VRAM önerilir) yüklenir:
+Üretilen dizin (`model.safetensors`, `tokenizer.json`, `tokenizer_config.json`, `config.json`, `*_medusa.py`, `README.md`, `NOTICE` ve lisans dosyaları) standart `transformers` arayüzüyle (`trust_remote_code=True`, ~10+ GiB RAM/VRAM önerilir) yüklenir:
 
 ```python
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-path = ".local/medusa-sem-fusion"
+path = ".local/medusa-5b"
 tok = AutoTokenizer.from_pretrained(path, trust_remote_code=True)
-model = AutoModelForCausalLM.from_pretrained(path, trust_remote_code=True, dtype=torch.bfloat16)
+model = AutoModelForCausalLM.from_pretrained(
+    path, trust_remote_code=True, dtype=torch.bfloat16, device_map="auto"
+)
 print(model.generate_text("Rust dilinde üç elemanlı bir dizi örneği ver.", tok))
 ```
 

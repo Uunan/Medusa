@@ -129,6 +129,7 @@ def _fuse_candidates(
 class MedusaSemFusionForCausalLM(PreTrainedModel):
     config_class = MedusaSemFusionConfig
     _keep_in_fp32_modules = ["router"]
+    _no_split_modules = ["Gemma2DecoderLayer", "Qwen3_5DecoderLayer"]
     _tied_weights_keys = {
         "gemma.lm_head.weight": "gemma.model.embed_tokens.weight",
         "qwen.lm_head.weight": "qwen.model.embed_tokens.weight",
@@ -143,6 +144,10 @@ class MedusaSemFusionForCausalLM(PreTrainedModel):
         self.router = SemanticRouterHead(g_cfg.hidden_size)
         self.post_init()
 
+    def _submodel_device(self, is_gemma: bool) -> torch.device:
+        sub = self.gemma if is_gemma else self.qwen
+        return sub.model.embed_tokens.weight.device
+
     def forward(
         self,
         input_ids: torch.LongTensor,
@@ -150,6 +155,11 @@ class MedusaSemFusionForCausalLM(PreTrainedModel):
         use_qwen: bool = False,
         **kwargs,
     ) -> CausalLMOutputWithPast:
+        target_device = self._submodel_device(not use_qwen)
+        if input_ids.device != target_device:
+            input_ids = input_ids.to(target_device)
+        if attention_mask is not None and attention_mask.device != target_device:
+            attention_mask = attention_mask.to(target_device)
         if use_qwen:
             return self.qwen(input_ids=input_ids, attention_mask=attention_mask, **kwargs)
         return self.gemma(input_ids=input_ids, attention_mask=attention_mask, **kwargs)
@@ -163,7 +173,8 @@ class MedusaSemFusionForCausalLM(PreTrainedModel):
         return_details: bool = False,
     ):
         """Run exact Medusa Sem-Fusion (semantic hidden-state routing + UTF-8 prefix fusion)."""
-        device = next(self.gemma.parameters()).device
+        g_device = self._submodel_device(True)
+        q_device = self._submodel_device(False)
         prompt_bytes = len(prompt.encode("utf-8"))
         g_ids = tokenizer.encode_prompt_gemma(prompt)
 
@@ -173,7 +184,7 @@ class MedusaSemFusionForCausalLM(PreTrainedModel):
             routing_prob = 0.0
             g_head_past = None
         else:
-            head_t = torch.tensor([g_ids[:-1]], dtype=torch.long, device=device)
+            head_t = torch.tensor([g_ids[:-1]], dtype=torch.long, device=g_device)
             g_head_out = self.gemma(input_ids=head_t, output_hidden_states=True, use_cache=True)
             layer_slot = min(self.config.router_layer_index + 1, len(g_head_out.hidden_states) - 1)
             h_route = g_head_out.hidden_states[layer_slot][0, -1, :]
@@ -184,6 +195,8 @@ class MedusaSemFusionForCausalLM(PreTrainedModel):
         rec_is_gemma = not use_qwen
         rec_model = self.gemma if rec_is_gemma else self.qwen
         don_model = self.qwen if rec_is_gemma else self.gemma
+        rec_device = g_device if rec_is_gemma else q_device
+        don_device = q_device if rec_is_gemma else g_device
         rec_stats = (
             (self.config.g_ent_mean, self.config.g_ent_std)
             if rec_is_gemma
@@ -197,12 +210,12 @@ class MedusaSemFusionForCausalLM(PreTrainedModel):
 
         # 2. Receiver prefill (reusing Gemma head KV cache when Gemma is chosen)
         if rec_is_gemma and g_head_past is not None:
-            last_t = torch.tensor([[g_ids[-1]]], dtype=torch.long, device=device)
+            last_t = torch.tensor([[g_ids[-1]]], dtype=torch.long, device=rec_device)
             rec_out = rec_model(input_ids=last_t, past_key_values=g_head_past, use_cache=True)
         else:
             r_ids = g_ids if rec_is_gemma else tokenizer.encode_prompt_qwen(prompt)
             rec_out = rec_model(
-                input_ids=torch.tensor([r_ids], dtype=torch.long, device=device),
+                input_ids=torch.tensor([r_ids], dtype=torch.long, device=rec_device),
                 use_cache=True,
             )
         rec_logits = rec_out.logits[0, -1, :]
@@ -214,12 +227,12 @@ class MedusaSemFusionForCausalLM(PreTrainedModel):
         don_past = None
         if can_fuse:
             if not rec_is_gemma and g_head_past is not None:
-                last_t = torch.tensor([[g_ids[-1]]], dtype=torch.long, device=device)
+                last_t = torch.tensor([[g_ids[-1]]], dtype=torch.long, device=don_device)
                 don_out = don_model(input_ids=last_t, past_key_values=g_head_past, use_cache=True)
             else:
                 d_ids = tokenizer.encode_prompt_qwen(prompt) if rec_is_gemma else g_ids
                 don_out = don_model(
-                    input_ids=torch.tensor([d_ids], dtype=torch.long, device=device),
+                    input_ids=torch.tensor([d_ids], dtype=torch.long, device=don_device),
                     use_cache=True,
                 )
             don_logits = don_out.logits[0, -1, :]
@@ -232,7 +245,7 @@ class MedusaSemFusionForCausalLM(PreTrainedModel):
                     piece = tokenizer.decode_piece(not rec_is_gemma, top1[0][0]).strip()
                     if piece and all(ch == "`" for ch in piece):
                         step_d = don_model(
-                            input_ids=torch.tensor([[top1[0][0]]], dtype=torch.long, device=device),
+                            input_ids=torch.tensor([[top1[0][0]]], dtype=torch.long, device=don_device),
                             past_key_values=d_past,
                             use_cache=True,
                         )
@@ -281,7 +294,7 @@ class MedusaSemFusionForCausalLM(PreTrainedModel):
             if steps >= max_new_tokens:
                 break
             rec_out = rec_model(
-                input_ids=torch.tensor([[tok_id]], dtype=torch.long, device=device),
+                input_ids=torch.tensor([[tok_id]], dtype=torch.long, device=rec_device),
                 past_key_values=rec_past,
                 use_cache=True,
             )
@@ -300,7 +313,7 @@ class MedusaSemFusionForCausalLM(PreTrainedModel):
                         fusing = False
                     elif peer_ids:
                         don_out = don_model(
-                            input_ids=torch.tensor([peer_ids], dtype=torch.long, device=device),
+                            input_ids=torch.tensor([peer_ids], dtype=torch.long, device=don_device),
                             past_key_values=don_past,
                             use_cache=True,
                         )

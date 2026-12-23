@@ -129,6 +129,11 @@ def main():
             "tokenizer_config.json",
         ]
         assert not (out_dir / "tokenizers").exists()
+        assert (out_dir / "NOTICE").is_file()
+        assert "Gemma Terms of Use" in (out_dir / "NOTICE").read_text(encoding="utf-8")
+        card_text = (out_dir / "README.md").read_text(encoding="utf-8")
+        assert "license: gemma" in card_text and "<h1>Medusa</h1>" in card_text and "Medusa 5B" in card_text
+        assert (out_dir / "medusa.png").is_file()
         assert info["tensor_count"] == len(g_sd) + (len(q_sd) - 2) + 2
 
         tok = AutoTokenizer.from_pretrained(str(out_dir), trust_remote_code=True)

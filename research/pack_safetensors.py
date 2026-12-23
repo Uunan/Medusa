@@ -205,6 +205,8 @@ def pack(
     max_beta: float = 0.55,
     max_fuse_steps: int = 12,
     donor_max_bytes: int = 512,
+    model_name: str = "Medusa 5B",
+    repo_id: str = "Uunan/Medusa-5B",
 ):
     out_dir.mkdir(parents=True, exist_ok=True)
     router = json.loads(router_path.read_text(encoding="utf-8"))
@@ -221,6 +223,7 @@ def pack(
         inline_bytes,
         metadata={
             "format": "pt",
+            "medusa_model": model_name,
             "medusa_profile": "sem-fusion",
             "medusa_router_layer": str(router["layer"]),
         },
@@ -260,6 +263,7 @@ def pack(
         "vocab_size": int(g_cfg["vocab_size"]) + int(q_tc["vocab_size"]),
         "hidden_size": int(g_cfg["hidden_size"]),
         "tie_word_embeddings": True,
+        "dtype": inferred_dtype,
         "torch_dtype": inferred_dtype,
     }
     (out_dir / "config.json").write_text(json.dumps(config, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -268,25 +272,123 @@ def pack(
     for fname in ("configuration_medusa.py", "modeling_medusa.py", "tokenization_medusa.py"):
         shutil.copy2(pkg_src / fname, out_dir / fname)
 
+    repo_root = Path(__file__).resolve().parents[1]
+    q_license = qwen_dir / "LICENSE"
+    if q_license.is_file():
+        shutil.copy2(q_license, out_dir / "LICENSE-APACHE-2.0")
+    m_license = repo_root / "LICENSE"
+    if m_license.is_file():
+        shutil.copy2(m_license, out_dir / "LICENSE-MEDUSA-MIT")
+    logo_src = repo_root / "medusa.png"
+    has_logo = logo_src.is_file()
+    if has_logo:
+        shutil.copy2(logo_src, out_dir / "medusa.png")
+
+    notice = (
+        f"{model_name} — Third-Party Notices and Attribution\n\n"
+        "1. Gemma 2 2B IT (google/gemma-2-2b-it)\n"
+        "Gemma is provided under and subject to the Gemma Terms of Use found at\n"
+        "ai.google.dev/gemma/terms.\n"
+        "Use of the Gemma weights included in this distribution is also subject to the\n"
+        "Gemma Prohibited Use Policy found at ai.google.dev/gemma/prohibited_use_policy.\n"
+        "Built with Gemma.\n\n"
+        "2. Qwen 3.5 2B (Qwen/Qwen3.5-2B)\n"
+        "Qwen 3.5 2B text weights are licensed under the Apache License, Version 2.0\n"
+        "(see LICENSE-APACHE-2.0). Vision and MTP branches were excluded when combining\n"
+        "the text weights into this checkpoint.\n\n"
+        "3. Medusa Loader Code\n"
+        "configuration_medusa.py, modeling_medusa.py, and tokenization_medusa.py are\n"
+        "licensed under the MIT License (see LICENSE-MEDUSA-MIT).\n\n"
+        "Modification Notice:\n"
+        "This distribution combines the weights of Gemma 2 2B IT and Qwen 3.5 2B (text)\n"
+        "into a single model.safetensors file and a single tokenizer.json file. This is\n"
+        "an independent community release and is not affiliated with or endorsed by\n"
+        "Google or Alibaba Cloud / Qwen.\n"
+    )
+    (out_dir / "NOTICE").write_text(notice, encoding="utf-8")
+
+    total_params = sum(int(np.prod(shape)) for _, _, shape, _, _ in entries)
+    params_b = total_params / 1e9
+    logo_block = (
+        '<div align="center">\n'
+        '  <img src="medusa.png" alt="Medusa" width="260" />\n'
+        "  <h1>Medusa</h1>\n"
+        f"  <p><strong>{model_name}</strong></p>\n"
+        "</div>\n\n"
+        if has_logo
+        else (
+            '<div align="center">\n'
+            "  <h1>Medusa</h1>\n"
+            f"  <p><strong>{model_name}</strong></p>\n"
+            "</div>\n\n"
+        )
+    )
     card = (
-        "# Medusa Sem-Fusion (Single-Safetensors + Single-Tokenizer Package)\n\n"
-        "Single `model.safetensors` + single `tokenizer.json` HuggingFace package combining frozen "
-        "**Gemma 2 2B IT** and **Qwen 3.5 2B (text)** with Medusa's `l_out-14` semantic hidden-state "
-        "router and confidence-calibrated UTF-8 cross-tokenizer prefix fusion.\n\n"
-        "## Usage\n\n"
+        "---\n"
+        "library_name: transformers\n"
+        "pipeline_tag: text-generation\n"
+        "license: gemma\n"
+        "license_link: https://ai.google.dev/gemma/terms\n"
+        "language:\n"
+        "- en\n"
+        "- tr\n"
+        "- multilingual\n"
+        "base_model:\n"
+        "- google/gemma-2-2b-it\n"
+        "- Qwen/Qwen3.5-2B\n"
+        "tags:\n"
+        "- medusa\n"
+        "- gemma2\n"
+        "- qwen3_5\n"
+        "- merged\n"
+        "- custom_code\n"
+        "---\n\n"
+        f"{logo_block}"
+        f"**{model_name}** combines the weights of **Gemma 2 2B IT** (`google/gemma-2-2b-it`) "
+        "and **Qwen 3.5 2B** (`Qwen/Qwen3.5-2B`, text backbone) into a single `model.safetensors` "
+        "checkpoint and a single `tokenizer.json` file.\n\n"
+        "## Model Details\n\n"
+        "| Property | Value |\n"
+        "|---|---|\n"
+        f"| Model Name | {model_name} |\n"
+        f"| Parameters | ~{params_b:.2f}B (`{total_params:,}`) |\n"
+        f"| Precision | `{inferred_dtype}` |\n"
+        "| Format | Single `model.safetensors` + Single `tokenizer.json` |\n"
+        "| Combined Base Models | `google/gemma-2-2b-it` + `Qwen/Qwen3.5-2B` (text) |\n"
+        "| Languages | Multilingual (including English and Turkish) |\n\n"
+        "## Quick Start\n\n"
+        "```bash\n"
+        "pip install -U torch transformers safetensors tokenizers accelerate\n"
+        "```\n\n"
         "```python\n"
         "import torch\n"
         "from transformers import AutoModelForCausalLM, AutoTokenizer\n\n"
-        "path = './medusa-sem-fusion'\n"
-        "tok = AutoTokenizer.from_pretrained(path, trust_remote_code=True)\n"
-        "model = AutoModelForCausalLM.from_pretrained(path, trust_remote_code=True, torch_dtype=torch.bfloat16)\n"
-        "print(model.generate_text('Rust dilinde üç elemanlı bir dizi örneği ver.', tok))\n"
+        f'model_id = "{repo_id}"\n'
+        "tokenizer = AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)\n"
+        "model = AutoModelForCausalLM.from_pretrained(\n"
+        "    model_id,\n"
+        "    trust_remote_code=True,\n"
+        "    dtype=torch.bfloat16,\n"
+        '    device_map="auto",\n'
+        ")\n\n"
+        'print(model.generate_text("Explain recursion with a short Python example.", tokenizer))\n'
         "```\n\n"
-        "## Benchmark Summary (147 tasks · DEV-60 + FRESH-27 + BLIND-60)\n\n"
-        "- `sem-fusion`: **84/147 (57.14%)** — 35/60 DEV, 17/27 FRESH, 32/60 BLIND\n"
-        "- `specialist` (Round 3 ref): 81/147 (55.10%)\n"
-        "- `gemma` alone: 76/147 (51.70%) · `qwen` alone: 70/147 (47.62%)\n\n"
-        "Medusa code is MIT licensed. Gemma 2 and Qwen 3.5 weights remain subject to their respective upstream licenses.\n"
+        "> **Note:** Because this package uses a custom Hugging Face loader (`modeling_medusa.py` "
+        "and `tokenization_medusa.py`), `trust_remote_code=True` is required. At least ~10 GB of "
+        "GPU VRAM or system RAM is recommended for `bfloat16` inference.\n\n"
+        "## License & Legal Notices\n\n"
+        "- **Built with Gemma:** The Gemma 2 2B IT weights included in this model are provided under "
+        "and subject to the [Gemma Terms of Use](https://ai.google.dev/gemma/terms) and the "
+        "[Gemma Prohibited Use Policy](https://ai.google.dev/gemma/prohibited_use_policy). "
+        "By downloading or using this model, you agree to comply with those terms and restrictions.\n"
+        "- **Qwen 3.5 2B:** The Qwen 3.5 2B text weights are licensed under the "
+        "[Apache License 2.0](LICENSE-APACHE-2.0).\n"
+        "- **Medusa Loader Code:** The custom packaging and loader files (`*_medusa.py`) are "
+        "licensed under the [MIT License](LICENSE-MEDUSA-MIT).\n"
+        "- **Attribution & Disclaimer:** This repository combines the original text weights of "
+        "`google/gemma-2-2b-it` and `Qwen/Qwen3.5-2B` into a single package (see [NOTICE](NOTICE)). "
+        "This is an independent community release and is not affiliated with or endorsed by Google "
+        "or Alibaba Cloud / Qwen.\n"
     )
     (out_dir / "README.md").write_text(card, encoding="utf-8")
 
@@ -302,20 +404,24 @@ def pack(
 
     return {
         "out_dir": str(out_dir),
+        "model_name": model_name,
         "safetensors_file": str(out_st),
         "safetensors_bytes": actual_bytes,
         "tensor_count": len(entries),
+        "total_params": total_params,
         "tokenizer_file": str(out_dir / "tokenizer.json"),
         "tokenizer_bytes": (out_dir / "tokenizer.json").stat().st_size,
     }
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Package Medusa Sem-Fusion into a single model.safetensors + single tokenizer.json")
+    ap = argparse.ArgumentParser(description="Package Medusa into a single model.safetensors + single tokenizer.json")
     ap.add_argument("--gemma-dir", type=Path, default=Path("gemma-2-2b-it"))
     ap.add_argument("--qwen-dir", type=Path, default=Path("qwen3.5-2b"))
     ap.add_argument("--router", type=Path, default=Path(".local/semantic-router.json"))
-    ap.add_argument("--out", type=Path, default=Path(".local/medusa-sem-fusion"))
+    ap.add_argument("--out", type=Path, default=Path(".local/medusa-5b"))
+    ap.add_argument("--model-name", type=str, default="Medusa 5B")
+    ap.add_argument("--repo-id", type=str, default="Uunan/Medusa-5B")
     ap.add_argument("--max-beta", type=float, default=0.55)
     ap.add_argument("--max-fuse-steps", type=int, default=12)
     ap.add_argument("--donor-max-bytes", type=int, default=512)
@@ -328,6 +434,8 @@ def main():
         max_beta=args.max_beta,
         max_fuse_steps=args.max_fuse_steps,
         donor_max_bytes=args.donor_max_bytes,
+        model_name=args.model_name,
+        repo_id=args.repo_id,
     )
     print(json.dumps(info, indent=2))
 
