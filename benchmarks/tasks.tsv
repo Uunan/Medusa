@@ -1,0 +1,60 @@
+knowledge	Capital of Australia?	Canberra
+knowledge	Element with symbol W?	tungsten|wolfram
+knowledge	Which planet has the shortest day?	Jupiter
+knowledge	Who wrote The Trial? Surname only.	Kafka
+knowledge	Which ocean contains the Mariana Trench?	Pacific|Pacific Ocean
+knowledge	What is the SI unit of capacitance?	farad|F
+logic	All glims are blue. Some blue things are round. Must some glims be round? yes/no	no
+logic	A outruns B. C outruns A. Who is slowest?	B
+logic	Yesterday was Tuesday. What weekday is three days after tomorrow?	Sunday
+logic	Either A or B, exclusively. B is false. Which is true?	A
+logic	If it rains, I run. I ran. Must it have rained? yes/no	no
+logic	How many distinct orders of A,B,C have A before B?	3
+math	17*23	391
+math	144/12+7*8	68
+math	Smallest positive x satisfying x mod 5 = 3 and x mod 7 = 2?	23
+math	GCD of 126 and 84?	42
+math	How many subsets does a set of 7 elements have?	128
+math	Positive root of x*x-5*x-14=0?	7
+tr	'Gelmeyeceğim' fiilinin olumlu biçimini yaz.	geleceğim
+tr	'Çocuklar bahçede oynadı.' cümlesinin öznesini yaz.	çocuklar
+tr	'Kalem' sözcüğüne çoğul eki getir.	kalemler
+tr	'Kırmızı elmayı Ece yedi.' Ne renk elma yendi?	kırmızı
+tr	'Gitmek' fiilini görülen geçmiş zaman birinci tekil şahısta yaz.	gittim
+tr	'Ağır' kelimesinin ağırlık açısından zıt anlamlısı nedir?	hafif
+en	Plural of goose?	geese
+en	Past tense of seek?	sought
+en	In 'Tom was praised by Sue', who praised someone?	Sue
+en	Replace the blank: Neither of the boys ___ here. (is/are)	is
+en	Antonym of scarce starting with a?	abundant|ample
+en	Comparative of good?	better
+code	Double x and add 3.	2*x+3
+code	Square the difference of x and y.	(x-y)*(x-y)
+code	Minutes in x hours and y minutes.	x*60+y
+code	Last decimal digit of x.	x%10
+code	Whole groups of 4 in x objects.	x/4
+code	Perimeter of rectangle with sides x and y.	2*(x+y)
+debug	Fix x+y*2 to double the sum.	(x+y)*2
+debug	Fix x/10 to return the units digit.	x%10
+debug	Fix x*y for the area of a square of side x.	x*x
+debug	Fix x+y/2 to compute the floor average.	(x+y)/2
+debug	Fix x/8 to round up bytes needed for x bits.	(x+7)/8
+debug	Fix y-x to subtract y from x.	x-y
+algorithm	Flatten zero-based row x column y in row-major width 13.	x*13+y
+algorithm	Parent index of positive index x in zero-based binary heap.	(x-1)/2
+algorithm	Number of unordered pairs among x people.	x*(x-1)/2
+algorithm	Wrap x forward by y steps on a 24-slot ring, zero-based.	(x+y)%24
+algorithm	Right child index of x in zero-based binary heap.	2*x+2
+algorithm	Minimum trips for x items at capacity y.	(x+y-1)/y
+long	3	7419
+long	69	3817
+long	117	9154
+long	192	6208
+long	232	4391
+long	269	8532
+multi	Three boxes of 8 apples. Give away 5, buy 7 and split equally between two people. Each gets?	13
+multi	Price 200 discounted 20 percent then taxed 10 percent. Final price?	176
+multi	Travel 120 km at 60 km/h and 90 km at 30 km/h. Total hours?	5
+multi	A tank holds 90 L. Drain one third, then half the remainder. Liters left?	30
+multi	Buy 4 pens at 7 each and two books at 16 each. Change from 100?	40
+multi	Start at 5, double three times, subtract 8, divide by 4. Result?	8

@@ -60,3 +60,66 @@ pub mod model_registry {
         serde_json::json!({"architecture":c["architectures"][0],"embedding":shape,"full_or_windowed":full,"linear":linear,"dense":count(".mlp.down_proj.weight"),"expert_keys":tensors.keys().filter(|k|k.contains("expert")).count(),"tensors":tensors})
     }
 }
+fn eval(s: &str, x: i64, y: i64) -> Option<i64> {
+    fn expr(b: &mut &[u8], min: u8, x: i64, y: i64) -> Option<i64> {
+        let (&c, r) = b.split_first()?;
+        *b = r;
+        let mut v = match c {
+            b'x' => x,
+            b'y' => y,
+            b'(' => {
+                let a = expr(b, 0, x, y)?;
+                *b = b.strip_prefix(b")")?;
+                a
+            }
+            b'0'..=b'9' => {
+                let mut a = (c - 48) as i64;
+                while let Some((&d, r)) = b.split_first() {
+                    if !d.is_ascii_digit() {
+                        break;
+                    }
+                    a = a.checked_mul(10)?.checked_add((d - 48) as i64)?;
+                    *b = r;
+                }
+                a
+            }
+            _ => return None,
+        };
+        while let Some((&op, r)) = b.split_first() {
+            let p = match op {
+                b'+' | b'-' => 1,
+                b'*' | b'/' | b'%' => 2,
+                _ => break,
+            };
+            if p < min {
+                break;
+            }
+            *b = r;
+            let w = expr(b, p + 1, x, y)?;
+            v = match op {
+                b'+' => v.checked_add(w),
+                b'-' => v.checked_sub(w),
+                b'*' => v.checked_mul(w),
+                b'/' => v.checked_div(w),
+                _ => v.checked_rem(w),
+            }?;
+        }
+        Some(v)
+    }
+    let s = s.replace(' ', "");
+    let mut b = s.as_bytes();
+    let a = expr(&mut b, 0, x, y)?;
+    b.is_empty().then_some(a)
+}
+pub fn grade(code: bool, s: &str, g: &str) -> bool {
+    let s = s
+        .trim()
+        .trim_matches('`')
+        .trim()
+        .trim_end_matches(['.', ';']);
+    if code {
+        (1..=32).all(|x| (1..=13).all(|y| eval(s, x, y).is_some_and(|a| Some(a) == eval(g, x, y))))
+    } else {
+        g.split('|').any(|v| s.to_lowercase() == v.to_lowercase())
+    }
+}

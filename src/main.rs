@@ -1,0 +1,129 @@
+use std::{
+    ffi::{c_void, CString},
+    time::Instant,
+};
+type Ptr = *mut c_void;
+extern "C" {
+    fn load_model(s: *const i8) -> Ptr;
+    fn release(p: Ptr);
+    fn start(p: Ptr, s: *const i8, t: *mut i32) -> i32;
+    fn step(p: Ptr, t: *const i32, n: i32) -> i32;
+    fn piece(p: Ptr, t: i32, b: *mut u8) -> i32;
+}
+struct Model {
+    p: Ptr,
+    g: bool,
+}
+impl Drop for Model {
+    fn drop(&mut self) {
+        unsafe { release(self.p) }
+    }
+}
+impl Model {
+    fn new(name: &str) -> Self {
+        Self {
+            p: unsafe {
+                load_model(
+                    CString::new(format!(".local/{name}.gguf"))
+                        .unwrap()
+                        .as_ptr(),
+                )
+            },
+            g: name == "gemma",
+        }
+    }
+    fn prompt(&self, q: &str) -> Vec<i32> {
+        let s = if self.g {
+            format!("<bos><start_of_turn>user\n{q}<end_of_turn>\n<start_of_turn>model\n")
+        } else {
+            format!(
+                "<|im_start|>user\n{q}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+            )
+        };
+        let mut t = vec![0; 4096];
+        let n = unsafe { start(self.p, CString::new(s).unwrap().as_ptr(), t.as_mut_ptr()) };
+        assert!((1..=3800).contains(&n), "{n}");
+        t.truncate(n as usize);
+        t
+    }
+    fn decode(&self, t: &[i32]) -> i32 {
+        unsafe { step(self.p, t.as_ptr(), t.len() as i32) }
+    }
+    fn bytes(&self, t: i32) -> Vec<u8> {
+        let mut b = vec![0; 1024];
+        let n = unsafe { piece(self.p, t, b.as_mut_ptr()) };
+        assert!(n >= 0);
+        b.truncate(n as usize);
+        b
+    }
+}
+fn rss() -> i64 {
+    unsafe {
+        let mut r = std::mem::zeroed();
+        libc::getrusage(libc::RUSAGE_SELF, &mut r);
+        r.ru_maxrss
+    }
+}
+fn main() {
+    let args: Vec<_> = std::env::args().collect();
+    let name = &args[1];
+    let m = Model::new(name);
+    for (id, row) in include_str!("../benchmarks/tasks.tsv").lines().enumerate() {
+        let mut it = row.split('\t');
+        let cat = it.next().unwrap();
+        let key = it.next().unwrap();
+        let gold = it.next().unwrap();
+        let code = matches!(cat, "code" | "debug" | "algorithm");
+        let q = if args.len() > 2 {
+            args[2].clone()
+        } else if code {
+            format!("Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. {key}")
+        } else if cat == "long" {
+            let data = (0..280)
+                .step_by(2)
+                .map(|i| {
+                    let i = i + key.parse::<usize>().unwrap() % 2;
+                    format!(
+                        "{}={}\n",
+                        i,
+                        if i.to_string() == key {
+                            gold.parse().unwrap()
+                        } else {
+                            1000 + (i * 7817) % 9000
+                        }
+                    )
+                })
+                .collect::<String>();
+            format!("{data}Return only the value for key {key}.")
+        } else if cat == "tr" {
+            format!("Yalnızca kısa yanıtı yaz. {key}")
+        } else {
+            format!("Give only the short answer without explanation. {key}")
+        };
+        let begin = Instant::now();
+        let input = m.prompt(&q);
+        let mut t = m.decode(&input);
+        let first = begin.elapsed().as_secs_f64();
+        let mut out = vec![];
+        let mut n = 0;
+        let limit = if args.len() > 2 { 240 } else { 20 };
+        while t >= 0 && n < limit {
+            out.extend(m.bytes(t));
+            n += 1;
+            if n < limit {
+                t = m.decode(&[t]);
+            }
+        }
+        let elapsed = begin.elapsed().as_secs_f64();
+        let answer = String::from_utf8_lossy(&out);
+        if args.len() > 2 {
+            println!("{answer}");
+            break;
+        }
+        let score = medusa::grade(code, &answer, gold);
+        println!(
+            "{}",
+            serde_json::json!({"id":id,"system":name,"category":cat,"question":q,"gold":gold,"answer":answer,"correct":score,"error":t== -2,"truncated":n==limit,"input":input.len(),"tokens":n,"ttft":first,"seconds":elapsed,"tps":(n-i32::from(n==limit)) as f64/(elapsed-first),"peak_rss":rss()})
+        );
+    }
+}
