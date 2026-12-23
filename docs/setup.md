@@ -20,3 +20,7 @@ python3 benchmarks/report.py gemma qwen > reports/baseline_report.md
 ```
 
 Python yalnızca çevrimdışı ağırlık hazırlama ve sonuç analizi için kullanılır. Qwen görsel kodlayıcısı ve MTP dalı bu metin deneyinde kapalı. Model lisansları ayrı geçerlidir.
+
+## Yeniden ölçüm
+
+`cargo run --release --example plan` yerel profilleri keşfeder. İki GGUF hazırken `bash benchmarks/repeat.sh` testler, iki temel koşu, kalibrasyon, iki birleşik koşu, üç küçük kontrol ve müdahale testini bir kez sırayla çalıştırır. Çıktılar yeni bir `.local/run.*` dizinine gider. Sürüm kontrolündeki sonuçlar korunur. Tekrar koşusunda model dosyaları sembolik bağ ile kullanılır. Başarısız bir komut döngüyü durdurur. Ham ölçümler üretilir, yorumlar otomatik yenilenmez.
