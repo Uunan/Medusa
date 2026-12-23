@@ -5,7 +5,7 @@ import json
 import csv
 
 root=Path("reports")
-names=['gemma','qwen','reverse','alt-g','alt-q','attention_panel','innovation_panel','consensus']
+names=['gemma','qwen','reverse','alt-g','alt-q','attention_panel','innovation_panel','consensus','light']
 def read(name):
     rows=list(map(json.loads,(root/(name+'.jsonl')).open()))
     panel=name.endswith('_panel')
@@ -35,7 +35,7 @@ if __name__=='__main__':
         for i,r in data['gemma'].items():
             w.writerow([i,r['category'],r['question'],r['gold']]+[a.get(i,{}).get(k) for a in data.values() for k in ['answer','correct']])
     print('\n## Gemma ile farklar\n')
-    for n in ['reverse','alt-g','alt-q','consensus']:
+    for n in ['reverse','alt-g','alt-q','consensus','light']:
         a=data[n]
         wins=[i for i,r in a.items() if r['correct'] and not data['gemma'][i]['correct']]
         lost=[i for i,r in a.items() if not r['correct'] and data['gemma'][i]['correct']]

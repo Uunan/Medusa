@@ -1,5 +1,9 @@
 # Medusa
 
+**Güncel ölçüm** · [İkinci seri sonuçları](reports/experiment_009.md) · [Soru bazında CSV](reports/paired.csv)
+
+En iyi birleşik profil `light` 31/60, Gemma tek başına 32/60. Ters yön kalibrasyonu hazırken `target/release/medusa light "Bir örnek ver."` ile çalışır. Ölçümlerde herhangi bir birleşik yöntem tek Gemma'yı geçmedi.
+
 **İkinci seri** · [Sırayla token üretimi](reports/experiment_007.md) · [Yeni köprüler ve karşılaştırma](reports/experiment_008.md) · [Soru bazında sonuçlar](reports/paired.csv) · [Çalıştırma](docs/round_two.md)
 
 Sırayla üretimde Gemma başlarsa 23/60, Qwen başlarsa 19/60 ölçüldü. Yeni `consensus` köprüsü 30/60 ile önceki `reverse` sonucunu eşitledi ve ortalama daha uzun sürdü. İki sıralı mod da Medusa köprüsünden bağımsızdır.

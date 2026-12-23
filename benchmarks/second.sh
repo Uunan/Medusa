@@ -29,6 +29,7 @@ done
 for n in reverse-control light; do
     MEDUSA_PROBE=1 "$bin" "$n" >"reports/${n}_probe.jsonl" 2>".local/$n.log"
 done
-python3 "$bench/report.py" gemma qwen reverse alt-g alt-q consensus >reports/bridge.md
+"$bin" light >reports/light.jsonl 2>.local/light.log
+python3 "$bench/report.py" gemma qwen reverse alt-g alt-q consensus light >reports/bridge.md
 python3 "$bench/round_two.py" >>reports/bridge.md
 cat reports/bridge.md
