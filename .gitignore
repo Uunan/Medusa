@@ -1,0 +1,8 @@
+/.local/
+/target/
+/gemma-2-2b-it/
+/qwen3.5-2b/
+*.gguf
+*.safetensors
+.env*
+.DS_Store
