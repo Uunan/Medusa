@@ -1,0 +1,42 @@
+{"gemma":[8,10,21,22],"qwen":[8,10,12,21,22],"shared":[8,10,21,22],"text":"Describe a lighthouse."}
+{"gemma":[1,8,13,19,24,25],"qwen":[1,8,13,19,24,25],"shared":[1,8,13,19,24,25],"text":"A farmer kept eight hens."}
+{"gemma":[2,9,11,17,18],"qwen":[2,9,11,17,18],"shared":[2,9,11,17,18],"text":"Is copper a metal?"}
+{"gemma":[3,5,8,12,17,18,21,27,28],"qwen":[3,5,8,10,12,17,18,21,27,28],"shared":[3,5,8,12,17,18,21,27,28],"text":"Bir cümlede yağmuru anlat."}
+{"gemma":[4,8,13,17,24,30,31,32,33,34],"qwen":[4,8,13,17,24,30,31,32,33,34],"shared":[4,8,13,17,24,30,31,32,33,34],"text":"Find the next odd number after 43."}
+{"gemma":[6,8,17,22,31,33,38,39],"qwen":[6,8,17,22,29,31,33,38,39],"shared":[6,8,17,22,31,33,38,39],"text":"Return a function that reverses a list."}
+{"gemma":[4,7,11,19,22,23,24,28,29,30,31,32],"qwen":[4,7,11,19,22,23,24,28,29,30,31,32],"shared":[4,7,11,19,22,23,24,28,29,30,31,32],"text":"What is the product of 9 and 14?"}
+{"gemma":[3,5,13,21,24,26,31,32],"qwen":[3,5,13,21,24,26,31,32],"shared":[3,5,13,21,24,26,31,32],"text":"Fix a missing bracket in a loop."}
+{"gemma":[5,10,13,17,22,25,31,35,36],"qwen":[5,10,13,17,22,25,31,35,36],"shared":[5,10,13,17,22,25,31,35,36],"text":"Which word is the verb in Birds fly?"}
+{"gemma":[4,7,11,19,29,30],"qwen":[4,7,11,19,29,30],"shared":[4,7,11,19,29,30],"text":"What is the largest continent?"}
+{"gemma":[7,14,21,22],"qwen":[2,7,14,21,22],"shared":[7,14,21,22],"text":"Explain binary search."}
+{"gemma":[3,10,13,19,23,25,26],"qwen":[3,8,10,13,19,23,25,26],"shared":[3,10,13,19,23,25,26],"text":"Bir bardak su ister misin?"}
+{"gemma":[4,11,15,18,21,22,25,27,33,35,42,43],"qwen":[4,11,15,18,21,22,25,27,33,35,40,42,43],"shared":[4,11,15,18,21,22,25,27,33,35,42,43],"text":"Only answer yes or no. Is a whale a mammal?"}
+{"gemma":[5,13,20,24,25,29,37,43,44],"qwen":[5,13,20,24,25,29,37,43,44],"shared":[5,13,20,24,25,29,37,43,44],"text":"Alice arrives before Bob. Who arrives first?"}
+{"gemma":[9,15,20,27,28],"qwen":[9,15,20,27,28],"shared":[9,15,20,27,28],"text":"Translate apple into French."}
+{"gemma":[4,7,9,15,16],"qwen":[4,7,9,15,16],"shared":[4,7,9,15,16],"text":"What is a queue?"}
+{"gemma":[7,13,18,23,29,30],"qwen":[7,13,18,23,29,30],"shared":[7,13,18,23,29,30],"text":"Convert three days into hours."}
+{"gemma":[4,8,15,22,25,31,32],"qwen":[4,8,15,22,25,31,32],"shared":[4,8,15,22,25,31,32],"text":"Find the middle letter of lemon."}
+{"gemma":[5,7,13,19,25,31,32],"qwen":[5,7,13,19,25,31,32],"shared":[5,7,13,19,25,31,32],"text":"Write a short title about space."}
+{"gemma":[2,5,10,16,20,22,28,29],"qwen":[2,5,10,16,21,22,28,29],"shared":[2,5,10,16,22,28,29],"text":"Doğu yönünün tersi nedir?"}
+{"gemma":[5,8,19,23,28,31,33,34],"qwen":[5,8,19,23,28,31,33,34],"shared":[5,8,19,23,28,31,33,34],"text":"Write an expression for half of y."}
+{"gemma":[7,8,9,10,16,17,18,19,20],"qwen":[7,8,9,10,16,17,18,19,20],"shared":[7,8,9,10,16,17,18,19,20],"text":"Compute 51 minus 18."}
+{"gemma":[4,6,15,22,25,32,33],"qwen":[4,6,15,22,25,32,33],"shared":[4,6,15,22,25,32,33],"text":"Name a language spoken in Brazil."}
+{"gemma":[4,7,11,18,21,22,23,24,26,27,28,29],"qwen":[4,7,11,18,21,22,23,24,26,27,28,29],"shared":[4,7,11,18,21,22,23,24,26,27,28,29],"text":"What is the output of 11 % 2?"}
+{"gemma":[1,7,11,16,23,24,28,33,36,40,47,48],"qwen":[1,7,11,16,23,24,28,33,36,40,47,48],"shared":[1,7,11,16,23,24,28,33,36,40,47,48],"text":"A wheel has five spokes. How many on two wheels?"}
+{"gemma":[4,6,14,18,23,24],"qwen":[4,6,14,18,23,24],"shared":[4,6,14,18,23,24],"text":"List a synonym for fast."}
+{"gemma":[7,11,14,19,21,26,27],"qwen":[2,7,11,14,19,21,26,27],"shared":[7,11,14,19,21,26,27],"text":"Explain how to sort a deck."}
+{"gemma":[1,5,9,12,14,18,23,25,26],"qwen":[4,5,8,10,14,18,23,25,26],"shared":[5,14,18,23,25,26],"text":"Hangi mevsimde kar yağar?"}
+{"gemma":[2,4,12,14,18,20,26,27,32,34,39,40],"qwen":[2,4,12,14,18,20,26,27,32,34,39,40],"shared":[2,4,12,14,18,20,26,27,32,34,39,40],"text":"If p implies q and p holds, does q hold?"}
+{"gemma":[6,11,13,19,20,26,30,37,40,44,45],"qwen":[6,11,13,19,20,26,30,37,40,44,45],"shared":[6,11,13,19,20,26,30,37,40,44,45],"text":"Output only a digit. Count the vowels in cat."}
+{"gemma":[5,9,12,19,26,27],"qwen":[5,9,12,19,26,27],"shared":[5,9,12,19,26,27],"text":"Which gas do plants absorb?"}
+{"gemma":[3,6,10,18,27,30,35,36],"qwen":[3,6,10,18,27,30,35,36],"shared":[3,6,10,18,27,30,35,36],"text":"How do you prevent division by zero?"}
+{"gemma":[8,10,17,18],"qwen":[8,10,17,18],"shared":[8,10,17,18],"text":"Describe a valley."}
+{"gemma":[5,8,19,23,27,32,35,37,38],"qwen":[5,8,19,23,27,32,35,37,38],"shared":[5,8,19,23,27,32,35,37,38],"text":"Write an expression for the cube of z."}
+{"gemma":[3,6,9,11,14,21,23,31,38,39],"qwen":[1,3,6,9,11,14,17,20,23,31,38,39],"shared":[3,6,9,11,14,23,31,38,39],"text":"Yazmak fiilini şimdiki zamanda kullan."}
+{"gemma":[3,8,14,19,21,26,31,32],"qwen":[3,8,14,19,21,26,31,32],"shared":[3,8,14,19,21,26,31,32],"text":"How many edges does a cube have?"}
+{"gemma":[4,6,10,13,15,25,32,33],"qwen":[4,6,10,13,15,25,32,33],"shared":[4,6,10,13,15,25,32,33],"text":"Find a bug in a recursive search."}
+{"gemma":[2,8,15,20,26,27],"qwen":[2,8,15,20,26,27],"shared":[2,8,15,20,26,27],"text":"Is April longer than March?"}
+{"gemma":[4,6,12,17,19,25,26],"qwen":[4,6,12,17,19,25,26],"shared":[4,6,12,17,19,25,26],"text":"Name a fruit with a stone."}
+{"gemma":[2,6,12,18,23,28,33,37,40,43,48,52,53],"qwen":[2,6,12,18,23,28,33,37,40,43,48,52,53],"shared":[2,6,12,18,23,28,33,37,40,43,48,52,53],"text":"If the clock reads noon what time was it an hour ago?"}
+{"gemma":[2,9,10,12,15,19,20,24],"qwen":[2,9,11,12,15,19,24],"shared":[2,9,12,15,19,24],"text":"İstanbul'da çığ 🌍"}
+{"gemma":[3,7,10,12,13,14,15,16,17,18,19,20],"qwen":[3,10,12,13,14,15,16,17,18,19,20],"shared":[3,10,12,13,14,15,16,17,18,19,20],"text":"let toplam = 42_000;"}
