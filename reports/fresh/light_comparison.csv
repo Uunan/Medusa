@@ -1,0 +1,130 @@
+id,category,question,gold,receiver,routing_only_correct,gemma_answer,gemma_correct,qwen_answer,qwen_correct,light_answer,light_correct,adaptive_answer,adaptive_correct,specialist_answer,specialist_correct
+0,knowledge,Give only the short answer without explanation. Capital of Kenya?,Nairobi,gemma,True,"Nairobi 
+",True,Nairobi,True,"Nairobi 
+",True,"Nairobi 
+",True,"Nairobi 
+",True
+1,knowledge,Give only the short answer without explanation. What is the chemical symbol for silver?,Ag,gemma,True,"Ag 
+",True,Ag,True,"Ag 
+",True,"Ag 
+",True,"Ag 
+",True
+2,knowledge,Give only the short answer without explanation. Who painted Guernica? Surname only.,Picasso,gemma,True,"Picasso 
+",True,Picasso,True,"Picasso 
+",True,"Picasso 
+",True,"Picasso 
+",True
+3,logic,Give only the short answer without explanation. Sana is taller than Ben. Ben is taller than Li. Who is shortest?,Li,gemma,True,"Li 
+",True,Li,True,"Li 
+",True,"Li 
+",True,"Li 
+",True
+4,logic,Give only the short answer without explanation. Every bird in the park is black. Is every black thing in the park a bird? yes/no,no,gemma,True,"No. 
+",True,no,True,"No. 
+",True,"No. 
+",True,"No. 
+",True
+5,logic,"Give only the short answer without explanation. If today is Monday, what day is it in eleven days?",Friday,gemma,False,"Wednesday 
+",False,Tuesday,False,"Wednesday 
+",False,"Wednesday 
+",False,"Wednesday 
+",False
+6,math,Give only the short answer without explanation. 28*13,364,qwen,True,"364 
+",True,364,True,"364 
+",True,"364 
+",True,364,True
+7,math,Give only the short answer without explanation. GCD of 72 and 60?,12,qwen,False,"18 
+",False,6,False,"18 
+",False,"18 
+",False,6,False
+8,math,Give only the short answer without explanation. 11*11-19,102,qwen,False,"100-19 = 81 
+",False,-1,False,"120 
+",False,"120 
+",False,-1,False
+9,tr,Yalnızca kısa yanıtı yaz. 'Ev' kelimesinin çoğulunu yaz.,evler,gemma,True,"Evler 
+",True,Evler,True,"Evler 
+",True,"Evler 
+",True,"Evler 
+",True
+10,tr,Yalnızca kısa yanıtı yaz. 'Erken' kelimesinin zıt anlamlısını yaz.,geç,gemma,False,"Son. 
+",False,Karmaşık,False,"Son. 
+",False,"Son. 
+",False,"Son. 
+",False
+11,tr,Yalnızca kısa yanıtı yaz. 'Masayı Can sildi.' Masayı kim sildi?,Can,gemma,True,"Can. 
+",True,Can,True,"Can. 
+",True,"Can. 
+",True,"Can. 
+",True
+12,en,Give only the short answer without explanation. Past tense of teach?,taught,gemma,True,"Taught 
+",True,Teached,False,"Taught 
+",True,"Taught 
+",True,"Taught 
+",True
+13,en,Give only the short answer without explanation. Plural of tooth?,teeth,gemma,True,"Teeth 
+",True,Teeth,True,"Teeth 
+",True,"Teeth 
+",True,"Teeth 
+",True
+14,en,"Give only the short answer without explanation. In 'Kim called Ray', who placed the call?",Kim,gemma,True,"Kim 
+",True,Kim,True,"Kim 
+",True,"Kim 
+",True,"Kim 
+",True
+15,code,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Add five to the triple of y.",3*y+5,qwen,False,"`(3 * y) + 5` 
+",True,5*y + x,False,"`(3 * y) + 5` 
+",True,"`(3 * y) + 5` 
+",True,5*y + x,False
+16,code,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Seconds in x minutes and y seconds.",60*x+y,qwen,True,"`(x * 60 + y) / 60` 
+",False,x*60+y,True,"`(x * 60 + y) / 60` 
+",False,"`(x * 60 + y) / 60` 
+",False,x * 60 + y,True
+17,code,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Remainder when y is divided by 7.",y%7,qwen,True,"`(x + y) % 7` 
+",False,y % 7,True,"`(x + y) % 7` 
+",False,"`(x + y) % 7` 
+",False,y % 7,True
+18,debug,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix x*y to return the sum instead.",x+y,qwen,True,"`(x + y) * decimal_literal` 
+",False,x + y,True,"`(x + y) * decimal_literal` 
+",False,"`(x + y) * decimal_literal` 
+",False,x + y,True
+19,debug,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix x/3 to return the remainder instead.",x%3,qwen,True,"`(x + y) % 3` 
+",False,x % 3,True,"`(x + y) % 3` 
+",False,"`(x + y) % 3` 
+",False,x % 3,True
+20,debug,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix x+y*3 to triple the entire sum.",(x+y)*3,qwen,False,"`(x + y) * 3` 
+",True,3*x+y,False,"`(x + y) * 3` 
+",True,"`x + (y * 3)` 
+",False,3*(x+y),True
+21,algorithm,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Zero-based left child index of x in a binary heap.",2*x+1,qwen,False,"`(x + y) / 2` 
+",False,1,False,"`(x + y) / 2` 
+",False,"`(x + y) / 2` 
+",False,1,False
+22,algorithm,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Wrap x forward by y on a zero-based ring of size 17.",(x+y)%17,qwen,False,"`(x + y) % 17` 
+",True,17,False,"`(x + y) % 17` 
+",True,"`(x + y) % 17` 
+",True,17,False
+23,algorithm,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Minimum number of pages with 5 slots each for x entries.",(x+4)/5,qwen,False,"```rust
+let x = 10;
+let y = 5;
+let result",False,12345678901234567890,False,"```rust
+let x = 10;
+let y = 5;
+let result",False,"```rust
+let x = 10;
+let y = 5;
+let result",False,12345678901234567890,False
+24,multi,Give only the short answer without explanation. Two bags hold 11 marbles each. Lose four marbles and divide the rest equally among three children. How many per child?,6,gemma,False,"3 
+",False,11,False,"3 
+",False,"3 
+",False,"3 
+",False
+25,multi,Give only the short answer without explanation. A ticket costs 15. Buy three tickets and pay 50. Change?,5,gemma,False,"25 
+",False,15,False,"25 
+",False,"25 
+",False,"25 
+",False
+26,multi,Give only the short answer without explanation. A train travels 80 km per hour for two hours then 50 km in the next hour. Total km?,210,gemma,False,"160 km 
+",False,1900 km,False,"160 
+",False,"160 km 
+",False,"160 km 
+",False

@@ -68,3 +68,13 @@ if __name__=='__main__':
     table(Path('reports'),60)
     print('\n## 27 yeni kısa soru\n')
     table(Path('reports/fresh'),27)
+    folder=Path('reports/fresh')
+    a,b=[list(map(json.loads,(folder/f'{n}.jsonl').open())) for n in ('specialist','specialist-control')]
+    assert len(a)==len(b)==27
+    for x,y in zip(a,b):
+        assert all(x[k]==y[k] for k in ('id','question','gold','receiver'))
+        assert not y['error'] and y['relative_delta']==[0,0]
+    save(folder,'specialist-control',b)
+    changes=[x['id'] for x,y in zip(a,b) if x['correct']!=y['correct']]
+    print('\n## Aynı hesap akışında sıfır aktarım\n')
+    print(f'Model seçimi ve iki adımlı istem işleme korundu, iki gizli durum güncellemesi sıfırlandı. Kontrol {sum(y["correct"] for y in b)}/27 doğru verdi. Specialist ile doğruluğu farklı soru numaraları {changes}.')

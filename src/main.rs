@@ -108,6 +108,7 @@ fn main() {
         "bounded-cca" | "bounded-ridge" => Some((name.as_str(), 1.)),
         "attention" | "innovation" | "consensus" => Some((name.as_str(), 1.)),
         "reverse-control" => Some(("bounded-reverse-ridge", 0.)),
+        "specialist-control" => Some(("bounded-reverse-ridge", 0.)),
         "specialist" => Some(("bounded-reverse-ridge", 0.0125)),
         "adaptive" => Some(("bounded-reverse-ridge", 0.05)),
         "light" => Some(("bounded-reverse-ridge", 0.05)),
@@ -125,6 +126,7 @@ fn main() {
             | "light"
             | "adaptive"
             | "specialist"
+            | "specialist-control"
             | "attention"
             | "innovation"
             | "consensus"
@@ -136,7 +138,8 @@ fn main() {
         name
     });
     let mut scheduler = config.map(|(method, gain)| fusion_scheduler::Scheduler::new(method, gain));
-    let mut router = (name == "specialist").then(router::Router::new);
+    let mut router =
+        (name == "specialist" || name == "specialist-control").then(router::Router::new);
     let tasks = if std::env::var("MEDUSA_FRESH").as_deref() == Ok("1") {
         include_str!("../benchmarks/fresh.tsv")
     } else {

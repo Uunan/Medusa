@@ -1,0 +1,57 @@
+answer,category,changes,correct,error,gold,id,input,peak_rss,question,receiver,relative_delta,seconds,system,tokens,tps,trace,truncated,ttft
+"Nairobi 
+",knowledge,0,True,False,Nairobi,0,21,4013637632,Give only the short answer without explanation. Capital of Kenya?,gemma,"[0.0, 0.0]",0.962388042,adaptive,3,17.518154369941264,,False,0.791137125
+"Ag 
+",knowledge,0,True,False,Ag,1,25,4013637632,Give only the short answer without explanation. What is the chemical symbol for silver?,gemma,"[0.0, 0.0]",0.772803708,adaptive,3,15.08507355454209,,False,0.573931625
+"Picasso 
+",knowledge,0,True,False,Picasso,2,26,4013637632,Give only the short answer without explanation. Who painted Guernica? Surname only.,gemma,"[0.0, 0.0]",0.755262916,adaptive,3,15.050790170748359,,False,0.555937833
+"Li 
+",logic,0,True,False,Li,3,33,4013637632,Give only the short answer without explanation. Sana is taller than Ben. Ben is taller than Li. Who is shortest?,gemma,"[0.0, 0.0]",0.836695375,adaptive,3,15.066692109957042,,False,0.637580667
+"No. 
+",logic,0,True,False,no,4,38,4477206528,Give only the short answer without explanation. Every bird in the park is black. Is every black thing in the park a bird? yes/no,gemma,"[0.0295491274446249, 0.010083680972456932]",1.859050541,adaptive,4,16.934863751082908,,False,1.622851416
+"Wednesday 
+",logic,0,False,False,Friday,5,30,4499750912,"Give only the short answer without explanation. If today is Monday, what day is it in eleven days?",gemma,"[0.0, 0.0]",1.370820083,adaptive,3,4.095978100257805,,False,0.638394292
+"364 
+",math,0,True,False,364,6,23,4499750912,Give only the short answer without explanation. 28*13,gemma,"[0.0, 0.0]",0.808506416,adaptive,5,14.056071569873103,,False,0.45278825
+"18 
+",math,0,False,False,12,7,28,4499750912,Give only the short answer without explanation. GCD of 72 and 60?,gemma,"[0.0, 0.0]",0.942719125,adaptive,4,12.980041861673406,,False,0.634553709
+"120 
+",math,0,False,False,102,8,26,4499750912,Give only the short answer without explanation. 11*11-19,gemma,"[0.02859872207045555, 0.003996720537543297]",1.857161875,adaptive,5,15.713280796104701,,False,1.5389597080000001
+"Evler 
+",tr,0,True,False,evler,9,29,4499750912,Yalnızca kısa yanıtı yaz. 'Ev' kelimesinin çoğulunu yaz.,gemma,"[0.0, 0.0]",1.250181875,adaptive,4,18.744387608180947,,False,1.036784666
+"Son. 
+",tr,0,False,False,geç,10,31,4499750912,Yalnızca kısa yanıtı yaz. 'Erken' kelimesinin zıt anlamlısını yaz.,gemma,"[0.0, 0.0]",0.992190875,adaptive,4,14.063030764050545,,False,0.707757166
+"Can. 
+",tr,0,True,False,Can,11,30,4499750912,Yalnızca kısa yanıtı yaz. 'Masayı Can sildi.' Masayı kim sildi?,gemma,"[0.0, 0.0]",0.873209875,adaptive,4,14.460089590593974,,False,0.596586416
+"Taught 
+",en,0,True,False,taught,12,22,4499750912,Give only the short answer without explanation. Past tense of teach?,gemma,"[0.0276509840041399, 0.007556759286671877]",1.5508457500000001,adaptive,4,17.89612084803005,,False,1.327333625
+"Teeth 
+",en,0,True,False,teeth,13,21,4499750912,Give only the short answer without explanation. Plural of tooth?,gemma,"[0.0, 0.0]",0.7517055,adaptive,3,15.080542614411325,,False,0.552773666
+"Kim 
+",en,0,True,False,Kim,14,28,4499750912,"Give only the short answer without explanation. In 'Kim called Ray', who placed the call?",gemma,"[0.0, 0.0]",1.046031791,adaptive,3,21.680399646080474,,False,0.907657958
+"`(3 * y) + 5` 
+",code,0,True,False,3*y+5,15,42,4499750912,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Add five to the triple of y.",gemma,"[0.0, 0.0]",1.6451595,adaptive,11,14.187652127019318,,False,0.869837417
+"`(x * 60 + y) / 60` 
+",code,0,False,False,60*x+y,16,42,4499750912,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Seconds in x minutes and y seconds.",gemma,"[0.026928037405014038, 0.0028367028571665287]",3.019575542,adaptive,16,14.362688253696145,,False,1.905577959
+"`(x + y) % 7` 
+",code,0,False,False,y%7,17,44,4499750912,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Remainder when y is divided by 7.",gemma,"[0.026720847934484482, 0.0014661593595519662]",2.816814375,adaptive,11,14.292893996174765,,False,2.047201167
+"`(x + y) * decimal_literal` 
+",debug,0,False,False,x+y,18,44,4504535040,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix x*y to return the sum instead.",gemma,"[0.027003692463040352, 0.009756101295351982]",2.742231458,adaptive,12,14.409206762661002,,False,1.909430583
+"`(x + y) % 3` 
+",debug,0,False,False,x%3,19,44,4504944640,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix x/3 to return the remainder instead.",gemma,"[0.02673477865755558, 0.012397896498441696]",2.494961,adaptive,11,12.395755918550869,,False,1.6075605
+"`x + (y * 3)` 
+",debug,0,False,False,(x+y)*3,20,46,4504944640,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Fix x+y*3 to triple the entire sum.",gemma,"[0.026105847209692, 0.01480824127793312]",2.779376834,adaptive,11,14.569866899298882,,False,2.024393959
+"`(x + y) / 2` 
+",algorithm,0,False,False,2*x+1,21,47,4504944640,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Zero-based left child index of x in a binary heap.",gemma,"[0.02630418911576271, 0.0010985000990331173]",2.6154150830000003,adaptive,11,14.231697765947283,,False,1.842492542
+"`(x + y) % 17` 
+",algorithm,0,True,False,(x+y)%17,22,51,4504944640,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Wrap x forward by y on a zero-based ring of size 17.",gemma,"[0.027536097913980484, 0.0024376080837100744]",2.732364083,adaptive,12,12.488940457805525,,False,1.7715139579999999
+"```rust
+let x = 10;
+let y = 5;
+let result",algorithm,0,False,False,(x+4)/5,23,47,4504944640,"Return only a single Rust integer expression using x, y, decimal literals and + - * / % ( ). No markdown. Minimum number of pages with 5 slots each for x entries.",gemma,"[0.0, 0.0]",2.214206709,adaptive,20,14.167058513213812,,True,0.873067334
+"3 
+",multi,0,False,False,6,24,43,4504944640,Give only the short answer without explanation. Two bags hold 11 marbles each. Lose four marbles and divide the rest equally among three children. How many per child?,gemma,"[0.029337527230381966, 0.012157706543803215]",1.926484917,adaptive,3,18.71920106449856,,False,1.766221667
+"25 
+",multi,0,False,False,5,25,35,4504944640,Give only the short answer without explanation. A ticket costs 15. Buy three tickets and pay 50. Change?,gemma,"[0.029725726693868637, 0.004512347746640444]",1.6314935830000001,adaptive,4,14.548952907312707,,False,1.356559708
+"160 km 
+",multi,0,False,False,210,26,42,4504944640,Give only the short answer without explanation. A train travels 80 km per hour for two hours then 50 km in the next hour. Total km?,gemma,"[0.0, 0.0]",1.211701375,adaptive,6,14.230373953854354,,False,0.790068042

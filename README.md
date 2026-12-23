@@ -1,8 +1,16 @@
 # Medusa
 
-**Güncel ölçüm** · [İkinci seri sonuçları](reports/experiment_009.md) · [Soru bazında CSV](reports/paired.csv)
+**Önerilen profil · Specialist** — [Güncel rapor](rapor.md) · [Kurulum ve tekrarlama](docs/light_trials.md) · [Yeni sorularda yanıtlar](reports/fresh/light_comparison.csv)
 
-En iyi birleşik profil `light` 31/60, Gemma tek başına 32/60. Ters yön kalibrasyonu hazırken `target/release/medusa light "Bir örnek ver."` ile çalışır. Ölçümlerde herhangi bir birleşik yöntem tek Gemma'yı geçmedi.
+Specialist 60 soruda 34 (%56,67), 27 yeni kısa soruda 16 (%59,26) doğru aldı. Yönlendirme kuralı teknik sorularda Qwen'i, diğer sorularda Gemma'yı çıktı modeli olarak seçer. Her iki yönde ayrı kalibrasyon gerekir.
+
+```sh
+target/release/medusa specialist "Rust ile bir dosya nasıl okunur?"
+```
+
+## Önceki ölçümler
+
+İkinci seride Light 31/60, Gemma tek başına 32/60 aldı. [İkinci seri raporu](reports/experiment_009.md)
 
 **İkinci seri** · [Sırayla token üretimi](reports/experiment_007.md) · [Yeni köprüler ve karşılaştırma](reports/experiment_008.md) · [Soru bazında sonuçlar](reports/paired.csv) · [Çalıştırma](docs/round_two.md)
 

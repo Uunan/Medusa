@@ -1,114 +1,102 @@
-# Medusa — Sıralı token üretimi ve çift yönlü köprü deneyleri
+# Medusa — Light, Adaptive ve Specialist
 
-23 Aralık 2026 · Deneyler 007, 008 ve 009
+23 Aralık 2026 · Üçüncü deney serisi
 
-**Gemma tek başına 32/60 ile en yüksek puanı aldı.** En iyi birleşik yöntem olan Light 31/60, Qwen tek başına 27/60 aldı. Light, önceki en iyi köprüye göre bir doğru kazandı. Gemma’nın kaçırdığı hiçbir soruyu çözemedi.
+**İki test kümesinde de en yüksek doğruluğu Specialist elde etti.** Geliştirme testinde 34/60 (%56,67), yeni kısa sorularda 16/27 (%59,26) doğru yanıt verdi. Light’a göre sırasıyla 3 ve 2 ek doğru kazandı. Önceki raporun yerini alan bu belge önceki deney kayıtlarını değiştirmez.
 
-Her token’da model değiştirmek başarıyı düşürdü. Gemma başladığında 23, Qwen başladığında 19 soru doğru yanıtlandı. İki temel modelin de kaçırdığı 22 sorudan hiçbirini tam test edilen ortak yöntemler çözemedi.
-
-## 1. Performans ve doğruluk
-
-Apple M1, 8 GiB birleşik bellek ve dört CPU iş parçacığı kullanıldı. Yerel ağırlıkların Q4_K_M kopyalarıyla çalışıldı. Her sistem ayrı bir süreçte ölçüldü. Model yükleme süresi hariç, ilk sorgu dahil edildi. Gemma, Qwen ve Reverse değerleri önceki deney serisinden alındı.
-
-| Sistem | Doğru | Başarı | İlk token (sn) | Adım/sn | Yanıt (sn) | Tepe RSS (MiB) | 20 token sınırına ulaşan |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Gemma | 32/60 | 53,3% | 2,798 | 14,55 | 3,295 | 3633 | 2 |
-| Qwen | 27/60 | 45,0% | 2,104 | 19,95 | 2,286 | 2658 | 1 |
-| Reverse | 30/60 | 50,0% | 3,669 | 13,77 | 4,168 | 4536 | 2 |
-| Sıralı, Gemma başlıyor | 23/60 | 38,3% | 3,247 | 2,28 | 6,206 | 3913 | 6 |
-| Sıralı, Qwen başlıyor | 19/60 | 31,7% | 2,139 | 1,72 | 5,784 | 4099 | 5 |
-| Consensus | 30/60 | 50,0% | 4,089 | 8,91 | 4,893 | 4080 | 3 |
-| Light | 31/60 | 51,7% | 3,979 | 12,97 | 4,546 | 4632 | 2 |
-
-İlk token ve yanıt süreleri ortalamadır. İlk token süresine şablon hazırlama ve tokenizasyon dahildir. Adım hızı ilk token sonrasındaki üretim ve varsa bitiş kararını kapsar. RSS, sürecin en yüksek yerleşik bellek kullanımıdır. Tüm tam koşularda kaydedilen çıkarım hatası oranı %0’dır.
-
-Sıralı üretimde ikinci model, istemi ilk token çıktıktan sonra işler. Bu süre adım hızına yansır. Kullanıcının bekleme süresini karşılaştırmak için toplam yanıt süresi daha açıklayıcıdır.
-
-## 2. Alanlara göre doğru sayıları
-
-Her alanda altı soru vardır. Sıralı G ve Sıralı Q sütunları ilk token’ı hangi modelin ürettiğini gösterir.
-
-| Alan | Gemma | Qwen | Reverse | Sıralı G | Sıralı Q | Consensus | Light |
-|---|---:|---:|---:|---:|---:|---:|---:|
-|Genel bilgi|4|3|4|4|3|4|4|
-|Mantık|4|3|3|4|2|3|4|
-|Matematik|1|2|1|1|1|1|1|
-|Türkçe|5|3|5|3|2|5|5|
-|İngilizce|5|4|4|4|3|4|4|
-|Kodlama|4|4|4|4|3|4|4|
-|Hata ayıklama|2|3|2|3|0|2|2|
-|Algoritma|1|1|1|0|0|1|1|
-|Uzun bağlam|6|4|6|0|5|6|6|
-|Çok aşamalı problem|0|0|0|0|0|0|0|
-
-Tüm sistemler çok aşamalı problemlerde 0/6 aldı. Qwen matematikte 2/6 ile diğer tam koşuların önündeydi. Light, Gemma’nın İngilizce dışındaki tüm kategori puanlarını korudu.
-
-## 3. Deney 007 — Sırayla birer token üretme
-
-Bu deneyde gizli durum köprüsü kapalıydı. İki model aynı soruyu kendi sohbet şablonu ve önbelleğiyle işledi. Bir model token seçtiğinde ürettiği baytlar diğer modelin tokenizer’ıyla yeniden kodlandı. Parça birden fazla girdi token’ına ayrılsa da sıradaki model yalnızca bir yeni token seçti. İlk bitiş işareti ortak yanıtı sonlandırdı.
-
-120 yanıtta 793 görünür token’ın üretim sırası ve aktarılan baytların korunduğu doğrulandı. Aktarım hatası kaydedilmedi.
-
-| Ölçüm | Gemma başlıyor | Qwen başlıyor |
+| Karşılaştırma | 60 soru | 27 yeni soru |
 |---|---:|---:|
-| Gemma’nın ürettiği token | 230 | 191 |
-| Qwen’in ürettiği token | 181 | 191 |
-| İkisinin de görünür parça ürettiği yanıt | 44/60 | 60/60 |
-| Başlayan modele göre kazanılan soru | 2 | 2 |
-| Başlayan modele göre kaybedilen soru | 11 | 10 |
-| Kısa istemlerde ortalama yanıt | 2,41 sn | 1,99 sn |
-| Uzun istemlerde ortalama yanıt | 40,36 sn | 39,89 sn |
+| Specialist’in Light’a göre farkı | +5,00 yüzde puan | +7,41 yüzde puan |
+| Specialist’in en iyi tek modele göre farkı | +3,33 yüzde puan | +7,41 yüzde puan |
+| Aynı model seçimleriyle tek model kayıtlarından hesaplanan doğru sayısı | 34 | 15 |
+| Her iki tek modelin de kaçırdığı, Specialist’in çözdüğü soru | 0 | 0 |
 
-**Başlangıç sırası değişince 22 sorunun doğruluk sonucu değişti.** Gemma’nın başladığı koşu genel toplamda dört soru öndeydi. Uzun bağlamda ise Gemma başlangıcı 0/6, Qwen başlangıcı 5/6 aldı. Örneğin 50 numaralı sorunun doğru yanıtı `9154` idi. Gemma başlayınca `9154 9154`, Qwen başlayınca `9154` üretildi. Bu örnek, yanıtı zamanında bitirmenin puanı nasıl etkilediğini gösteriyor.
+**Kazancın ana kaynağı model seçimi.** İlk 60 soruda tek tek model kayıtlarıyla aynı doğru ve yanlışlar görüldü. Yeni sorularda yalnızca 20 numaralı hata ayıklama görevinin puanı seçilen tek modele göre değişti. İstenen ifade x ile y toplamının üç katıydı. Qwen tek başına `3*x+y`, Gemma tek başına `(x+y)*3`, Qwen çıkışlı Specialist ise `3*(x+y)` üretti.
 
-## 4. Deney 008 — Yeni köprüler ve ortak token seçimi
+## 60 soruluk geliştirme testi
 
-Köprülü profillerde Gemma’nın 10. blok durumu Qwen’e aktarıldı. Qwen’in 16. blok durumu Gemma’ya geri taşındı. Son yanıtı Gemma üretti. Uzun sorularda Gemma tüm istemi, Qwen son 192 UTF-8 baytını ve aktarılan gizli durumu gördü.
+|Profil|Doğru|Başarı|İlk token (sn)|Yanıt (sn)|Adım/sn|RSS (MiB)|Köprü açık|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|gemma|32/60|%53,33|2,798|3,295|14,55|3633|0|
+|qwen|27/60|%45,00|2,104|2,286|19,95|2658|0|
+|light|31/60|%51,67|3,979|4,546|12,97|4632|60|
+|adaptive|31/60|%51,67|3,338|3,831|14,26|4117|29|
+|specialist|34/60|%56,67|3,630|3,953|15,22|4343|60|
 
-- **Reverse** iki yönde ayrı ridge regresyonu kullanır. Önceki serinin en iyi birleşik yöntemidir.
-- **Attention** 40 kalibrasyon örneğinde benzer gizli durumları bulur ve karşı modeldeki eşleşen durumların ağırlıklı ortalamasını aktarır.
-- **Innovation** dönüş sinyalinden Gemma’nın kendi önceki durumuyla tahmin edilebilen kısmı çıkarır.
-- **Consensus** Innovation köprüsüne ek olarak, kısa istemlerde ilk sekiz token kararı sırasında Gemma’nın yakın puanlı adaylarını Qwen’in ilk bayt olasılıklarıyla yeniden sıralar.
+|Alan|gemma|qwen|light|adaptive|specialist|
+|---|---:|---:|---:|---:|---:|
+|Genel bilgi (/6)|4|3|4|4|4|
+|Mantık (/6)|4|3|4|4|4|
+|Matematik (/6)|1|2|1|1|2|
+|Türkçe (/6)|5|3|5|5|5|
+|İngilizce (/6)|5|4|4|4|5|
+|Kodlama (/6)|4|4|4|4|4|
+|Hata ayıklama (/6)|2|3|2|2|3|
+|Algoritma (/6)|1|1|1|1|1|
+|Uzun bağlam (/6)|6|4|6|6|6|
+|Çok aşamalı (/6)|0|0|0|0|0|
 
-Consensus sekiz yanıtta dokuz token seçimini değiştirdi. Reverse ile aynı 30 soruyu doğru yanıtladı. Ortalama yanıt süresi 4,168 saniyeden 4,893 saniyeye çıktı.
+Specialist, 36 soruda Gemma’yı, 24 soruda Qwen’i çıktı modeli olarak seçti. Aynı seçimlerle tek model kayıtlarından hesaplanan köprüsüz referans 34/60. Ham yanıtı değişen soru sayısı 3. Doğruluk sonucu değişen soru numaraları [].
 
-### Her kategorinin ilk sorusundan oluşan kontrol kümesi
+- adaptive için Light’a göre kazanılanlar [], kaybedilenler []. İki tek modelin de kaçırdığı yeni doğrular [].
+- specialist için Light’a göre kazanılanlar [17, 25, 33, 37, 38, 44], kaybedilenler [35, 39, 45]. İki tek modelin de kaçırdığı yeni doğrular [].
 
-Attention ve Innovation yalnızca bu on soruda denendi. Tam test sonuçlarıyla doğrudan karşılaştırılmamalıdır.
+## 27 yeni kısa soru
 
-|Profil|Doğru / 10|İlk token (sn)|Yanıt (sn)|Adım/sn|RSS MiB|Hata|
-|---|---:|---:|---:|---:|---:|---:|
-|gemma|6|2,75|3,22|14,64|3633|0|
-|qwen|5|2,06|2,17|22,33|2658|0|
-|reverse|5|3,76|4,23|14,52|4536|0|
-|alt-g|3|3,30|6,47|2,99|3913|0|
-|alt-q|5|2,12|5,38|1,50|4099|0|
-|attention_panel|5|3,97|4,50|12,79|4233|0|
-|innovation_panel|5|4,00|4,52|13,35|4465|0|
-|consensus|5|4,18|5,07|7,54|4080|0|
-|light|6|4,01|4,53|13,19|4632|0|
+|Profil|Doğru|Başarı|İlk token (sn)|Yanıt (sn)|Adım/sn|RSS (MiB)|Köprü açık|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|gemma|14/27|%51,85|0,653|1,119|15,02|3731|0|
+|qwen|14/27|%51,85|0,565|0,704|21,31|2603|0|
+|light|14/27|%51,85|1,473|1,964|13,67|4305|27|
+|adaptive|13/27|%48,15|1,161|1,647|13,87|4296|12|
+|specialist|16/27|%59,26|1,296|1,528|17,41|4453|27|
 
-### Kaybedilen iki sorunun kontrolü
+|Alan|gemma|qwen|light|adaptive|specialist|
+|---|---:|---:|---:|---:|---:|
+|Genel bilgi (/3)|3|3|3|3|3|
+|Mantık (/3)|2|2|2|2|2|
+|Matematik (/3)|1|1|1|1|1|
+|Türkçe (/3)|2|2|2|2|2|
+|İngilizce (/3)|3|2|3|3|3|
+|Kodlama (/3)|1|2|1|1|2|
+|Hata ayıklama (/3)|1|2|1|0|3|
+|Algoritma (/3)|1|0|1|1|0|
+|Çok aşamalı (/3)|0|0|0|0|0|
 
-Reverse ve Consensus yöntemlerinin Gemma’ya göre kaybettiği iki soru sonuçlar görüldükten sonra seçildi. Kontrolde aynı iki aşamalı istem işleme ve Qwen geçişi korundu. Yalnızca aktarılan vektörlerin büyüklüğü değiştirildi.
+Specialist, 15 soruda Gemma’yı, 12 soruda Qwen’i çıktı modeli olarak seçti. Aynı seçimlerle tek model kayıtlarından hesaplanan köprüsüz referans 15/27. Ham yanıtı değişen soru sayısı 2. Doğruluk sonucu değişen soru numaraları [20].
 
-| Soru | Gemma | Sıfır aktarım | Reverse | Consensus | Light |
-|---|---|---|---|---|---|
-| 6 — Mantık | No | No | Yes | Yes | No |
-| 25 — “seek” fiilinin geçmiş zamanı | Sought | Sought | Searched | Searched | Searched |
+- adaptive için Light’a göre kazanılanlar [], kaybedilenler [20]. İki tek modelin de kaçırdığı yeni doğrular [].
+- specialist için Light’a göre kazanılanlar [16, 17, 18, 19], kaybedilenler [15, 22]. İki tek modelin de kaçırdığı yeni doğrular [].
 
-Aktarım kapatılınca iki doğru da geri geldi. Bu iki örnekte istemin iki aşamada işlenmesi tek başına kaybı açıklamıyor.
+## Aynı hesap akışında sıfır aktarım
 
-## 5. Deney 009 — Düşük katsayılı Light köprüsü
+Model seçimi ve iki adımlı istem işleme korundu, iki gizli durum güncellemesi sıfırlandı. Kontrol 15/27 doğru verdi. Specialist ile doğruluğu farklı soru numaraları [20].
 
-Her iki ridge dönüşümünün katsayısı 0,05’e indirildi. Hedef katmanın kalibrasyon örneklerindeki medyan normunun %20’si üst sınır olarak korundu. Alıcı durumuna göre eklenen vektörün medyan büyüklüğü Gemma’dan Qwen’e %2,74, dönüşte %1,90 oldu.
+Kontrolde kaybolan bu tek doğru, köprünün bu örnekte katkı sağladığını destekliyor. Bu farkı başka görevlere genellemek için daha geniş ve bağımsız bir test gerekir. [Kontrol kayıtları](reports/fresh/specialist-control.csv)
 
-Light, 6 numaralı mantık sorusunu geri kazandı. 25 numaralı İngilizce sorusunda hata sürdü. Böylece önceki köprüye göre **bir soru, yani 1,67 yüzde puan** iyileşme sağlandı. Ortalama yanıt süresi 0,378 saniye, tepe bellek kullanımı 96 MiB arttı.
+## Yöntem ve yorum
 
-## 6. Sonuçların sınırları ve sonraki adım
+- **Light** yanıtı Gemma ile üretir. Gemma → Qwen → Gemma yolunda iki yöndeki ridge katsayısı 0,05’tir.
+- **Adaptive** Gemma’nın ilk iki adayının logit farkı 1,5’in altındaysa son şablon konumunu tekrar hesaplar. Qwen’in güncellemesinden alıcı durumuna paralel bileşeni çıkarır. Uzunluğu 192 baytı aşan istemlerde yalnız Gemma çalışır. Bu nedenle hız farkı hem seçici aktarımdan hem uzun girdilerde ikinci modeli atlamaktan etkilenir.
+- **Specialist** teknik sözcükler veya aritmetik işaretlere göre çıktı modelini seçer. Kod ve bazı matematik istemlerinde Qwen, diğerlerinde Gemma son yanıtı üretir. İki yönde 0,0125 katsayılı ridge aktarımı kullanılır. Seçici soru numarasını veya cevap anahtarını okumaz. Kod sorularının ortak Rust talimatı, bu testte teknik istemleri ayırt etmeyi kolaylaştırır.
+- **Köprüsüz referans** her soruda Specialist’in seçtiği modelin tek başına ölçülmüş yanıtıdır. Aynı seçim kuralı uygulandığında elde edilecek doğruluğu hesaplar. Ayrı bir zaman ölçümü yoktur. Bu karşılaştırma puan farkını yorumlamak içindir.
 
-Her koşuda aynı 60 soru, açgözlü token seçimi ve 20 token çıkış sınırı kullanıldı. Qwen’in düşünme modu kapalıydı. Kodlama, hata ayıklama ve algoritma görevlerinde tamsayı ifadeleri 416 pozitif girdi çiftinde çalıştırıldı. Diğer yanıtlar kısa referanslarla karşılaştırıldı. Uzun bağlam görevleri 140 kayıt içinde değer bulmayı ölçtü.
+## Ölçüm sınırları
 
-Her yöntem bir kez çalıştırıldı. Arka plan yükü değişebildiği için küçük süre farkları kesin hız kazanımı olarak yorumlanmamalı. Yanıt biçimi puanı etkileyebilir. Aynı sorular yöntem seçimi sırasında da görüldü. Bu nedenle bir soruluk iyileşme, yeni görevlerde genel zekâ artışının kanıtı değildir.
+Apple M1, 8 GiB, dört CPU iş parçacığı, Q4_K_M ve açgözlü seçim kullanıldı. Qwen düşünme modu kapalıydı. Her yanıt 20 token ile sınırlıydı. Kod, hata ayıklama ve algoritma yanıtları 416 girdi çiftinde tamsayı ifadeleriyle sınandı. Diğer sorular kısa referans yanıtlarla karşılaştırıldı. Biçim farkları puanı etkileyebilir.
 
-**Bu testte doğruluk için Gemma, hız için Qwen, çift yönlü aktarım araştırması için Light öne çıktı.** Bir sonraki deneyde aktarımı yalnızca alıcı modelin kararsız kaldığı adımlarda açmak ve sonucu önceden görülmemiş sorularda sıfır aktarım kontrolüyle karşılaştırmak önerilir.
+Süreler yükleme hariç, ilk sorgu dahil ortalamalardır. Adım hızı ilk token sonrasında durdurma kararı dahil hesaplandı. RSS süreç tepe belleğidir. Köprü açık sütunu iki yöndeki güncellemenin de sıfırdan farklı olduğu soru sayısını verir. Soru numaraları her kümede sıfırdan başlar.
+
+İlk 60 soruda Gemma, Qwen ve Light önceki kayıtlardan alındı. Sonraki 27 soruda beş profil de yeniden çalıştırıldı. Yeni sorular, sonuçlar alınmadan önce 7d49d21 sürümünde kaydedildi. Önceki testle benzer görev kalıpları içerir ve uzun bağlamı kapsamaz. Her profil birer kez ölçüldü. Bu küçük kümelerdeki puan ve süre farkları genel bir üstünlüğü kanıtlamaz.
+
+## Çalıştırma ve kanıtlar
+
+[Kurulum ve deney adımları](docs/light_trials.md) · [60 sorunun yanıtları](reports/light_comparison.csv) · [27 yeni sorunun yanıtları](reports/fresh/light_comparison.csv) · [Yeni sorular](benchmarks/fresh.tsv)
+
+Yerel ağırlıklarla iki yönün kalibrasyonu hazırsa aşağıdaki komutlar proje kökünde çalışır.
+
+```sh
+target/release/medusa specialist "Rust ile bir diziyi nasıl ters çeviririm?"
+target/release/medusa adaptive "Bir örnekle açıkla."
+bash benchmarks/light_trials.sh
+```
