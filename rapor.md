@@ -11,7 +11,7 @@ Her token’da model değiştirmek başarıyı düşürdü. Gemma başladığın
 Apple M1, 8 GiB birleşik bellek ve dört CPU iş parçacığı kullanıldı. Yerel ağırlıkların Q4_K_M kopyalarıyla çalışıldı. Her sistem ayrı bir süreçte ölçüldü. Model yükleme süresi hariç, ilk sorgu dahil edildi. Gemma, Qwen ve Reverse değerleri önceki deney serisinden alındı.
 
 | Sistem | Doğru | Başarı | İlk token (sn) | Adım/sn | Yanıt (sn) | Tepe RSS (MiB) | 20 token sınırına ulaşan |
-|---|---:|---:|---:|---:|---:|---:|
+|---|---:|---:|---:|---:|---:|---:|---:|
 | Gemma | 32/60 | 53,3% | 2,798 | 14,55 | 3,295 | 3633 | 2 |
 | Qwen | 27/60 | 45,0% | 2,104 | 19,95 | 2,286 | 2658 | 1 |
 | Reverse | 30/60 | 50,0% | 3,669 | 13,77 | 4,168 | 4536 | 2 |
