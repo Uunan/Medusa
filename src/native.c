@@ -70,3 +70,10 @@ int step(Runner*r,int*t,int n){
  return llama_vocab_is_eog(r->v,best)?-1:best;
 }
 int piece(Runner*r,int t,char*b){return llama_token_to_piece(r->v,t,b,1024,0,true);}
+
+int logits_copy(Runner *r, float *out, int cap) {
+    int n = llama_vocab_n_tokens(r->v);
+    if (n <= 0 || n > cap) return -1;
+    memcpy(out, llama_get_logits_ith(r->ctx, -1), n * sizeof(float));
+    return n;
+}

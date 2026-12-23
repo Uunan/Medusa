@@ -1,5 +1,6 @@
 mod fusion_scheduler;
 mod hidden_state_bridge;
+mod intervention;
 mod model_adapter;
 mod token_alignment;
 use std::{
@@ -74,6 +75,10 @@ fn main() {
         eprintln!("Usage: medusa MODEL [QUESTION]");
         return;
     };
+    if name == "verify" {
+        intervention::verify();
+        return;
+    }
     if name == "align" {
         token_alignment::audit(&Model::new("qwen"), &Model::new("gemma"));
         return;
