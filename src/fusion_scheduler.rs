@@ -2,8 +2,8 @@ use super::memory_bridge::Memory;
 use super::{hidden_state_bridge::Bridge, model_adapter::Adapter, Model};
 
 pub struct Scheduler {
-    donor: Model,
-    bridge: Bridge,
+    pub(crate) donor: Model,
+    pub(crate) bridge: Bridge,
     gain: f32,
     limited: bool,
     memory: Option<Memory>,

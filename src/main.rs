@@ -1,3 +1,4 @@
+mod adaptive;
 mod alternate;
 mod consensus;
 mod fusion_scheduler;
@@ -106,6 +107,7 @@ fn main() {
         "bounded-cca" | "bounded-ridge" => Some((name.as_str(), 1.)),
         "attention" | "innovation" | "consensus" => Some((name.as_str(), 1.)),
         "reverse-control" => Some(("bounded-reverse-ridge", 0.)),
+        "adaptive" => Some(("bounded-reverse-ridge", 0.05)),
         "light" => Some(("bounded-reverse-ridge", 0.05)),
         "reverse" => Some(("bounded-reverse-ridge", 1.)),
         "medusa" => Some(("ridge", 2.)),
@@ -119,6 +121,7 @@ fn main() {
             | "reverse"
             | "reverse-control"
             | "light"
+            | "adaptive"
             | "attention"
             | "innovation"
             | "consensus"
@@ -174,6 +177,7 @@ fn main() {
         let begin = Instant::now();
         let input = m.prompt(&q);
         let (mut t, ratios) = match &scheduler {
+            Some(s) if name == "adaptive" => s.adaptive(&m, &input, &q),
             Some(s) => s.prefill(&m, &input, &q),
             None => (m.decode(&input), [0.; 2]),
         };

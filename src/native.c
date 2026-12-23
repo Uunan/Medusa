@@ -1,3 +1,4 @@
+#include <math.h>
 #include "llama.h"
 #include <stdlib.h>
 #include <string.h>
@@ -83,3 +84,17 @@ int encode_piece(Runner *r, const char *s, int n, int *out, int cap) {
     return llama_tokenize(r->v, s, n, out, cap, false, false);
 }
 bool terminal(Runner *r,int id) { return llama_vocab_is_eog(r->v,id); }
+
+// Drop only the final Gemma template position so a weak decision can be replayed.
+bool rewind_gemma(Runner *r, int pos) {
+    return llama_memory_seq_rm(llama_get_memory(r->ctx), 0, pos, -1);
+}
+float top_gap(Runner *r) {
+    float *l = llama_get_logits_ith(r->ctx, -1);
+    float a = -INFINITY, b = -INFINITY;
+    for (int i=0; i<llama_vocab_n_tokens(r->v); i++) {
+        if (l[i]>a) { b=a; a=l[i]; }
+        else if (l[i]>b) b=l[i];
+    }
+    return a-b;
+}
