@@ -1,0 +1,40 @@
+Describe a lighthouse.
+A farmer kept eight hens.
+Is copper a metal?
+Bir cümlede yağmuru anlat.
+Find the next odd number after 43.
+Return a function that reverses a list.
+What is the product of 9 and 14?
+Fix a missing bracket in a loop.
+Which word is the verb in Birds fly?
+What is the largest continent?
+Explain binary search.
+Bir bardak su ister misin?
+Only answer yes or no. Is a whale a mammal?
+Alice arrives before Bob. Who arrives first?
+Translate apple into French.
+What is a queue?
+Convert three days into hours.
+Find the middle letter of lemon.
+Write a short title about space.
+Doğu yönünün tersi nedir?
+Write an expression for half of y.
+Compute 51 minus 18.
+Name a language spoken in Brazil.
+What is the output of 11 % 2?
+A wheel has five spokes. How many on two wheels?
+List a synonym for fast.
+Explain how to sort a deck.
+Hangi mevsimde kar yağar?
+If p implies q and p holds, does q hold?
+Output only a digit. Count the vowels in cat.
+Which gas do plants absorb?
+How do you prevent division by zero?
+Describe a valley.
+Write an expression for the cube of z.
+Yazmak fiilini şimdiki zamanda kullan.
+How many edges does a cube have?
+Find a bug in a recursive search.
+Is April longer than March?
+Name a fruit with a stone.
+If the clock reads noon what time was it an hour ago?
