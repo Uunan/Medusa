@@ -159,28 +159,60 @@ def main():
         assert tok.decode([8, 9]) == "hello world"
         assert tok.decode([32 + 9, 32 + 10]) == "hello world"
 
-        # 1. Test Gemma-routed Sem-Fusion end-to-end
-        res_g = model.generate_text("hello world", tok, max_new_tokens=5, return_details=True)
-        assert res_g["receiver"] == "gemma" and res_g["routing_prob"] < 0.1
-        assert isinstance(res_g["text"], str)
+        # 1. Verify _score_candidate exact mathematical parity vs step-by-step log-probs (zero off-by-one)
+        g_prompt_ids = tok.encode_prompt_gemma("hello world")
+        cand = "rust code"
+        cand_ids = tok.gemma_tok.encode(cand, add_special_tokens=False).ids
+        orig_lp = model.config.length_penalty
+        model.config.length_penalty = 0.0
+        par_ll = model._score_candidate(True, g_prompt_ids, cand, include_eog=True, tokenizer=tok)
+        model.config.length_penalty = orig_lp
+        with torch.no_grad():
+            seq = list(g_prompt_ids)
+            ref_ll = 0.0
+            for cid in cand_ids:
+                out = model.gemma(input_ids=torch.tensor([seq], dtype=torch.long), use_cache=False)
+                ref_ll += float(torch.log_softmax(out.logits[0, -1, :].to(torch.float64), dim=-1)[cid].item())
+                seq.append(cid)
+            out = model.gemma(input_ids=torch.tensor([seq], dtype=torch.long), use_cache=False)
+            eog_lp = torch.log_softmax(out.logits[0, -1, :].to(torch.float64), dim=-1)
+            ref_ll += float(torch.logsumexp(eog_lp[sorted(tok.gemma_eog_ids)], dim=-1).item())
+        assert abs(par_ll - ref_ll) < 1e-4, f"scoring parity mismatch: {par_ll} vs {ref_ll}"
 
-        # 2. Flip router bias to test Qwen-routed Sem-Fusion end-to-end (with Gemma KV cache reuse)
+        # 2. Verify inline backtick stripping helper preserves fenced blocks
+        from hf_package.modeling_medusa import _strip_outer_inline_code
+        assert _strip_outer_inline_code("`(x + y) / 2`") == "(x + y) / 2"
+        fenced = "```rust\nlet x = 1;\n```"
+        assert _strip_outer_inline_code(fenced) == fenced
+
+        # 3. Test default Mutual Cross-Verification (verify_disagreement=True) + seamless continuation
+        model.config.verify_max_tokens = 2
+        res_mv = model.generate_text("hello world", tok, max_new_tokens=5, return_details=True)
+        assert res_mv["mode"] in ("cross_verify", "dual_agree")
+        assert res_mv["tokens"] <= 5 and isinstance(res_mv["text"], str)
+
+        # 4. Test prefix-fusion mode (verify_disagreement=False) on BOTH Gemma & Qwen branches
+        model.config.verify_disagreement = False
+        res_g = model.generate_text("hello world", tok, max_new_tokens=5, return_details=True)
+        assert res_g["receiver"] == "gemma" and res_g["routing_prob"] < 0.1 and res_g["mode"] == "agree_fusion"
         model.config.router_bias = 5.0
         res_q = model.generate_text("rust code x + y", tok, max_new_tokens=5, return_details=True)
-        assert res_q["receiver"] == "qwen" and res_q["routing_prob"] > 0.9
-        assert isinstance(res_q["text"], str)
+        assert res_q["receiver"] == "qwen" and res_q["routing_prob"] > 0.9 and res_q["mode"] == "agree_fusion"
+        model.config.verify_disagreement = True
+        model.config.router_bias = -5.0
 
-        # 3. Long prompt (> donor_max_bytes) routes directly to Gemma without donor fusion
-        long_prompt = "hello world " * 60
+        # 5. Long prompt (> donor_max_bytes) routes directly to Gemma without donor
+        model.config.donor_max_bytes = 64
+        long_prompt = "hello world " * 20
         res_long = model.generate_text(long_prompt, tok, max_new_tokens=3, return_details=True)
-        assert res_long["receiver"] == "gemma" and res_long["fusion_beta"] == 0.0
+        assert res_long["receiver"] == "gemma" and not res_long["verified"] and res_long["fusion_beta"] == 0.0
 
-        # 4. Verify save_pretrained preserves single tokenizer.json
+        # 6. Verify save_pretrained preserves single tokenizer.json
         re_dir = root / "resaved_tok"
         tok.save_pretrained(str(re_dir))
         assert (re_dir / "tokenizer.json").is_file()
 
-        print("pack_safetensors.py E2E OK:", res_g, "|", res_q)
+        print("pack_safetensors.py E2E OK:", res_mv, "|", res_g, "|", res_q)
 
 
 if __name__ == "__main__":

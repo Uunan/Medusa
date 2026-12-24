@@ -16,9 +16,12 @@ class MedusaSemFusionConfig(PretrainedConfig):
         q_ent_mean=1.354,
         q_ent_std=1.025,
         max_beta=0.55,
-        max_fuse_steps=12,
-        donor_max_bytes=512,
+        max_fuse_steps=32,
+        donor_max_bytes=4096,
         eps=0.005,
+        verify_disagreement=True,
+        verify_max_tokens=48,
+        length_penalty=0.5,
         **kwargs,
     ):
         self.gemma_config = gemma_config or {}
@@ -33,6 +36,9 @@ class MedusaSemFusionConfig(PretrainedConfig):
         self.max_fuse_steps = int(max_fuse_steps)
         self.donor_max_bytes = int(donor_max_bytes)
         self.eps = float(eps)
+        self.verify_disagreement = bool(verify_disagreement)
+        self.verify_max_tokens = int(verify_max_tokens)
+        self.length_penalty = float(length_penalty)
 
         g_vocab = int(self.gemma_config.get("vocab_size", 256000))
         q_vocab = int(self.qwen_config.get("vocab_size", 248320))

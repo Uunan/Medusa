@@ -203,8 +203,11 @@ def pack(
     router_path: Path,
     out_dir: Path,
     max_beta: float = 0.55,
-    max_fuse_steps: int = 12,
-    donor_max_bytes: int = 512,
+    max_fuse_steps: int = 32,
+    donor_max_bytes: int = 4096,
+    verify_disagreement: bool = True,
+    verify_max_tokens: int = 48,
+    length_penalty: float = 0.5,
     model_name: str = "Medusa 5B",
     repo_id: str = "Uunan/Medusa-5B",
 ):
@@ -260,6 +263,9 @@ def pack(
         "max_fuse_steps": int(max_fuse_steps),
         "donor_max_bytes": int(donor_max_bytes),
         "eps": 0.005,
+        "verify_disagreement": bool(verify_disagreement),
+        "verify_max_tokens": int(verify_max_tokens),
+        "length_penalty": float(length_penalty),
         "vocab_size": int(g_cfg["vocab_size"]) + int(q_tc["vocab_size"]),
         "hidden_size": int(g_cfg["hidden_size"]),
         "tie_word_embeddings": True,
@@ -423,8 +429,11 @@ def main():
     ap.add_argument("--model-name", type=str, default="Medusa 5B")
     ap.add_argument("--repo-id", type=str, default="Uunan/Medusa-5B")
     ap.add_argument("--max-beta", type=float, default=0.55)
-    ap.add_argument("--max-fuse-steps", type=int, default=12)
-    ap.add_argument("--donor-max-bytes", type=int, default=512)
+    ap.add_argument("--max-fuse-steps", type=int, default=32)
+    ap.add_argument("--donor-max-bytes", type=int, default=4096)
+    ap.add_argument("--verify-max-tokens", type=int, default=48)
+    ap.add_argument("--length-penalty", type=float, default=0.5)
+    ap.add_argument("--no-verify", action="store_true")
     args = ap.parse_args()
     info = pack(
         args.gemma_dir,
@@ -434,6 +443,9 @@ def main():
         max_beta=args.max_beta,
         max_fuse_steps=args.max_fuse_steps,
         donor_max_bytes=args.donor_max_bytes,
+        verify_disagreement=not args.no_verify,
+        verify_max_tokens=args.verify_max_tokens,
+        length_penalty=args.length_penalty,
         model_name=args.model_name,
         repo_id=args.repo_id,
     )

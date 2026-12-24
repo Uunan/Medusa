@@ -126,6 +126,13 @@ def _fuse_candidates(
     return best_id
 
 
+def _strip_outer_inline_code(text: str) -> str:
+    s = text.strip()
+    if len(s) >= 2 and s.startswith("`") and s.endswith("`") and not s.startswith("```") and "\n" not in s:
+        return s[1:-1].strip()
+    return text
+
+
 class MedusaSemFusionForCausalLM(PreTrainedModel):
     config_class = MedusaSemFusionConfig
     _keep_in_fp32_modules = ["router"]
@@ -165,6 +172,84 @@ class MedusaSemFusionForCausalLM(PreTrainedModel):
         return self.gemma(input_ids=input_ids, attention_mask=attention_mask, **kwargs)
 
     @torch.no_grad()
+    def _rollout_greedy(
+        self,
+        is_gemma: bool,
+        init_logits: torch.Tensor,
+        init_past,
+        tokenizer,
+        limit: int,
+    ):
+        """Greedily decode up to `limit` tokens from an existing prefilled KV cache."""
+        sub = self.gemma if is_gemma else self.qwen
+        dev = self._submodel_device(is_gemma)
+        gen_ids: List[int] = []
+        past = init_past
+        tok_id = int(torch.argmax(init_logits).item())
+        if tokenizer.is_terminal(is_gemma, tok_id):
+            return gen_ids, True, past, -1, ""
+
+        finished = False
+        while len(gen_ids) < limit:
+            gen_ids.append(tok_id)
+            out = sub(
+                input_ids=torch.tensor([[tok_id]], dtype=torch.long, device=dev),
+                past_key_values=past,
+                use_cache=True,
+            )
+            past = out.past_key_values
+            nxt = int(torch.argmax(out.logits[0, -1, :]).item())
+            if tokenizer.is_terminal(is_gemma, nxt):
+                finished = True
+                tok_id = -1
+                break
+            tok_id = nxt
+
+        text = tokenizer.decode_ids(is_gemma, gen_ids)
+        return gen_ids, finished, past, tok_id, text
+
+    @torch.no_grad()
+    def _score_candidate(
+        self,
+        is_gemma: bool,
+        prompt_ids: List[int],
+        cand_text: str,
+        include_eog: bool,
+        tokenizer,
+    ) -> float:
+        """Compute length-damped log-likelihood of `cand_text` under one backbone (single parallel pass)."""
+        if not cand_text or not cand_text.strip():
+            return -1e9
+        tok = tokenizer.gemma_tok if is_gemma else tokenizer.qwen_tok
+        cand_ids = tok.encode(cand_text, add_special_tokens=False).ids
+        if not cand_ids:
+            return -1e9
+
+        sub = self.gemma if is_gemma else self.qwen
+        dev = self._submodel_device(is_gemma)
+        full_ids = prompt_ids + cand_ids
+        out = sub(input_ids=torch.tensor([full_ids], dtype=torch.long, device=dev), use_cache=False)
+        logits = out.logits[0]
+        p_len = len(prompt_ids)
+        c_len = len(cand_ids)
+
+        pred = logits[p_len - 1 : p_len - 1 + c_len, :].to(dtype=torch.float64)
+        log_probs = torch.log_softmax(pred, dim=-1)
+        idx = torch.tensor(cand_ids, dtype=torch.long, device=pred.device)
+        total_ll = float(log_probs[torch.arange(c_len, device=pred.device), idx].sum().item())
+
+        if include_eog:
+            eog_set = tokenizer.gemma_eog_ids if is_gemma else tokenizer.qwen_eog_ids
+            end_lp = torch.log_softmax(logits[p_len + c_len - 1, :].to(dtype=torch.float64), dim=-1)
+            valid_eog = [i for i in sorted(eog_set) if 0 <= i < end_lp.numel()]
+            if valid_eog:
+                total_ll += float(torch.logsumexp(end_lp[valid_eog], dim=-1).item())
+
+        n_bytes = max(1, len(cand_text.encode("utf-8")))
+        alpha = max(0.0, float(getattr(self.config, "length_penalty", 0.5)))
+        return total_ll / (n_bytes**alpha)
+
+    @torch.no_grad()
     def generate_text(
         self,
         prompt: str,
@@ -172,17 +257,26 @@ class MedusaSemFusionForCausalLM(PreTrainedModel):
         max_new_tokens: int = 240,
         return_details: bool = False,
     ):
-        """Run exact Medusa Sem-Fusion (semantic hidden-state routing + UTF-8 prefix fusion)."""
+        """Run Medusa Sem-Fusion with EOG-safe UTF-8 prefix fusion and mutual cross-verification."""
         g_device = self._submodel_device(True)
         q_device = self._submodel_device(False)
         prompt_bytes = len(prompt.encode("utf-8"))
         g_ids = tokenizer.encode_prompt_gemma(prompt)
+        can_fuse = prompt_bytes <= self.config.donor_max_bytes and len(g_ids) >= 2
 
-        # 1. Semantic hidden-state routing via Gemma head (l_out-K)
-        if prompt_bytes > self.config.donor_max_bytes or len(g_ids) < 2:
+        # 1. Gemma head prefill + semantic routing (l_out-K)
+        if not can_fuse:
             use_qwen = False
             routing_prob = 0.0
-            g_head_past = None
+            g_out = self.gemma(
+                input_ids=torch.tensor([g_ids], dtype=torch.long, device=g_device),
+                use_cache=True,
+            )
+            g_logits = g_out.logits[0, -1, :]
+            g_past = g_out.past_key_values
+            q_ids = None
+            q_logits = None
+            q_past = None
         else:
             head_t = torch.tensor([g_ids[:-1]], dtype=torch.long, device=g_device)
             g_head_out = self.gemma(input_ids=head_t, output_hidden_states=True, use_cache=True)
@@ -190,13 +284,113 @@ class MedusaSemFusionForCausalLM(PreTrainedModel):
             h_route = g_head_out.hidden_states[layer_slot][0, -1, :]
             routing_prob = self.router.technical_prob(h_route, self.config.router_bias)
             use_qwen = routing_prob >= 0.5
-            g_head_past = g_head_out.past_key_values
 
+            # Finish Gemma's final prompt token reusing head KV cache
+            g_last = torch.tensor([[g_ids[-1]]], dtype=torch.long, device=g_device)
+            g_out = self.gemma(input_ids=g_last, past_key_values=g_head_out.past_key_values, use_cache=True)
+            g_logits = g_out.logits[0, -1, :]
+            g_past = g_out.past_key_values
+
+            # Prefill Qwen backbone
+            q_ids = tokenizer.encode_prompt_qwen(prompt)
+            q_out = self.qwen(
+                input_ids=torch.tensor([q_ids], dtype=torch.long, device=q_device),
+                use_cache=True,
+            )
+            q_logits = q_out.logits[0, -1, :]
+            q_past = q_out.past_key_values
+
+        # 2. Mutual Cross-Verification Path (default ON when both backbones are active):
+        #    Rolls out both backbones up to `verify_max_tokens` so even mid-answer disagreements
+        #    (e.g. "1990" vs "1920" or "[2, 4, 6]" vs "[0, 2, 4]") are caught and jointly scored.
+        verify_enabled = bool(getattr(self.config, "verify_disagreement", True))
+        if can_fuse and verify_enabled and max_new_tokens > 0:
+            v_lim = max(1, min(max_new_tokens, int(getattr(self.config, "verify_max_tokens", 48))))
+            g_gen_ids, g_done, g_end_past, g_next_tok, g_raw = self._rollout_greedy(
+                True, g_logits, g_past, tokenizer, v_lim
+            )
+            q_gen_ids, q_done, q_end_past, q_next_tok, q_raw = self._rollout_greedy(
+                False, q_logits, q_past, tokenizer, v_lim
+            )
+
+            # Strip stray inline markdown backticks when the peer answered without backticks
+            g_cand = _strip_outer_inline_code(g_raw) if not q_raw.strip().startswith("`") else g_raw
+            q_cand = _strip_outer_inline_code(q_raw) if not g_raw.strip().startswith("`") else q_raw
+
+            w_q = 0.42 + 0.16 * routing_prob
+            w_g = 1.0 - w_q
+
+            if g_cand.strip().lower() == q_cand.strip().lower() and g_cand.strip():
+                pick_qwen = use_qwen if (g_cand == g_raw and q_cand == q_raw) else (q_cand == q_raw)
+                score_g_cand = 0.0
+                score_q_cand = 0.0
+                verified = False
+            else:
+                include_eog = g_done and q_done
+                s_gg = self._score_candidate(True, g_ids, g_cand, include_eog, tokenizer)
+                s_qg = self._score_candidate(False, q_ids, g_cand, include_eog, tokenizer)
+                s_gq = self._score_candidate(True, g_ids, q_cand, include_eog, tokenizer)
+                s_qq = self._score_candidate(False, q_ids, q_cand, include_eog, tokenizer)
+                score_g_cand = w_g * s_gg + w_q * s_qg
+                score_q_cand = w_g * s_gq + w_q * s_qq
+                pick_qwen = score_q_cand > score_g_cand
+                verified = True
+
+            win_is_gemma = not pick_qwen
+            win_ids = list(g_gen_ids if win_is_gemma else q_gen_ids)
+            win_done = g_done if win_is_gemma else q_done
+            win_past = g_end_past if win_is_gemma else q_end_past
+            win_next = g_next_tok if win_is_gemma else q_next_tok
+            win_raw = g_raw if win_is_gemma else q_raw
+            win_cand = g_cand if win_is_gemma else q_cand
+
+            # Seamlessly continue if winning answer is longer than verify_max_tokens
+            if not win_done and win_next >= 0 and len(win_ids) < max_new_tokens:
+                sub = self.gemma if win_is_gemma else self.qwen
+                dev = self._submodel_device(win_is_gemma)
+                cur = win_next
+                while cur >= 0 and len(win_ids) < max_new_tokens:
+                    win_ids.append(cur)
+                    if len(win_ids) >= max_new_tokens:
+                        break
+                    step_out = sub(
+                        input_ids=torch.tensor([[cur]], dtype=torch.long, device=dev),
+                        past_key_values=win_past,
+                        use_cache=True,
+                    )
+                    win_past = step_out.past_key_values
+                    nxt = int(torch.argmax(step_out.logits[0, -1, :]).item())
+                    cur = -1 if tokenizer.is_terminal(win_is_gemma, nxt) else nxt
+                text = tokenizer.decode_ids(win_is_gemma, win_ids)
+            else:
+                text = win_cand if win_cand != win_raw else win_raw
+
+            changed = int((pick_qwen != use_qwen) or (win_cand != win_raw))
+            if return_details:
+                return {
+                    "text": text,
+                    "receiver": "gemma" if win_is_gemma else "qwen",
+                    "routing_prob": routing_prob,
+                    "fusion_beta": 0.0,
+                    "changes": changed,
+                    "tokens": len(win_ids),
+                    "mode": "cross_verify" if verified else "dual_agree",
+                    "verified": verified,
+                    "score_gemma_cand": score_g_cand,
+                    "score_qwen_cand": score_q_cand,
+                }
+            return text
+
+        # 3B. Fast Path (Step-0 Agreement or single-backbone fallback) with EOG-safe UTF-8 prefix fusion
         rec_is_gemma = not use_qwen
         rec_model = self.gemma if rec_is_gemma else self.qwen
         don_model = self.qwen if rec_is_gemma else self.gemma
         rec_device = g_device if rec_is_gemma else q_device
         don_device = q_device if rec_is_gemma else g_device
+        rec_logits = g_logits if rec_is_gemma else q_logits
+        rec_past = g_past if rec_is_gemma else q_past
+        don_logits = q_logits if rec_is_gemma else g_logits
+        don_past = q_past if rec_is_gemma else g_past
         rec_stats = (
             (self.config.g_ent_mean, self.config.g_ent_std)
             if rec_is_gemma
@@ -207,36 +401,6 @@ class MedusaSemFusionForCausalLM(PreTrainedModel):
             if rec_is_gemma
             else (self.config.g_ent_mean, self.config.g_ent_std)
         )
-
-        # 2. Receiver prefill (reusing Gemma head KV cache when Gemma is chosen)
-        if rec_is_gemma and g_head_past is not None:
-            last_t = torch.tensor([[g_ids[-1]]], dtype=torch.long, device=rec_device)
-            rec_out = rec_model(input_ids=last_t, past_key_values=g_head_past, use_cache=True)
-        else:
-            r_ids = g_ids if rec_is_gemma else tokenizer.encode_prompt_qwen(prompt)
-            rec_out = rec_model(
-                input_ids=torch.tensor([r_ids], dtype=torch.long, device=rec_device),
-                use_cache=True,
-            )
-        rec_logits = rec_out.logits[0, -1, :]
-        rec_past = rec_out.past_key_values
-
-        # 3. Donor prefill (reusing Gemma head KV cache when Qwen is receiver; skipped on >donor_max_bytes)
-        can_fuse = prompt_bytes <= self.config.donor_max_bytes
-        don_logits = None
-        don_past = None
-        if can_fuse:
-            if not rec_is_gemma and g_head_past is not None:
-                last_t = torch.tensor([[g_ids[-1]]], dtype=torch.long, device=don_device)
-                don_out = don_model(input_ids=last_t, past_key_values=g_head_past, use_cache=True)
-            else:
-                d_ids = tokenizer.encode_prompt_qwen(prompt) if rec_is_gemma else g_ids
-                don_out = don_model(
-                    input_ids=torch.tensor([d_ids], dtype=torch.long, device=don_device),
-                    use_cache=True,
-                )
-            don_logits = don_out.logits[0, -1, :]
-            don_past = don_out.past_key_values
 
         def choose_step(step_idx: int, r_log: torch.Tensor, d_log: torch.Tensor, d_past):
             if step_idx == 0:
@@ -271,7 +435,7 @@ class MedusaSemFusionForCausalLM(PreTrainedModel):
             pick = _fuse_candidates(rc, dc, step_idx, beta, self.config.eps)
             return pick, beta, d_log, d_past
 
-        # 4. Autoregressive decoding with confidence-calibrated UTF-8 prefix fusion
+        # 4. Autoregressive decoding with EOG-safe UTF-8 prefix fusion
         raw_t = int(torch.argmax(rec_logits).item())
         if tokenizer.is_terminal(rec_is_gemma, raw_t):
             raw_t = -1
@@ -306,6 +470,7 @@ class MedusaSemFusionForCausalLM(PreTrainedModel):
                 break
             tok_id = raw_t
             if fusing and steps < self.config.max_fuse_steps:
+                don_wants_stop = False
                 feed = piece.lstrip("`") if steps == 1 else piece
                 if feed:
                     peer_ids = tokenizer.transcode(not rec_is_gemma, feed)
@@ -319,13 +484,16 @@ class MedusaSemFusionForCausalLM(PreTrainedModel):
                         )
                         don_logits = don_out.logits[0, -1, :]
                         don_past = don_out.past_key_values
-                        if tokenizer.is_terminal(not rec_is_gemma, int(torch.argmax(don_logits).item())):
-                            fusing = False
+                        don_wants_stop = tokenizer.is_terminal(
+                            not rec_is_gemma, int(torch.argmax(don_logits).item())
+                        )
                 if fusing:
                     new_t, _, don_logits, don_past = choose_step(steps, rec_logits, don_logits, don_past)
                     if new_t != tok_id:
                         changes += 1
                     tok_id = new_t
+                    if don_wants_stop:
+                        fusing = False
 
         text = tokenizer.decode_ids(rec_is_gemma, gen_ids)
         if return_details:
@@ -336,5 +504,7 @@ class MedusaSemFusionForCausalLM(PreTrainedModel):
                 "fusion_beta": first_beta,
                 "changes": changes,
                 "tokens": steps,
+                "mode": "agree_fusion",
+                "verified": False,
             }
         return text
