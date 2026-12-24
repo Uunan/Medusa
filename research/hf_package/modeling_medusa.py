@@ -217,7 +217,12 @@ class MedusaSemFusionForCausalLM(PreTrainedModel):
         include_eog: bool,
         tokenizer,
     ) -> float:
-        """Compute length-damped log-likelihood of `cand_text` under one backbone (single parallel pass)."""
+        """Compute scale-balanced log-likelihood of `cand_text` under one backbone (single parallel pass).
+
+        Clamps per-token log-probabilities at -8.0 nats to neutralize Gemma-2's logit softcapping (30.0)
+        vs Qwen-3.5's uncapped logits, uses smoothed UTF-8 byte normalization (n_bytes + 4)^alpha to
+        avoid penalizing 1-byte answers, and adds a worst-token term to catch boilerplate-diluted errors.
+        """
         if not cand_text or not cand_text.strip():
             return -1e9
         tok = tokenizer.gemma_tok if is_gemma else tokenizer.qwen_tok
@@ -236,18 +241,26 @@ class MedusaSemFusionForCausalLM(PreTrainedModel):
         pred = logits[p_len - 1 : p_len - 1 + c_len, :].to(dtype=torch.float64)
         log_probs = torch.log_softmax(pred, dim=-1)
         idx = torch.tensor(cand_ids, dtype=torch.long, device=pred.device)
-        total_ll = float(log_probs[torch.arange(c_len, device=pred.device), idx].sum().item())
+        tok_lps = log_probs[torch.arange(c_len, device=pred.device), idx]
+        clamped = torch.clamp(tok_lps, min=-8.0)
+        total_ll = float(clamped.sum().item())
+        worst_lp = float(clamped.min().item())
 
         if include_eog:
             eog_set = tokenizer.gemma_eog_ids if is_gemma else tokenizer.qwen_eog_ids
             end_lp = torch.log_softmax(logits[p_len + c_len - 1, :].to(dtype=torch.float64), dim=-1)
             valid_eog = [i for i in sorted(eog_set) if 0 <= i < end_lp.numel()]
             if valid_eog:
-                total_ll += float(torch.logsumexp(end_lp[valid_eog], dim=-1).item())
+                eog_val = max(-8.0, float(torch.logsumexp(end_lp[valid_eog], dim=-1).item()))
+                total_ll += eog_val
+                worst_lp = min(worst_lp, eog_val)
 
-        n_bytes = max(1, len(cand_text.encode("utf-8")))
         alpha = max(0.0, float(getattr(self.config, "length_penalty", 0.5)))
-        return total_ll / (n_bytes**alpha)
+        if alpha == 0.0:
+            return total_ll
+        n_bytes = len(cand_text.encode("utf-8"))
+        denom = (n_bytes + 4.0) ** alpha
+        return (total_ll / denom) + 0.25 * worst_lp
 
     @torch.no_grad()
     def generate_text(
@@ -317,7 +330,7 @@ class MedusaSemFusionForCausalLM(PreTrainedModel):
             g_cand = _strip_outer_inline_code(g_raw) if not q_raw.strip().startswith("`") else g_raw
             q_cand = _strip_outer_inline_code(q_raw) if not g_raw.strip().startswith("`") else q_raw
 
-            w_q = 0.42 + 0.16 * routing_prob
+            w_q = 0.38 + 0.16 * routing_prob
             w_g = 1.0 - w_q
 
             if g_cand.strip().lower() == q_cand.strip().lower() and g_cand.strip():
